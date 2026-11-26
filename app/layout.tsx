@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, JetBrains_Mono, Sora } from "next/font/google";
+
 import { cx } from "@/lib/cx";
+import { site } from "@/lib/site";
+
 import "./globals.css";
 
 const sora = Sora({
@@ -25,19 +28,18 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ropely: websites, shops and custom software from Wiesbaden",
-  description:
-    "Ropely is a digital studio in Wiesbaden. We design and build websites, online shops, custom software and automation that bring you more customers and less admin.",
+  title: site.title,
+  description: site.description,
   openGraph: {
-    title: "Ropely Digital Studio",
-    description: "Websites, online shops and the software behind them. Designed and built in Wiesbaden.",
+    title: `${site.name} ${site.descriptor}`,
+    description: site.shareDescription,
     type: "website",
-    locale: "en_GB",
+    locale: site.locale,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F5F3EE",
+  themeColor: site.themeColor,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

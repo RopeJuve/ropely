@@ -18,3 +18,18 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm audit --audit-level=high --omit=dev
+
+  # Pull request titles become the squash-merge commit, so they follow the commit rules too.
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: echo "$PR_TITLE" | npx commitlint --verbose
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}

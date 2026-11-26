@@ -1,8 +1,9 @@
 "use client";
 
+import { useId, useState } from "react";
+
 import { cssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
-import { useId, useState } from "react";
 
 type Step = { text: string; manual: boolean };
 

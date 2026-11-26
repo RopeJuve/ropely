@@ -11,5 +11,12 @@ export const site = {
   descriptor: "Digital Studio",
   tagline: "Connecting ideas with technology.",
   location: "Wiesbaden, Germany",
+  locale: "en_GB",
+  title: "Ropely: websites, shops and custom software from Wiesbaden",
+  description:
+    "Ropely is a digital studio in Wiesbaden. We design and build websites, online shops, custom software and automation that bring you more customers and less admin.",
+  shareDescription: "Websites, online shops and the software behind them. Designed and built in Wiesbaden.",
+  // the browser UI colour; matches --color-off-white in app/globals.css
+  themeColor: "#f5f3ee",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
 } as const;

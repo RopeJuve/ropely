@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { EnquiryForm } from "@/components/EnquiryForm";
 
 // a mutable stand-in for the read-only site config, so each test can choose whether an inbox is set

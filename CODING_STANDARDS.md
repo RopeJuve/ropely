@@ -16,8 +16,27 @@ npm run check   # typecheck + lint + format check + tests; must pass
 
 ## Git
 
-- Work on short-lived branches off `main` and merge back through a pull request.
-- Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `style:` (visual/design changes), `refactor:`, `test:`, `docs:`, `chore:`. Write the subject in the imperative and say what changed for the visitor where possible, for example `fix: keep hero CTA in view on short laptop screens`.
+- Work on short-lived branches off `main`, named `<type>/<short-description>` (`feat/hero-outcomes`, `fix/form-focus`), and merge back through a pull request.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) as `type(scope): subject`. **(enforced:** commitlint runs in the `commit-msg` hook and checks pull request titles in CI; rules in [commitlint.config.mjs](commitlint.config.mjs)**)**
+
+  ```
+  feat(hero): add outcome strip below the actions
+  fix(form): focus the first invalid field
+  chore(deps): update next to 16.5
+  docs: explain the content folder
+  ```
+
+- **Types:** `feat` (something new for the visitor), `fix` (a bug), `style` (visual/design change, no new behaviour), `refactor` (no visible change), `perf`, `test`, `docs`, `chore`, `ci`, `build`, `revert`.
+- **Scopes** are optional. Leave the scope out for a change that spans the whole site. When you use one, it must be one of:
+  - page parts: `header`, `hero`, `services`, `software`, `audience`, `process`, `contact`, `footer`, `form`, `workflow`
+  - cross-cutting: `content` (copy in `content/`), `design-system` (tokens, `globals.css`, `components/ui`), `seo`, `a11y`
+  - repo: `deps`, `tooling`, `ci`, `docs`
+
+  To add a scope, add it to `commitlint.config.mjs` and to this list in the same commit.
+- **Subject:** imperative, starts lowercase, no closing full stop. The whole header is at most 72 characters. Where possible, say what changed for the visitor (`fix(hero): keep the CTA in view on short laptop screens`), not what the code did.
+- **Body (optional):** explain _why_, wrapped at 72 characters. Breaking changes get a `BREAKING CHANGE:` footer.
+- One logical change per commit. Formatting-only or file-move commits are kept separate from behaviour changes so the diff can be reviewed.
+- Pull request titles follow the same format, because they become the squash-merge commit.
 - Never commit secrets, `.env*.local`, or `.claude/settings.local.json`.
 
 ## TypeScript
@@ -32,6 +51,8 @@ npm run check   # typecheck + lint + format check + tests; must pass
 
 - Prettier with a print width of 120 and its other defaults (double quotes, semicolons, trailing commas). **(enforced)**
 - `prettier-plugin-tailwindcss` sorts class names in `className`, and in `cx()` calls. **(enforced)** Don't hand-sort classes.
+- Imports are sorted automatically into three groups: packages (`react`, `next/…`), then `@/` imports, then relative imports such as `./globals.css`. **(enforced)**
+- [.editorconfig](.editorconfig) sets UTF-8, LF line endings and two-space indents for every editor. Never re-save files through a tool that changes the encoding (for example, PowerShell 5's `Set-Content`), because it corrupts characters such as `·` and `©`.
 - Markdown files are not auto-formatted, so their prose wrapping is preserved.
 
 ## Styling (Tailwind CSS v4)
