@@ -16,7 +16,7 @@ type SectionHeadingProps = {
 export function SectionHeading({ id, title, children, tone = "light" }: SectionHeadingProps) {
   const dark = tone === "dark";
   return (
-    <div className="mb-[clamp(48px,6vw,80px)] grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-x-6">
+    <div className="mb-[clamp(3rem,6vw,5rem)] grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-x-6">
       <h2
         id={id}
         className={cx(

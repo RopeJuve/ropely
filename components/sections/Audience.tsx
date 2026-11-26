@@ -1,7 +1,7 @@
 /* One sentence, not four boxes */
 export function Audience() {
   return (
-    <section className="pt-[clamp(80px,11vw,160px)] pb-[clamp(40px,5vw,72px)]" aria-labelledby="audience-title">
+    <section className="pt-[clamp(5rem,11vw,10rem)] pb-[clamp(2.5rem,5vw,4.5rem)]" aria-labelledby="audience-title">
       <div className="container-page">
         <h2 id="audience-title" className="sr-only">
           Who we work with

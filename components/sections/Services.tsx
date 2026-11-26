@@ -4,7 +4,7 @@ import { services } from "@/content/services";
 /* An index, not a card grid */
 export function Services() {
   return (
-    <section id="services" className="py-[clamp(80px,10vw,144px)]" aria-labelledby="services-title">
+    <section id="services" className="py-section" aria-labelledby="services-title">
       <div className="container-page">
         <SectionHeading id="services-title" title="One studio for the whole build.">
           Start with one, or combine them. A shop needs a site people trust, and a busy site often needs a tool behind

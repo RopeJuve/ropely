@@ -13,7 +13,7 @@ type FieldName = "name" | "email" | "company" | "message";
 
 const label = "text-[0.9375rem] font-semibold text-off-white";
 const input = cx(
-  "min-h-[52px] w-full rounded-sm border border-rule-input bg-graphite px-4 py-3.5 text-base text-off-white caret-lavender",
+  "min-h-13 w-full rounded-sm border border-rule-input bg-graphite px-4 py-3.5 text-base text-off-white caret-lavender",
   "transition-colors placeholder:text-mist hover:border-mist",
   "focus-visible:border-lavender focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-lavender",
   "aria-[invalid=true]:border-error-border",
@@ -131,7 +131,7 @@ export function EnquiryForm() {
           rows={5}
           placeholder="For example: we take orders by phone and lose track during the rush."
           required
-          className={cx(input, "min-h-[140px] resize-y")}
+          className={cx(input, "min-h-35 resize-y")}
         />
         {fieldError("message")}
       </div>
@@ -141,7 +141,7 @@ export function EnquiryForm() {
           Send enquiry
           <ArrowIcon />
         </button>
-        <p className="max-w-[44ch] flex-[1_1_260px] text-[0.9375rem] text-mist" role="status">
+        <p className="max-w-[44ch] flex-[1_1_16.25rem] text-[0.9375rem] text-mist" role="status">
           {enquiryMessages.status[status]}
         </p>
       </div>

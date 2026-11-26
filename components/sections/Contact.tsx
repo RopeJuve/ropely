@@ -6,12 +6,12 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="dark relative overflow-hidden bg-charcoal py-[clamp(80px,10vw,144px)] text-off-white"
+      className="dark relative overflow-hidden bg-charcoal py-section text-off-white"
       aria-labelledby="contact-title"
     >
-      <Monogram className="absolute -bottom-[170px] -left-[90px] hidden h-[560px] w-auto min-[1000px]:block" />
-      <div className="relative container-page grid gap-12 min-[1000px]:min-h-[680px] min-[1000px]:grid-cols-12 min-[1000px]:gap-x-6">
-        <div className="min-[1000px]:col-span-5">
+      <Monogram className="absolute -bottom-42.5 -left-22.5 hidden h-140 w-auto desk:block" />
+      <div className="relative container-page grid gap-12 desk:min-h-170 desk:grid-cols-12 desk:gap-x-6">
+        <div className="desk:col-span-5">
           <h2
             id="contact-title"
             className="max-w-[14ch] text-[clamp(2rem,1.2rem+2.6vw,3.5rem)] leading-[1.08] tracking-[-0.03em]"
@@ -23,7 +23,7 @@ export function Contact() {
             building and what it would take.
           </p>
         </div>
-        <div className="min-[1000px]:col-start-7 min-[1000px]:col-end-[-1]">
+        <div className="desk:col-start-7 desk:col-end-[-1]">
           <EnquiryForm />
         </div>
       </div>

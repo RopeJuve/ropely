@@ -14,15 +14,15 @@ export function Hero() {
       <Monogram
         animated
         className={cx(
-          "absolute top-[calc(var(--nav-h)+1rem)] -right-[150px] z-0 h-[470px] w-auto",
-          "max-[359px]:-right-[110px] max-[359px]:h-[340px] md:-right-[170px] md:h-[560px]",
+          "absolute top-[calc(var(--nav-h)+1rem)] -right-37.5 z-0 h-117.5 w-auto",
+          "max-xs:-right-27.5 max-xs:h-85 md:-right-42.5 md:h-140",
           "desk:top-auto desk:right-[-3vw] desk:bottom-8 desk:h-[var(--r-h)]",
         )}
       />
       <div
         className={cx(
-          "relative z-1 container-page flex flex-1 flex-col justify-between gap-12 pt-[340px] pb-10",
-          "max-[359px]:pt-[240px] md:pt-[420px] desk:pt-0 desk:pb-8",
+          "relative z-1 container-page flex flex-1 flex-col justify-between gap-12 pt-85 pb-10",
+          "max-xs:pt-60 md:pt-105 desk:pt-0 desk:pb-8",
         )}
       >
         <div className="desk:flex desk:flex-1 desk:flex-col desk:justify-center">
@@ -54,7 +54,7 @@ export function Hero() {
           className={cx(
             "grid grid-cols-[repeat(3,auto)] justify-start gap-x-4 gap-y-2 border-t border-charcoal pt-4",
             "font-display text-[0.9375rem]/[1.3] font-semibold tracking-[-0.01em] whitespace-nowrap",
-            "max-[389px]:grid-cols-1 desk:max-w-[min(var(--copy-w),560px)] desk:justify-between desk:text-base",
+            "max-xs:grid-cols-1 desk:max-w-[min(var(--copy-w),35rem)] desk:justify-between desk:text-base",
           )}
         >
           {heroOutcomes.map((outcome) => (

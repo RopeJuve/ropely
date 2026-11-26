@@ -26,6 +26,19 @@ export default defineConfig([
     },
   },
   {
+    // Units: rem for sizes and spacing; px only for hairlines (3px or less). CODING_STANDARDS.md, "Units".
+    files: ["app/**/*.tsx", "components/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...["Literal[value", "TemplateElement[value.cooked"].map((attribute) => ({
+          selector: `${attribute}=/(^|[^0-9.])([4-9]|[1-9][0-9]+)(\\.[0-9]+)?px/]`,
+          message: "Use rem (or the Tailwind spacing scale) instead of px. px is only for hairlines of 3px or less.",
+        })),
+      ],
+    },
+  },
+  {
     // Project structure: dependencies point one way (CODING_STANDARDS.md, "Project structure").
     files: ["lib/**/*.ts"],
     ignores: ["**/*.test.ts"],

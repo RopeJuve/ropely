@@ -59,7 +59,31 @@ npm run check   # typecheck + lint + format check + tests; must pass
 
 - **Tokens first.** Brand colours, fonts, radii, easing, breakpoints and animations are defined in `@theme` in [app/globals.css](app/globals.css). Use the token utilities: `bg-violet`, `text-mist`, `border-rule-dark`, `font-display`, `rounded-sm`, `animate-step-in`.
 - **No raw hex values in classes.** If a colour is missing, add it to `@theme` and to DESIGN.md first.
-- **Arbitrary values are a last resort.** Use them for fluid `clamp()` sizes and one-off geometry such as `text-[clamp(...)]`, `max-w-[34em]` or `min-[960px]:`. If the same arbitrary value appears in three places, make it a token.
+- **Arbitrary values are a last resort.** Use them for fluid `clamp()` sizes and one-off geometry such as `text-[clamp(...)]` or `max-w-[34em]`. If the same arbitrary value appears in three places, make it a token (as `py-section` became `--spacing-section`).
+
+### Units
+
+- **rem for everything that has a size:** font sizes, spacing, widths, heights, offsets, `clamp()` bounds and CSS variables. rem scales when a visitor raises their browser's font size, and px does not. **(enforced in `.tsx`:** ESLint rejects class strings with values of 4px or more**)**
+- **Prefer the Tailwind spacing scale over an arbitrary rem value.** One step is 0.25rem (4px), and any multiple works, including decimals: `pt-85` (21.25rem), `h-117.5`, `left-1.75`. Write `pt-[21.25rem]` only when the value isn't a multiple of 0.25rem.
+- **em** for sizes that should follow the element's own font size: text measures (`max-w-[34em]`), icon offsets inside text (`before:top-[0.5em]`). Use **ch** for line lengths of running text (`max-w-[38ch]`).
+- **px only for hairlines of 3px or less:** borders, outlines, `outline-offset`, underline thickness, `translateX(3px)` nudges. These should stay crisp rather than scale.
+- Converting: divide px by 16 for rem (`52px` → `3.25rem`), or by 4 for the spacing scale (`52px` → `13`, as in `min-h-13`).
+- The same rules apply in `globals.css`. Review checks it, because ESLint doesn't read CSS.
+
+### Breakpoints
+
+- **Only named breakpoints**, defined as rem tokens in `@theme`:
+
+  | Token | Width | Used for |
+  | --- | --- | --- |
+  | `xs` | 24rem (384px) | used as `max-xs:`; the smallest phones |
+  | `md` | 45rem (720px) | tablet: two-column form, larger nav |
+  | `lg` | 56.25rem (900px) | desktop navigation, 12-column section grids, horizontal workflow |
+  | `desk` | 64rem (1024px) | the hero's full-height R, the contact section's two columns |
+  | `xl` | 68.75rem (1100px) | widest gutter |
+
+- **Never `min-[…px]:` or `max-[…px]:`.** Tailwind sorts one-off breakpoints separately from named ones, so they can silently override each other. This is the bug that broke the hero on laptops. If a layout needs a new width, add a token and a row to this table.
+- In CSS, use `@variant md { … }` instead of `@media (min-width: …)` so the CSS and the classes share one source.
 - **Classes live inline in JSX.** When a class list is long or reused, give it a named constant near the top of the file (`const h2 = "..."`) or split it across several strings in a `cx()` call. Never use string concatenation with `+` or template literals.
 - **Use `cx()` for conditional classes** ([lib/cx.ts](lib/cx.ts)): `cx(base, isOn && "bg-lavender")`. Don't add `clsx`/`classnames`.
 - **Custom CSS goes only in `globals.css`**, as a named `@utility`, and only for patterns used in several places or that utilities can't express (`btn`, `text-link`, `container-page`, `hero-geometry`). Base element styles go in `@layer base`.

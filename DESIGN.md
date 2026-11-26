@@ -262,7 +262,7 @@ The brief's static table (Display 64px, H1 48px, H2 32px, H3 24px, Body large 18
 
 A centred container of 1240px plus gutters, with responsive gutters of 20px (mobile), 32px (from 720px) and 48px (from 1100px). The nav is 64px tall, 80px from 720px. Section padding is fluid, typically `clamp(80px, 10vw, 144px)` per block edge, with the audience and process sections tuned slightly (up to 160px).
 
-From 900px, section heads use a 12-column grid with 24px column gap, aligned to the baseline end: headline across columns 1–7, lede in 9–12 (8–12 in the software band). Service rows use the same grid: name 1–4, outcome 5–8, detail 9–12, baseline-aligned. The process strand runs as four equal columns on desktop and a vertical line with knots on mobile. The workflow strand switches from a vertical list to one column per step at 960px. The contact block splits 1–5 (head) and 7–12 (form) at 1000px.
+From 900px, section heads use a 12-column grid with 24px column gap, aligned to the baseline end: headline across columns 1–7, lede in 9–12 (8–12 in the software band). Service rows use the same grid: name 1–4, outcome 5–8, detail 9–12, baseline-aligned. The process strand runs as four equal columns on desktop and a vertical line with knots on mobile. The workflow strand switches from a vertical list to one column per step at 900px (`lg`). The contact block splits 1–5 (head) and 7–12 (form) at 1024px (`desk`).
 
 Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps where optical tuning needed them (12, 20, 28, 36px). Keep long-form text around 60–70 characters per line; most marketing text in the build is shorter (28–46ch). Prefer open layouts and typographic sections over nested cards. Cards are for genuinely grouped content, not as a default wrapper for every paragraph. Desktop and mobile layouts should feel designed, not merely compressed.
 
@@ -272,9 +272,9 @@ Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps 
 - From 1024px the R's height is the hero height minus the nav and a 32px bottom margin (capped at 1000px). It is anchored bottom-right at `right: -3vw`, so it bleeds off the right edge and is never cut by the bottom of the screen. It no longer overhangs into the services section.
 - The copy block is vertically centred in the space left of the R. Lede, actions and outcomes are held to `--copy-w` (the room left of the R minus 48px); only the headline may cross the R.
 - The headline is sized by both width and height: `clamp(2.5rem, min(0.5rem + 5.6vw, 10.5svh), 5.75rem)`.
-- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one non-wrapping three-column row (max 560px wide on desktop), stacking to one column at 389px and below.
+- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one non-wrapping three-column row (max 560px wide on desktop), stacking to one column below 384px (`max-xs`).
 - Below 1024px the R sits top-right: 470px tall, 150px off the right edge, copy starting 340px down; 560px tall and 420px down from 720px; 340px tall and 240px down below 360px.
-- The R returns in the contact close (560px, anchored bottom-left, cropped) from 1000px, and is hidden below that.
+- The R returns in the contact close (35rem, anchored bottom-left, cropped) from 1024px (`desk`), and is hidden below that.
 
 ### Named Rules
 **The One Crossing Rule.** Only display type crosses the R, and it does so on purpose: the hero headline's words run into the R's strokes. Anything smaller than the headline stays on the off-white.

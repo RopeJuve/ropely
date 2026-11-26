@@ -7,7 +7,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="pt-[clamp(80px,9vw,128px)] pb-[clamp(96px,11vw,160px)]"
+      className="pt-[clamp(5rem,9vw,8rem)] pb-[clamp(6rem,11vw,10rem)]"
       aria-labelledby="process-title"
     >
       <div className="container-page">
@@ -17,8 +17,8 @@ export function Process() {
         </SectionHeading>
         <ol
           className={cx(
-            "relative grid gap-10 pl-10 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-0.5 before:bg-charcoal",
-            "lg:grid-cols-4 lg:gap-6 lg:pt-12 lg:pl-0 lg:before:inset-x-0 lg:before:top-[7px] lg:before:bottom-auto lg:before:h-0.5 lg:before:w-auto",
+            "relative grid gap-10 pl-10 before:absolute before:top-2 before:bottom-2 before:left-1.75 before:w-0.5 before:bg-charcoal",
+            "lg:grid-cols-4 lg:gap-6 lg:pt-12 lg:pl-0 lg:before:inset-x-0 lg:before:top-1.75 lg:before:bottom-auto lg:before:h-0.5 lg:before:w-auto",
           )}
         >
           {processSteps.map((step) => (
@@ -32,7 +32,7 @@ export function Process() {
             </li>
           ))}
         </ol>
-        <dl className="mt-[clamp(64px,8vw,104px)] grid gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
+        <dl className="mt-[clamp(4rem,8vw,6.5rem)] grid gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
           {principles.map((principle) => (
             <div key={principle.term}>
               <dt>{principle.term}</dt>

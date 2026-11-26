@@ -21,7 +21,7 @@ export function SiteHeader() {
         href={primaryAction.href}
         className={cx(
           navLink,
-          "ml-auto font-semibold underline decoration-2 underline-offset-[6px] hover:decoration-violet lg:ml-4",
+          "ml-auto font-semibold underline decoration-2 underline-offset-[0.375rem] hover:decoration-violet lg:ml-4",
         )}
       >
         {primaryAction.label}
