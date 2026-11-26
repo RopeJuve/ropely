@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T10:19:54Z",
+  "title": "Design System: Ropely",
+  "extensions": {
+    "colorMeta": {
+      "violet": {
+        "role": "primary",
+        "displayName": "Ropely Violet",
+        "canonical": "oklch(56.4% 0.250 284)",
+        "tonalRamp": [
+          "#0d003a",
+          "#24026a",
+          "#3e219e",
+          "#5b3dd5",
+          "#795bff",
+          "#998aff",
+          "#bcb6ff",
+          "#e2e1ff"
+        ]
+      },
+      "violet-press": {
+        "role": "primary",
+        "displayName": "Violet Press",
+        "canonical": "oklch(50.7% 0.250 281)",
+        "tonalRamp": [
+          "#0c003a",
+          "#21056a",
+          "#3a239f",
+          "#563fd7",
+          "#735eff",
+          "#938dff",
+          "#b7b8ff",
+          "#dee2ff"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Lavender",
+        "canonical": "oklch(83.1% 0.092 293)",
+        "tonalRamp": [
+          "#0c071c",
+          "#261f3e",
+          "#433b63",
+          "#63588b",
+          "#8478b5",
+          "#a69cd3",
+          "#cac2f2",
+          "#efe8ff"
+        ]
+      },
+      "deep-violet": {
+        "role": "secondary",
+        "displayName": "Deep Violet",
+        "canonical": "oklch(37.2% 0.158 283)",
+        "tonalRamp": [
+          "#090329",
+          "#211a51",
+          "#3b367d",
+          "#5853ac",
+          "#7772dc",
+          "#9999f7",
+          "#bec0ff",
+          "#e5e7ff"
+        ]
+      },
+      "signal-cyan": {
+        "role": "tertiary",
+        "displayName": "Signal Cyan",
+        "canonical": "oklch(79.7% 0.134 212)",
+        "tonalRamp": [
+          "#00101a",
+          "#002e3b",
+          "#004e60",
+          "#007187",
+          "#0096b0",
+          "#30b8ce",
+          "#77daed",
+          "#affdff"
+        ]
+      },
+      "off-white": {
+        "role": "neutral",
+        "displayName": "Off-white",
+        "canonical": "oklch(96.4% 0.007 89)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#84827e",
+          "#a6a5a1",
+          "#cac9c5",
+          "#efeeeb"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "oklch(17.9% 0.006 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424244",
+          "#616164",
+          "#828286",
+          "#a4a5a8",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(27.2% 0.013 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252529",
+          "#414147",
+          "#606068",
+          "#81818a",
+          "#a4a4ac",
+          "#c8c8cf",
+          "#eeeef3"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(71.2% 0.013 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252529",
+          "#414147",
+          "#606068",
+          "#81818a",
+          "#a4a4ac",
+          "#c8c8cf",
+          "#eeeef3"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "oklch(53.2% 0.017 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#24242a",
+          "#414149",
+          "#60606a",
+          "#81818c",
+          "#a4a4ae",
+          "#c8c8d1",
+          "#eeeef5"
+        ]
+      },
+      "rule-light": {
+        "role": "neutral",
+        "displayName": "Rule Light",
+        "canonical": "oklch(87.3% 0.014 89)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272520",
+          "#44423c",
+          "#646159",
+          "#868279",
+          "#a8a59d",
+          "#ccc9c2",
+          "#f1eee8"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule Dark",
+        "canonical": "oklch(32.8% 0.014 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#242529",
+          "#414147",
+          "#606068",
+          "#81818b",
+          "#a4a4ac",
+          "#c8c8d0",
+          "#eeeef4"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "oklch(41.3% 0.018 286)",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#24242a",
+          "#414149",
+          "#60606a",
+          "#81818d",
+          "#a4a4af",
+          "#c8c8d2",
+          "#edeef6"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "error-on-dark": {
+        "role": "functional",
+        "displayName": "Error on Dark",
+        "canonical": "oklch(83.7% 0.090 31)",
+        "tonalRamp": [
+          "#1a0402",
+          "#3c1a14",
+          "#61332c",
+          "#884f45",
+          "#b26d61",
+          "#d19388",
+          "#f1bab0",
+          "#ffe2d9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, clamp(2.5rem, min(0.5rem + 5.6vw, 10.5svh), 5.75rem); its words deliberately cross into the R's strokes."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s."
+      },
+      "headline-close": {
+        "displayName": "Headline Close",
+        "purpose": "The contact section's closing line."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The audience sentence; slate with audiences in charcoal."
+      },
+      "title-index": {
+        "displayName": "Title Index",
+        "purpose": "Service names in the index."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Process stage names."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Sora at reading size: service outcomes, hero outcome lines, workflow caption."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Live 'ropely' wordmark in nav and footer lockups (interim, pending the logo master)."
+      },
+      "body-lede": {
+        "displayName": "Body Lede",
+        "purpose": "Hero lede."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Section ledes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, service detail, stage bodies, form input text."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links, switch options, chips; buttons and text links use 600 at 17px."
+      },
+      "label-mono": {
+        "displayName": "Label Mono",
+        "purpose": "Uppercase data labels in the workflow demo only."
+      },
+      "data-mono": {
+        "displayName": "Data Mono",
+        "purpose": "Order ticket content, tabular figures."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing: state transitions, the R join and step entrances."
+      },
+      {
+        "name": "dur",
+        "value": "200ms",
+        "purpose": "Colour, background, border and arrow-nudge transitions."
+      },
+      {
+        "name": "r-join",
+        "value": "1100ms ease-out-expo; diagonal 0ms, bowl +120ms, stem +200ms",
+        "purpose": "One-time load animation: the R's three strokes join along their own axes. Removed under reduced motion."
+      },
+      {
+        "name": "step-in",
+        "value": "600ms ease-out-expo from opacity 0.25, translateY(6px); 70ms stagger",
+        "purpose": "Workflow steps and the order ticket entering after a switch. Removed under reduced motion."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Primary button :active."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-stack",
+        "value": "max-width 389px (hero outcomes stack to one column)"
+      },
+      {
+        "name": "tablet",
+        "value": "720px"
+      },
+      {
+        "name": "desktop-layout",
+        "value": "900px"
+      },
+      {
+        "name": "workflow-row",
+        "value": "960px"
+      },
+      {
+        "name": "contact-split",
+        "value": "1000px"
+      },
+      {
+        "name": "wide-gutter",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one violet action per view: 'Tell us about your project', 'Send enquiry'.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Tell us about your project <svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 9h11M10 4.5 14.5 9 10 13.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#6e4bff;color:#fff;font:600 1.0625rem/1 'Instrument Sans','Helvetica Neue',Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),transform 200ms cubic-bezier(0.16, 1, 0.3, 1)} .ds-btn-primary svg{transition:transform 200ms cubic-bezier(0.16, 1, 0.3, 1)} .ds-btn-primary:hover{background:#5a38ec} .ds-btn-primary:hover svg{transform:translateX(3px)} .ds-btn-primary:active{transform:translateY(1px)} .ds-btn-primary:focus-visible{outline:2px solid #6e4bff;outline-offset:3px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Secondary action beside the primary button; underline turns violet on hover.",
+      "html": "<a class=\"ds-text-link\" href=\"#\">See what we build</a>",
+      "css": ".ds-text-link{display:inline-flex;align-items:center;min-height:44px;color:#111114;font:600 1.0625rem/1.2 'Instrument Sans','Helvetica Neue',Arial,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1)} .ds-text-link:hover{text-decoration-color:#6e4bff} .ds-text-link:focus-visible{outline:2px solid #6e4bff;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Lockup left, three in-page links, underlined 'Start a project' at the end.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-r\" viewBox=\"0 0 268 290\" aria-hidden=\"true\"><g fill=\"#6e4bff\"><path d=\"M3 5C3 2 5 0 9 0H175C226 0 268 45 268 100C268 145 232 182 188 190L127 134H170C191 134 207 120 207 100C207 78 190 60 170 60H70C63 60 58 58 53 53Z\"/><path d=\"M0 60L255 290H168C164 290 161 289 158 286L8 148C3 143 0 137 0 130Z\"/><path d=\"M0 170L52 218C61 227 65 236 65 246V290H0Z\"/></g></svg><span>ropely</span></a><nav class=\"ds-links\"><a href=\"#\">Services</a><a href=\"#\">Software</a><a href=\"#\">How we work</a></nav><a class=\"ds-nav-cta\" href=\"#\">Start a project</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:40px;height:80px;padding:0 32px;background:#f5f3ee;color:#111114;font-family:'Instrument Sans','Helvetica Neue',Arial,sans-serif} .ds-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#111114;text-decoration:none} .ds-brand .ds-r{height:26px;width:auto} .ds-brand span{font:700 1.5rem/1 Sora,'Helvetica Neue',Arial,sans-serif;letter-spacing:-0.03em} .ds-links{display:flex;gap:32px;margin-left:auto} .ds-links a,.ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;font-size:0.9375rem;font-weight:500;color:#111114;text-decoration:none;transition:color 200ms cubic-bezier(0.16, 1, 0.3, 1),text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1)} .ds-links a:hover{color:#3a2a8f} .ds-nav-cta{margin-left:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px} .ds-nav-cta:hover{text-decoration-color:#6e4bff} .ds-nav a:focus-visible{outline:2px solid #6e4bff;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Service Index Row",
+      "kind": "custom",
+      "refersTo": "service-index-row",
+      "description": "Services as an index divided by hairlines, not a card grid.",
+      "html": "<ul class=\"ds-index\"><li><h3>Websites</h3><p class=\"ds-out\">Turn more of the right visitors into enquiries.</p><p class=\"ds-det\">Company sites and landing pages, written and designed around what your customers ask before they call.</p></li><li><h3>Online shops</h3><p class=\"ds-out\">Give customers a simple way to buy from you, any time.</p><p class=\"ds-det\">Products, payments, shipping and stock in one place.</p></li></ul>",
+      "css": ".ds-index{list-style:none;margin:0;padding:0;background:#f5f3ee;color:#111114;font-family:'Instrument Sans','Helvetica Neue',Arial,sans-serif} .ds-index li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:baseline;padding:36px 0;border-top:1px solid #d9d5cb} .ds-index li:last-child{border-bottom:1px solid #d9d5cb} .ds-index h3{grid-column:1/span 4;margin:0;font:700 clamp(1.625rem,1.2rem + 1.3vw,2.25rem)/1.15 Sora,sans-serif;letter-spacing:-0.025em} .ds-index p{margin:0} .ds-out{grid-column:5/span 4;font:600 1.1875rem/1.4 Sora,sans-serif;letter-spacing:-0.01em;max-width:28ch} .ds-det{grid-column:9/-1;color:#6b6b76;line-height:1.5;max-width:44ch}"
+    },
+    {
+      "name": "Process Strand",
+      "kind": "custom",
+      "refersTo": "process-strand",
+      "description": "One connected 2px strand with a knot per stage; the last knot filled.",
+      "html": "<ol class=\"ds-strand\"><li><span class=\"ds-knot\"></span><h3>Conversation</h3><p>You tell us what slows the business down.</p></li><li><span class=\"ds-knot\"></span><h3>Plan</h3><p>A clear scope and a realistic timeline.</p></li><li><span class=\"ds-knot\"></span><h3>Design &amp; build</h3><p>One team, working versions early.</p></li><li><span class=\"ds-knot\"></span><h3>Launch &amp; grow</h3><p>We keep improving it with you.</p></li></ol>",
+      "css": ".ds-strand{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:48px 0 0;background:#f5f3ee;color:#111114;font-family:'Instrument Sans',sans-serif} .ds-strand::before{content:'';position:absolute;left:0;right:0;top:7px;height:2px;background:#111114} .ds-strand li{position:relative} .ds-knot{position:absolute;left:0;top:-48px;width:16px;height:16px;border:2px solid #111114;border-radius:50%;background:#f5f3ee;box-sizing:border-box} .ds-strand li:last-child .ds-knot{background:#111114} .ds-strand h3{margin:0 0 10px;font:700 1.5rem/1.25 Sora,sans-serif;letter-spacing:-0.02em} .ds-strand p{margin:0;color:#26262d;max-width:34ch}"
+    },
+    {
+      "name": "Workflow Switch",
+      "kind": "custom",
+      "refersTo": "switch-option",
+      "description": "Signature segmented switch on charcoal: 'Today' vs 'With your own tool' redraws the strand.",
+      "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Compare workflows\"><button type=\"button\" aria-pressed=\"true\">Today</button><button type=\"button\" aria-pressed=\"false\">With your own tool</button></div>",
+      "css": ".ds-switch{display:inline-flex;padding:4px;border:1px solid #34343c;border-radius:6px;background:#111114} .ds-switch button{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:transparent;color:#a1a1aa;font:600 0.9375rem/1 'Instrument Sans',sans-serif;cursor:pointer;transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),color 200ms cubic-bezier(0.16, 1, 0.3, 1)} .ds-switch button:hover{color:#f5f3ee} .ds-switch button[aria-pressed='true']{background:#f5f3ee;color:#111114} .ds-switch button:focus-visible{outline:2px solid #c9bdff;outline-offset:3px}"
+    },
+    {
+      "name": "Order Ticket",
+      "kind": "card",
+      "refersTo": "order-ticket",
+      "description": "The only filled panel: the tool's output, set in mono because it is data. Always labelled Sample.",
+      "html": "<div class=\"ds-ticket\"><div class=\"ds-th\"><span>Order 0214 · Pickup 19:55</span><span class=\"ds-sample\">Sample</span></div><dl><div><dt>Items</dt><dd>2× Pasta al limone, 1× Insalata mista</dd></div><div><dt>Allergy</dt><dd>Tree nuts. Asked at checkout.</dd></div><div><dt>Status</dt><dd><span class=\"ds-dot ds-done\"></span>Received 19:42<br><span class=\"ds-dot ds-cur\"></span>In kitchen 19:44<br><span class=\"ds-dot\"></span>Ready: guest gets a text</dd></div><div><dt>Unknown</dt><dd class=\"ds-unknown\">Unknown. Call the guest back.</dd></div></dl></div>",
+      "css": ".ds-ticket{background:#26262d;border-radius:12px;padding:20px 24px 24px;color:#f5f3ee;font:500 0.875rem/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;max-width:520px} .ds-th{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px dashed #4a4a55} .ds-sample,.ds-ticket dt{color:#a1a1aa;text-transform:uppercase;letter-spacing:0.08em;font-size:0.75rem} .ds-ticket dl{display:grid;gap:12px;margin:0} .ds-ticket dl>div{display:grid;grid-template-columns:9ch 1fr;gap:12px} .ds-ticket dd{margin:0} .ds-dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #a1a1aa;margin-right:10px;box-sizing:border-box} .ds-done{background:#a1a1aa} .ds-cur{background:#22d3ee;border-color:#22d3ee} .ds-unknown{color:#c9bdff}"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Enquiry form field on charcoal: persistent label above, graphite fill, lavender focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-n\">Your name</label><input id=\"ds-n\" type=\"text\"><label for=\"ds-e\">Email</label><input id=\"ds-e\" type=\"email\" aria-invalid=\"true\"><p class=\"ds-err\">Please add your email address so we can reply.</p></div>",
+      "css": ".ds-field{display:grid;gap:10px;padding:24px;background:#111114;font-family:'Instrument Sans',sans-serif} .ds-field label{font-weight:600;font-size:0.9375rem;color:#f5f3ee} .ds-field input{width:100%;min-height:52px;padding:14px 16px;border:1px solid #4a4a55;border-radius:6px;background:#26262d;color:#f5f3ee;font:400 1rem/1.5 'Instrument Sans',sans-serif;caret-color:#c9bdff;box-sizing:border-box;transition:border-color 200ms cubic-bezier(0.16, 1, 0.3, 1)} .ds-field input:hover{border-color:#a1a1aa} .ds-field input:focus-visible{outline:2px solid #c9bdff;outline-offset:0;border-color:#c9bdff} .ds-field input[aria-invalid='true']{border-color:#ff9b8a} .ds-err{margin:0;color:#ffb4a6;font-size:0.9375rem}"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Checkbox chips for 'What do you need?'; checked fills off-white.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"checkbox\" checked><span>Website</span></label><label class=\"ds-chip\"><input type=\"checkbox\"><span>Online shop</span></label><label class=\"ds-chip\"><input type=\"checkbox\"><span>Not sure yet</span></label></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:10px;padding:24px;background:#111114;font-family:'Instrument Sans',sans-serif} .ds-chip{position:relative;cursor:pointer} .ds-chip input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer} .ds-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #4a4a55;border-radius:6px;color:#f5f3ee;font-weight:500;font-size:0.9375rem;transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),color 200ms cubic-bezier(0.16, 1, 0.3, 1)} .ds-chip:hover span{border-color:#a1a1aa} .ds-chip input:checked+span{background:#f5f3ee;border-color:#f5f3ee;color:#111114} .ds-chip input:focus-visible+span{outline:2px solid #c9bdff;outline-offset:2px}"
+    },
+    {
+      "name": "Footer Lockup",
+      "kind": "custom",
+      "refersTo": "footer-lockup",
+      "description": "Horizontal lockup (violet R, off-white wordmark) with the tagline on charcoal.",
+      "html": "<footer class=\"ds-foot\"><span class=\"ds-lock\" role=\"img\" aria-label=\"Ropely\"><svg class=\"ds-r\" viewBox=\"0 0 268 290\" aria-hidden=\"true\"><g fill=\"#6e4bff\"><path d=\"M3 5C3 2 5 0 9 0H175C226 0 268 45 268 100C268 145 232 182 188 190L127 134H170C191 134 207 120 207 100C207 78 190 60 170 60H70C63 60 58 58 53 53Z\"/><path d=\"M0 60L255 290H168C164 290 161 289 158 286L8 148C3 143 0 137 0 130Z\"/><path d=\"M0 170L52 218C61 227 65 236 65 246V290H0Z\"/></g></svg><span aria-hidden=\"true\">ropely</span></span><span>Connecting ideas with technology.</span></footer>",
+      "css": ".ds-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:40px 32px;background:#111114;border-top:1px solid #34343c;color:#a1a1aa;font:400 0.9375rem/1.5 'Instrument Sans',sans-serif} .ds-lock{display:inline-flex;align-items:center;gap:10px} .ds-lock .ds-r{height:24px;width:auto} .ds-lock span{color:#f5f3ee;font:700 1.5rem/1 Sora,sans-serif;letter-spacing:-0.03em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Connected R",
+    "overview": "The approved R monogram is the page's architecture, not its logo badge. On the homepage a vast violet R is drawn whole down to its flat base, fills the right side of the hero from under the nav and bleeds off the right edge. Everything else is quiet: an off-white ground, charcoal type, hairline rules instead of cards, one charcoal band for the software demonstration and a charcoal close where the R returns behind the enquiry form.\n\nRegister: Brand / marketing website. The visual experience is part of the product. Creative direction: Premium European digital studio; restrained, editorial, precise, contemporary. The site should feel considered and confident rather than loud or “futuristic”. Density is low: big, tight Sora display type, generous section padding, a 12-column grid used for asymmetric heads and index rows, and long text held to 28–46ch measures.",
+    "keyCharacteristics": [
+      "One violet: the R and the primary action. Nothing else on the page is violet.",
+      "Rules, not cards. Lists are indexes divided by 1px hairlines; the only filled container is the order ticket, because it depicts a real object.",
+      "Sora display set big and tight (negative tracking, 1.03–1.15 line height), Instrument Sans for everything you read and press.",
+      "Mono is for data only: the workflow demo's labels, tally and ticket.",
+      "Light ground with two charcoal bands (software demo, contact close plus footer).",
+      "Motion is one-time and structural: the R's strokes join once on load; state changes take 200ms."
+    ],
+    "rules": [
+      {
+        "name": "The One Violet Rule",
+        "body": "Violet is the R and the primary action. If a third thing on a screen is violet, one of them is wrong. Violet should be visually rare: logo, main action and a few meaningful emphasis points.",
+        "section": "colors"
+      },
+      {
+        "name": "The Departures Rule",
+        "body": "The brief allowed Deep Violet for violet text on light surfaces. The homepage does not use it for accent text: emphasis in the audience statement is charcoal against slate, and violet is reserved for the R and the primary action. Deep Violet survives as the nav-link hover colour only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "JetBrains Mono appears only on things that are data: the demo's labels, tally and ticket. It is never a section label, eyebrow or decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Headings stand alone; nothing small and uppercase sits above them. The brief's hero eyebrow (DIGITAL STUDIO · WIESBADEN, GERMANY) was dropped because kickers above headings are a generic template move; the location moved into the hero lede (\"Ropely is a digital studio in Wiesbaden\").",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Break Rule",
+        "body": "h1–h3 use `text-wrap: balance`, paragraphs `text-wrap: pretty`, and every heading carries a ch-based max width. Use `&nbsp;` to keep the last two words of a headline together.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Crossing Rule",
+        "body": "Only display type crosses the R, and it does so on purpose: the hero headline's words run into the R's strokes. Anything smaller than the headline stays on the off-white.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat By Default Rule",
+        "body": "No box-shadow, glow or blur. If something needs to stand forward, give it a tonal step (charcoal to graphite) or a rule.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Join Once Rule",
+        "body": "The R animates exactly once, on load, as a join along its strokes. No looping, scroll-driven or cursor-driven motion on the mark.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** let the R act as architecture: crop it big, let it bleed off an edge, and let only display type cross it.",
+      "**Do** keep violet to the R and the primary action; use Lavender for accents on dark.",
+      "**Do** divide content with 1px hairlines (Rule Light on off-white, Rule Dark on charcoal) instead of wrapping it in cards.",
+      "**Do** set display type in Sora 700 with negative tracking (-0.02em to -0.035em) and a ch-based max width.",
+      "**Do** reserve JetBrains Mono for data and label every sample as sample.",
+      "**Do** use 200ms ease-out-expo for state changes and honour `prefers-reduced-motion`.",
+      "**Do** keep every interactive target at least 44px tall and keep the visible focus ring (violet on light, lavender on dark)."
+    ],
+    "donts": [
+      "**Don't** put an eyebrow or kicker above a heading; put context in the lede.",
+      "**Don't** use violet or Deep Violet for accent text on the homepage, or Violet text on Graphite, or Cyan on Off-white.",
+      "**Don't** build generic SaaS template layouts or repeated three-card feature grids on every section.",
+      "**Don't** use giant gradient blobs, neon glows and glassmorphism, or any box-shadow.",
+      "**Don't** add decorative floating UI panels with no product meaning, random abstract 3D shapes, fake dashboards or AI-generated stock imagery.",
+      "**Don't** use over-rounded cards, excessive shadows and unnecessary pills.",
+      "**Don't** set long walls of centered copy.",
+      "**Don't** use scroll-jacking, cursor gimmicks and animation that delays comprehension.",
+      "**Don't** stretch, rotate, outline, redraw, recolour, add gradients, glow or shadow to the R."
+    ]
+  }
+}

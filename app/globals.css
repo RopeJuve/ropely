@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* Ropely brand tokens (DESIGN.md). Each colour becomes a utility: bg-violet, text-mist, border-rule-dark ... */
+@theme {
+  --color-violet: #6e4bff;
+  --color-violet-press: #5a38ec;
+  --color-charcoal: #111114;
+  --color-off-white: #f5f3ee;
+  --color-lavender: #c9bdff;
+  --color-deep-violet: #3a2a8f;
+  --color-cyan: #22d3ee;
+  --color-graphite: #26262d;
+  --color-mist: #a1a1aa;
+  --color-slate: #6b6b76;
+  --color-rule-light: #d9d5cb;
+  --color-rule-dark: #34343c;
+  --color-rule-input: #4a4a55;
+  --color-error: #ffb4a6;
+  --color-error-border: #ff9b8a;
+
+  --breakpoint-md: 45rem; /* 720px */
+  --breakpoint-lg: 56.25rem; /* 900px */
+  --breakpoint-xl: 68.75rem; /* 1100px */
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-step-in: step-in 600ms var(--ease-out-expo) both;
+  --animate-join-bowl: join-bowl 1100ms var(--ease-out-expo) 120ms both;
+  --animate-join-diagonal: join-diagonal 1100ms var(--ease-out-expo) both;
+  --animate-join-stem: join-stem 1100ms var(--ease-out-expo) 200ms both;
+
+  @keyframes step-in {
+    from {
+      opacity: 0.25;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes join-bowl {
+    from {
+      transform: translate(5%, -4%);
+    }
+  }
+  @keyframes join-diagonal {
+    from {
+      transform: translate(-5%, -4.5%);
+    }
+  }
+  @keyframes join-stem {
+    from {
+      transform: translate(-8%, 6%);
+    }
+  }
+}
+
+/* next/font exposes its families as variables on <html> */
+@theme inline {
+  --font-display: var(--font-sora), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  --gutter: 20px;
+  --container: 1240px;
+  --nav-h: 64px;
+  color-scheme: light;
+}
+@media (min-width: 720px) {
+  :root {
+    --gutter: 32px;
+    --nav-h: 80px;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --gutter: 48px;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    scrollbar-color: var(--color-slate) var(--color-off-white);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-off-white);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-violet);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-charcoal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .dark ::selection {
+    background: var(--color-violet);
+    color: #fff;
+  }
+  .dark :focus-visible {
+    outline-color: var(--color-lavender);
+  }
+}
+
+/* Shared pieces used across sections */
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/*
+ * Hero geometry (1024px and up): the R fills the hero's height, minus a margin,
+ * and bleeds off the right edge. --copy-w is the room left of the R, so the
+ * lede, actions and outcomes never sit on violet; only the headline crosses it.
+ */
+@utility hero-geometry {
+  --hero-h: max(100svh, 620px);
+  @media (min-width: 1024px) {
+    --r-h: min(calc(var(--hero-h) - var(--nav-h) - 32px), 1000px);
+    --r-w: calc(var(--r-h) * 268 / 290);
+    --copy-w: calc(103vw - var(--r-w) - max(var(--gutter), (100vw - var(--container)) / 2) - 48px);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: var(--radius-sm);
+  background: var(--color-violet);
+  color: #fff;
+  font: 600 1.0625rem/1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 200ms var(--ease-out-expo),
+    transform 200ms var(--ease-out-expo);
+  &:hover {
+    background: var(--color-violet-press);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  & svg {
+    transition: transform 200ms var(--ease-out-expo);
+  }
+  &:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@utility text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms var(--ease-out-expo);
+  &:hover {
+    text-decoration-color: var(--color-violet);
+  }
+}

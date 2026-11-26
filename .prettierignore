@@ -1,0 +1,12 @@
+.next
+out
+node_modules
+package-lock.json
+next-env.d.ts
+.agents
+.claude
+.cursor
+.impeccable
+.pi
+assets
+*.md

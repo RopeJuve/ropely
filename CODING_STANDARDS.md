@@ -1,0 +1,90 @@
+# Coding standards
+
+How code is written in this repo: the Ropely marketing site (Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4). These rules apply to people and AI agents alike. Design and content rules live in [DESIGN.md](DESIGN.md) and [PRODUCT.md](PRODUCT.md). This file points to them rather than repeating them.
+
+Anything marked **(enforced)** is checked by tooling. Everything else is checked in review.
+
+## Before you commit
+
+```bash
+npm run check   # typecheck + lint + format check + tests; must pass
+```
+
+- On every commit, a pre-commit hook (Husky + lint-staged) runs Prettier and `eslint --fix` on the staged files. **(enforced)** Don't skip it with `--no-verify`.
+- CI runs `npm run check` and `npm run build` on every pull request (`.github/workflows/check.yml`). **(enforced)**
+- Other scripts: `npm run format` (write formatting), `npm run lint:fix`, `npm run test:watch`.
+
+## Git
+
+- Work on short-lived branches off `main` and merge back through a pull request.
+- Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `style:` (visual/design changes), `refactor:`, `test:`, `docs:`, `chore:`. Write the subject in the imperative and say what changed for the visitor where possible, for example `fix: keep hero CTA in view on short laptop screens`.
+- Never commit secrets, `.env*.local`, or `.claude/settings.local.json`.
+
+## TypeScript
+
+- `strict`, `noUncheckedIndexedAccess` and `noFallthroughCasesInSwitch` are on. **(enforced)**
+- No `any`. **(enforced)** Use `unknown` and narrow it instead.
+- No `as` casts in components. The only sanctioned casts live in small helpers. For example, CSS custom properties go through `cssVars()` in [lib/cssVars.ts](lib/cssVars.ts), never `as React.CSSProperties`.
+- Use `type`, not `interface`. **(enforced)** Type-only imports are marked as such (`import type { Metadata } from "next"`). **(enforced)**
+- Use the `@/` alias, never parent-relative imports such as `../`. **(enforced)**
+
+## Formatting
+
+- Prettier with a print width of 120 and its other defaults (double quotes, semicolons, trailing commas). **(enforced)**
+- `prettier-plugin-tailwindcss` sorts class names in `className`, and in `cx()` calls. **(enforced)** Don't hand-sort classes.
+- Markdown files are not auto-formatted, so their prose wrapping is preserved.
+
+## Styling (Tailwind CSS v4)
+
+- **Tokens first.** Brand colours, fonts, radii, easing, breakpoints and animations are defined in `@theme` in [app/globals.css](app/globals.css). Use the token utilities: `bg-violet`, `text-mist`, `border-rule-dark`, `font-display`, `rounded-sm`, `animate-step-in`.
+- **No raw hex values in classes.** If a colour is missing, add it to `@theme` and to DESIGN.md first.
+- **Arbitrary values are a last resort.** Use them for fluid `clamp()` sizes and one-off geometry such as `text-[clamp(...)]`, `max-w-[34em]` or `min-[960px]:`. If the same arbitrary value appears in three places, make it a token.
+- **Classes live inline in JSX.** When a class list is long or reused, give it a named constant near the top of the file (`const h2 = "..."`) or split it across several strings in a `cx()` call. Never use string concatenation with `+` or template literals.
+- **Use `cx()` for conditional classes** ([lib/cx.ts](lib/cx.ts)): `cx(base, isOn && "bg-lavender")`. Don't add `clsx`/`classnames`.
+- **Custom CSS goes only in `globals.css`**, as a named `@utility`, and only for patterns used in several places or that utilities can't express (`btn`, `text-link`, `container-page`, `hero-geometry`). Base element styles go in `@layer base`.
+- No CSS modules, styled-components or inline `style` for anything other than CSS custom properties. **(enforced for CSS modules)**
+- Every animation has a `motion-reduce:` fallback.
+
+## Components and files
+
+- **Server Components by default.** Add `"use client"` only to a component that needs state, effects or event handlers, and keep that component as small as possible. Pages and layouts stay server-side.
+- One component per file in `components/`, with a PascalCase file name that matches the component (`EnquiryForm.tsx`).
+- Use named exports (`export function Workflow`). The exceptions are what Next requires: `page.tsx`, `layout.tsx` and config files use default exports.
+- Props get a `type` named `<Component>Props` when there is more than one prop.
+- Site-wide facts (name, location, contact email) live in [lib/site.ts](lib/site.ts). Page copy stays next to the section that renders it, as typed arrays at the top of the file (see `services` in `app/page.tsx`).
+- Small pure helpers go in `lib/`, with a camelCase file name that matches the export (`lib/cx.ts`, `lib/cssVars.ts`).
+- Next.js 16 differs from older versions. Check `node_modules/next/dist/docs/` before using an API you remember from Next 13–15 (see [AGENTS.md](AGENTS.md)).
+
+## Naming
+
+- camelCase for variables, functions and module-level constant data (`services`, `flows`, `emailPattern`). Don't use SCREAMING_CASE.
+- PascalCase for components and types.
+- Event handlers are `handleX` (`handleSubmit`). Callback props are `onX`.
+- Booleans read as questions: `built`, `decorative`, `isOpen`.
+
+## Accessibility, content and design
+
+These are code-level restatements; the source of truth is DESIGN.md and PRODUCT.md.
+
+- Target WCAG 2.2 AA. ESLint runs `jsx-a11y` in strict mode. **(enforced)**
+- Use semantic elements first: `<button>` for actions and `<a>` for navigation, never a clickable `<div>`. Each section has an accessible name (`aria-labelledby` pointing to its heading).
+- Every input has a visible `<label>`. Errors are linked with `aria-describedby`, and the first invalid field receives focus.
+- Touch targets are at least 44×44px (`min-h-11`).
+- Violet is used only for the R monogram and the primary action. Cyan is only a status dot on dark backgrounds. See DESIGN.md, Colors.
+- No eyebrow labels above headings.
+- No made-up proof: no metrics, testimonials, client logos or case studies that the studio cannot back up (PRODUCT.md, Evidence on Hand).
+- `suppressHydrationWarning` is allowed only on elements that browser extensions modify (`<body>`, form fields), with a comment that says so.
+
+## Tests
+
+- Vitest with Testing Library (jsdom). Test files sit next to the file they test as `Component.test.tsx`.
+- Test behaviour that has logic: validation, state changes and generated output (for example, the enquiry form's mailto link and the workflow switch). Don't test static markup or copy.
+- Query the way a user would: `getByRole` and `getByLabelText` before anything else, and `userEvent` rather than `fireEvent`.
+- Visual checks are manual, using Impeccable screenshots (`.claude/skills/impeccable/scripts/impeccable shot http://localhost:3000/ --viewport 1536x695,390x844`).
+
+## Dependencies and environment
+
+- Keep runtime dependencies minimal: `next`, `react` and `react-dom` today. A new runtime dependency needs a stated reason in its pull request. Prefer a few lines in `lib/` over a package.
+- `npm audit` must show no high or critical issues.
+- Every environment variable is listed in [.env.example](.env.example) with a comment. Copy it to `.env.local` for local values.
+- Only variables prefixed `NEXT_PUBLIC_` reach the browser, so they never hold secrets. No secrets in code.
