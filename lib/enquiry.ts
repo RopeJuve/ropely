@@ -1,0 +1,57 @@
+import { enquiryMessages } from "@/content/enquiry";
+
+/**
+ * The enquiry form's logic, free of React and the DOM:
+ * read the submitted fields, validate them, and build the email that carries them.
+ */
+
+export type Enquiry = {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+  needs: string[];
+};
+
+/** fields that can be invalid, in the order the form shows them (the first one gets focus) */
+export type EnquiryErrors = Partial<Record<"name" | "email" | "message", string>>;
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const minMessageLength = 10;
+
+/** reads the form's named fields and trims them; a missing field reads as "" */
+export function readEnquiry(data: FormData): Enquiry {
+  const text = (key: string) => String(data.get(key) ?? "").trim();
+  return {
+    name: text("name"),
+    email: text("email"),
+    company: text("company"),
+    message: text("message"),
+    needs: data.getAll("needs").map(String),
+  };
+}
+
+/** returns a message for each invalid field; an empty object means the enquiry can be sent */
+export function validateEnquiry(enquiry: Enquiry): EnquiryErrors {
+  const { errors } = enquiryMessages;
+  const result: EnquiryErrors = {};
+  if (!enquiry.name) result.name = errors.nameMissing;
+  if (!enquiry.email) result.email = errors.emailMissing;
+  else if (!emailPattern.test(enquiry.email)) result.email = errors.emailInvalid;
+  if (enquiry.message.length < minMessageLength) result.message = errors.messageTooShort;
+  return result;
+}
+
+/** a mailto: URL addressed to `inbox`, with the enquiry as subject and body */
+export function buildMailto(enquiry: Enquiry, inbox: string): string {
+  const subject = `Project enquiry from ${enquiry.name}${enquiry.company ? `, ${enquiry.company}` : ""}`;
+  const lines = [
+    `Name: ${enquiry.name}`,
+    `Email: ${enquiry.email}`,
+    ...(enquiry.company ? [`Company: ${enquiry.company}`] : []),
+    ...(enquiry.needs.length > 0 ? [`Looking for: ${enquiry.needs.join(", ")}`] : []),
+    "",
+    enquiry.message,
+  ];
+  return `mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}

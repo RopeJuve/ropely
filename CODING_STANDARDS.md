@@ -66,15 +66,51 @@ npm run check   # typecheck + lint + format check + tests; must pass
 - No CSS modules, styled-components or inline `style` for anything other than CSS custom properties. **(enforced for CSS modules)**
 - Every animation has a `motion-reduce:` fallback.
 
+## Project structure
+
+```
+app/                    routes only: page.tsx composes sections, layout.tsx, globals.css
+components/
+  sections/             one file per page section (Hero, Services, …, SiteHeader, SiteFooter)
+  ui/                   small shared building blocks with no business logic (Logo, Monogram, ArrowIcon, SectionHeading)
+  *.tsx                 interactive features ("use client"): EnquiryForm, Workflow
+content/                typed copy and data, no JSX and no logic (services, process, workflow, enquiry, navigation)
+lib/                    pure TypeScript: logic and helpers, no React (enquiry, site, cx, cssVars)
+hooks/                  custom React hooks; created when the first one is needed
+```
+
+Where does it go?
+
+| You are adding… | Put it in |
+| --- | --- |
+| A new page section | `components/sections/<Name>.tsx`, then add it to `app/page.tsx` |
+| A list the page loops over, or messages that logic returns | `content/<topic>.ts` |
+| A one-off heading, paragraph or label | Inline in the section's JSX, until we add translations |
+| Logic that doesn't need React (validation, formatting, building URLs) | `lib/<topic>.ts` with `lib/<topic>.test.ts` |
+| A piece of UI used in two or more places | `components/ui/` |
+| Something interactive with its own state | `components/<Name>.tsx`, with `"use client"` |
+| A fact about the business (name, location, inbox, SEO text) | [lib/site.ts](lib/site.ts) |
+
+Dependencies point one way: `app` → `components/sections` → `components/*` and `components/ui` → `hooks` → `lib` → `content`. `content/` imports nothing except other `content/` files, `lib/` imports at most types from React, and `components/ui/` never imports sections or content. **(enforced)**
+
 ## Components and files
 
-- **Server Components by default.** Add `"use client"` only to a component that needs state, effects or event handlers, and keep that component as small as possible. Pages and layouts stay server-side.
-- One component per file in `components/`, with a PascalCase file name that matches the component (`EnquiryForm.tsx`).
+- **Server Components by default.** Add `"use client"` only to a component that needs state, effects or event handlers, and keep that component as small as possible. Pages, layouts and sections stay server-side.
+- **Keep logic out of components.** When a handler does more than wire events to state, move the logic into a pure function in `lib/` and test it there. See `EnquiryForm`, which calls `readEnquiry`, `validateEnquiry` and `buildMailto` from [lib/enquiry.ts](lib/enquiry.ts).
+- One component per file, with a PascalCase file name that matches the component (`EnquiryForm.tsx`).
 - Use named exports (`export function Workflow`). The exceptions are what Next requires: `page.tsx`, `layout.tsx` and config files use default exports.
-- Props get a `type` named `<Component>Props` when there is more than one prop.
-- Site-wide facts (name, location, contact email) live in [lib/site.ts](lib/site.ts). Page copy stays next to the section that renders it, as typed arrays at the top of the file (see `services` in `app/page.tsx`).
-- Small pure helpers go in `lib/`, with a camelCase file name that matches the export (`lib/cx.ts`, `lib/cssVars.ts`).
+- Props get a `type` named `<Component>Props` when there is more than one prop. Prefer a small set of meaningful variants (`tone="dark"`, `size="small"`) over passing class names through.
+- Content files export typed, read-only data (`readonly Service[]`, `as const`). Their types describe the content, not the markup: `{ allergy: { text, flagged } }`, not `{ allergyClassName }`.
+- Never name a module-level variable after a global (`process`, `window`, `document`, `name`, `location`).
+- Small pure helpers go in `lib/`, with a camelCase file name that matches the main export (`lib/cx.ts`, `lib/cssVars.ts`).
 - Next.js 16 differs from older versions. Check `node_modules/next/dist/docs/` before using an API you remember from Next 13–15 (see [AGENTS.md](AGENTS.md)).
+
+## Custom hooks
+
+- Hooks live in `hooks/`, one per file, named `useThing.ts` with a camelCase name that starts with `use`. Their tests sit next to them (`useThing.test.ts`, using `renderHook`).
+- Extract a hook only when it holds state or effects **and** either has a second user or makes a component clearly easier to test. A hook that only passes values through to `useState` adds a layer without adding anything.
+- Pure logic never goes in a hook. Put it in `lib/` and call it from the hook or component.
+- Hooks return a small object or tuple and never JSX. Name the return values from the caller's point of view (`{ status, submit }`).
 
 ## Naming
 
@@ -99,7 +135,8 @@ These are code-level restatements; the source of truth is DESIGN.md and PRODUCT.
 ## Tests
 
 - Vitest with Testing Library (jsdom). Test files sit next to the file they test as `Component.test.tsx`.
-- Test behaviour that has logic: validation, state changes and generated output (for example, the enquiry form's mailto link and the workflow switch). Don't test static markup or copy.
+- Test behaviour that has logic: validation, state changes and generated output. Don't test static markup or copy.
+- Test logic at its own level first. Pure functions in `lib/` get direct unit tests (`lib/enquiry.test.ts`). Component tests then cover only the wiring a user sees: focus moves, messages appear, the email opens.
 - Query the way a user would: `getByRole` and `getByLabelText` before anything else, and `userEvent` rather than `fireEvent`.
 - Visual checks are manual, using Impeccable screenshots (`.claude/skills/impeccable/scripts/impeccable shot http://localhost:3000/ --viewport 1536x695,390x844`).
 

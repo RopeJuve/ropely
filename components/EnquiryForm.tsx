@@ -1,23 +1,15 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type FormEvent } from "react";
 
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
+import { enquiryMessages, enquiryNeeds } from "@/content/enquiry";
 import { cx } from "@/lib/cx";
+import { buildMailto, readEnquiry, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { site } from "@/lib/site";
 
-const needs = [
-  "Website",
-  "Online shop",
-  "Custom software",
-  "Restaurant ordering",
-  "Automation",
-  "Not sure yet",
-] as const;
-
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
-type Status = "idle" | "opened" | "unavailable";
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+type Status = keyof typeof enquiryMessages.status;
+type FieldName = "name" | "email" | "company" | "message";
 
 const label = "text-[0.9375rem] font-semibold text-off-white";
 const input = cx(
@@ -30,27 +22,16 @@ const error = "text-[0.9375rem] text-error";
 
 export function EnquiryForm() {
   const id = useId();
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const company = String(data.get("company") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    const chosen = data.getAll("needs").map(String);
+    const enquiry = readEnquiry(new FormData(event.currentTarget));
+    const nextErrors = validateEnquiry(enquiry);
 
-    const next: Errors = {};
-    if (!name) next.name = "Please add your name so we know who to reply to.";
-    if (!email) next.email = "Please add your email address so we can reply.";
-    else if (!emailPattern.test(email))
-      next.email = "That email address looks incomplete. Check for a missing @ or domain.";
-    if (message.length < 10) next.message = "Tell us a little about your project, even one or two sentences.";
-
-    setErrors(next);
-    const firstInvalid = Object.keys(next)[0];
+    setErrors(nextErrors);
+    const firstInvalid = Object.keys(nextErrors)[0];
     if (firstInvalid) {
       document.getElementById(`${id}-${firstInvalid}`)?.focus();
       return;
@@ -64,30 +45,29 @@ export function EnquiryForm() {
       return;
     }
 
-    const subject = `Project enquiry from ${name}${company ? `, ${company}` : ""}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      company ? `Company: ${company}` : false,
-      chosen.length > 0 && `Looking for: ${chosen.join(", ")}`,
-      "",
-      message,
-    ]
-      .filter((line): line is string => typeof line === "string")
-      .join("\n");
-
-    window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = buildMailto(enquiry, site.contactEmail);
     setStatus("opened");
   }
 
-  const field = (name: keyof Errors) => ({
-    id: `${id}-${name}`,
-    name,
-    "aria-invalid": errors[name] ? true : undefined,
-    "aria-describedby": errors[name] ? `${id}-${name}-error` : undefined,
-    // password-manager extensions (e.g. Dashlane) tag form fields before hydration
-    suppressHydrationWarning: true,
-  });
+  /** shared wiring for every text field: id, name, and the link to its error message */
+  const field = (name: FieldName) => {
+    const message = name === "company" ? undefined : errors[name];
+    return {
+      id: `${id}-${name}`,
+      name,
+      "aria-invalid": message ? true : undefined,
+      "aria-describedby": message ? `${id}-${name}-error` : undefined,
+      // password-manager extensions (e.g. Dashlane) tag form fields before hydration
+      suppressHydrationWarning: true,
+    };
+  };
+
+  const fieldError = (name: keyof EnquiryErrors) =>
+    errors[name] && (
+      <p id={`${id}-${name}-error`} className={error}>
+        {errors[name]}
+      </p>
+    );
 
   return (
     <form className="grid gap-7" onSubmit={handleSubmit} noValidate suppressHydrationWarning>
@@ -97,22 +77,14 @@ export function EnquiryForm() {
             Your name
           </label>
           <input {...field("name")} type="text" autoComplete="name" required className={input} />
-          {errors.name && (
-            <p id={`${id}-name-error`} className={error}>
-              {errors.name}
-            </p>
-          )}
+          {fieldError("name")}
         </div>
         <div className="grid gap-2.5">
           <label htmlFor={`${id}-email`} className={label}>
             Email
           </label>
           <input {...field("email")} type="email" autoComplete="email" inputMode="email" required className={input} />
-          {errors.email && (
-            <p id={`${id}-email-error`} className={error}>
-              {errors.email}
-            </p>
-          )}
+          {fieldError("email")}
         </div>
       </div>
 
@@ -120,20 +92,13 @@ export function EnquiryForm() {
         <label htmlFor={`${id}-company`} className={label}>
           Company <span className="font-normal text-mist">(optional)</span>
         </label>
-        <input
-          id={`${id}-company`}
-          name="company"
-          type="text"
-          autoComplete="organization"
-          className={input}
-          suppressHydrationWarning
-        />
+        <input {...field("company")} type="text" autoComplete="organization" className={input} />
       </div>
 
       <fieldset className="grid min-w-0 gap-2.5">
         <legend className={cx(label, "mb-2.5")}>What do you need?</legend>
         <div className="flex flex-wrap gap-2.5">
-          {needs.map((need) => (
+          {enquiryNeeds.map((need) => (
             <label key={need} className="group relative cursor-pointer">
               <input
                 type="checkbox"
@@ -168,25 +133,16 @@ export function EnquiryForm() {
           required
           className={cx(input, "min-h-[140px] resize-y")}
         />
-        {errors.message && (
-          <p id={`${id}-message-error`} className={error}>
-            {errors.message}
-          </p>
-        )}
+        {fieldError("message")}
       </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
         <button type="submit" className="btn" suppressHydrationWarning>
           Send enquiry
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
+          <ArrowIcon />
         </button>
         <p className="max-w-[44ch] flex-[1_1_260px] text-[0.9375rem] text-mist" role="status">
-          {status === "opened" &&
-            "Your email app should now open with your enquiry filled in. Press send there to reach us."}
-          {status === "unavailable" && "Sorry, our enquiry inbox isn't connected yet. Please try again soon."}
-          {status === "idle" && "Opens your email app with everything filled in, ready to send."}
+          {enquiryMessages.status[status]}
         </p>
       </div>
     </form>

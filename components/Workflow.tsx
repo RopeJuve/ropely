@@ -2,35 +2,9 @@
 
 import { useId, useState } from "react";
 
+import { flowOrder, flows, type FlowKey, type TicketEvent } from "@/content/workflow";
 import { cssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
-
-type Step = { text: string; manual: boolean };
-
-const flows: Record<"today" | "built", { label: string; steps: Step[] }> = {
-  today: {
-    label: "Today",
-    steps: [
-      { text: "A guest phones in an order during the dinner rush", manual: true },
-      { text: "Someone writes it down on paper", manual: true },
-      { text: "The ticket is walked to the kitchen", manual: true },
-      { text: "The kitchen has an allergy question, so staff call the guest back", manual: true },
-      { text: "The guest calls again to ask if it's ready", manual: true },
-      { text: "After closing, the orders get typed into a spreadsheet", manual: true },
-    ],
-  },
-  built: {
-    label: "With your own tool",
-    steps: [
-      { text: "The guest orders on your website, with allergies asked up front", manual: false },
-      { text: "The order appears on the kitchen screen", manual: false },
-      { text: "The guest gets a text when it's ready", manual: false },
-      { text: "Sales go straight into your reports", manual: false },
-    ],
-  },
-};
-
-type FlowKey = keyof typeof flows;
 
 /* The strand: steps hang off one line. Broken when work is passed by hand, continuous when the tool carries it. */
 const connector = {
@@ -52,11 +26,17 @@ const connector = {
 const label = "font-mono text-xs font-medium uppercase tracking-[0.08em] text-mist";
 const statusDot =
   "relative pl-[18px] before:absolute before:left-0 before:top-[0.5em] before:size-2 before:rounded-full before:border-[1.5px]";
+const statusDotState: Record<TicketEvent["state"], string> = {
+  done: "text-off-white before:border-mist before:bg-mist",
+  active: "text-off-white before:border-cyan before:bg-cyan",
+  next: "text-mist before:border-mist",
+};
 
 export function Workflow() {
   const [active, setActive] = useState<FlowKey>("today");
   const groupId = useId();
   const flow = flows[active];
+  const { ticket } = flow;
   const built = active === "built";
   const manualCount = flow.steps.filter((s) => s.manual).length;
 
@@ -76,7 +56,7 @@ export function Workflow() {
           role="group"
           aria-label="Compare workflows"
         >
-          {(Object.keys(flows) as FlowKey[]).map((key) => (
+          {flowOrder.map((key) => (
             <button
               key={key}
               type="button"
@@ -135,35 +115,31 @@ export function Workflow() {
           aria-label="The order as the kitchen sees it"
         >
           <div className="mb-3.5 flex justify-between gap-4 border-b border-dashed border-rule-input pb-3.5">
-            <span>{built ? "Order 0214 · Pickup 19:55" : "Order: paper slip"}</span>
+            <span>{ticket.heading}</span>
             <span className="text-xs tracking-[0.08em] text-mist uppercase">Sample</span>
           </div>
           <dl className="grid gap-3 [&_dt]:pt-0.5 [&_dt]:text-xs [&_dt]:tracking-[0.06em] [&_dt]:text-mist [&_dt]:uppercase [&>div]:grid [&>div]:grid-cols-[9ch_1fr] [&>div]:gap-3">
             <div>
               <dt>Items</dt>
-              <dd>{built ? "2× Pasta al limone, 1× Insalata mista" : "2 pasta, salad? (hard to read)"}</dd>
+              <dd>{ticket.items}</dd>
             </div>
             <div>
               <dt>Allergy</dt>
-              <dd className={built ? undefined : "text-lavender"}>
-                {built ? "Tree nuts. Asked at checkout." : "Unknown. Call the guest back."}
-              </dd>
+              <dd className={ticket.allergy.flagged ? "text-lavender" : undefined}>{ticket.allergy.text}</dd>
             </div>
             <div>
               <dt>Status</dt>
               <dd>
-                {built ? (
+                {ticket.status.kind === "timeline" ? (
                   <ol className="grid gap-1.5">
-                    <li className={cx(statusDot, "text-off-white before:border-mist before:bg-mist")}>
-                      Received 19:42
-                    </li>
-                    <li className={cx(statusDot, "text-off-white before:border-cyan before:bg-cyan")}>
-                      In kitchen 19:44
-                    </li>
-                    <li className={cx(statusDot, "text-mist before:border-mist")}>Ready: guest gets a text</li>
+                    {ticket.status.events.map((event) => (
+                      <li key={event.text} className={cx(statusDot, statusDotState[event.state])}>
+                        {event.text}
+                      </li>
+                    ))}
                   </ol>
                 ) : (
-                  <span className="text-lavender">Ask the kitchen.</span>
+                  <span className="text-lavender">{ticket.status.text}</span>
                 )}
               </dd>
             </div>

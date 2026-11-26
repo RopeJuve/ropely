@@ -170,7 +170,7 @@ components:
 
 > **Single source of truth for the Ropely marketing website.** Read this before designing or changing any user-facing page. The supplied 24-page Ropely Brand Book is the authority for brand identity. This file translates it into practical frontend decisions.
 >
-> The frontmatter and the eight canonical sections below record the system as shipped on the homepage (`app/page.tsx`, `app/globals.css`, `components/*`). The brand brief that preceded the build is kept in full after them. Where the build deliberately departs from the brief, the build is recorded and the reason noted.
+> The frontmatter and the eight canonical sections below record the system as shipped on the homepage (`app/page.tsx`, `components/sections/*`, `components/*`, `content/*`, `app/globals.css`). The brand brief that preceded the build is kept in full after them. Where the build deliberately departs from the brief, the build is recorded and the reason noted.
 
 ## Overview
 
@@ -454,7 +454,7 @@ The generated reference is a concept image, not final vector artwork. Rebuild th
 **Asset status**
 The previous SVGs in `assets/logo/` are exploratory vector drafts and are not yet the final approved master. Treat the selected PNG as a visual reference only. The next design iteration must create production-ready SVG paths and export all logo family variants from one approved master.
 
-> **Build note (interim mark).** The homepage's `components/Monogram.tsx` and `app/icon.svg` use an interim three-path trace of the approved concept so the page could ship. It is not the production master. The logo master must still be produced; when it exists, replace the paths in `Monogram.tsx` (keeping the bowl / diagonal / stem split that the join animation depends on) and regenerate the favicon from it. The nav and footer use horizontal lockups (symbol left, live Sora wordmark right) because the layout requires it.
+> **Build note (interim mark).** The homepage's `components/ui/Monogram.tsx` and `app/icon.svg` use an interim three-path trace of the approved concept so the page could ship. It is not the production master. The logo master must still be produced; when it exists, replace the paths in `Monogram.tsx` (keeping the bowl / diagonal / stem split that the join animation depends on) and regenerate the favicon from it. The nav and footer use horizontal lockups (symbol left, live Sora wordmark right) because the layout requires it.
 
 ## Brand voice and copy
 
