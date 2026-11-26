@@ -76,13 +76,13 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header className="absolute inset-x-0 top-0 z-10 flex h-[var(--nav-h)] items-center gap-10 px-[var(--gutter)]">
+      <header className="absolute inset-x-0 top-0 z-10 container-page flex h-[var(--nav-h)] items-center gap-10">
         <a
           href="#top"
           className="inline-flex min-h-11 items-center gap-2.5 no-underline"
           aria-label="Ropely, back to top"
         >
-          <Monogram className="h-[26px] w-auto" />
+          <Monogram className="h-7 w-auto" />
           <span className="font-display text-2xl leading-none font-bold tracking-[-0.03em]">ropely</span>
         </a>
         <nav aria-label="Main" className="ml-auto hidden gap-8 lg:flex">
@@ -117,18 +117,18 @@ export default function Home() {
           <Monogram
             animated
             className={cx(
-              "absolute top-[var(--nav-h)] -right-[150px] z-0 h-[470px] w-auto",
+              "absolute top-[calc(var(--nav-h)+1rem)] -right-[150px] z-0 h-[470px] w-auto",
               "max-[359px]:-right-[110px] max-[359px]:h-[340px] md:-right-[170px] md:h-[560px]",
-              "min-[1024px]:top-auto min-[1024px]:right-[-3vw] min-[1024px]:bottom-8 min-[1024px]:h-[var(--r-h)]",
+              "desk:top-auto desk:right-[-3vw] desk:bottom-8 desk:h-[var(--r-h)]",
             )}
           />
           <div
             className={cx(
               "relative z-1 container-page flex flex-1 flex-col justify-between gap-12 pt-[340px] pb-10",
-              "max-[359px]:pt-[240px] min-[1024px]:pt-0 min-[1024px]:pb-8 md:pt-[420px]",
+              "max-[359px]:pt-[240px] md:pt-[420px] desk:pt-0 desk:pb-8",
             )}
           >
-            <div className="min-[1024px]:flex min-[1024px]:flex-1 min-[1024px]:flex-col min-[1024px]:justify-center">
+            <div className="desk:flex desk:flex-1 desk:flex-col desk:justify-center">
               {/* sized by width and height, so wide-but-short laptop screens keep everything in view */}
               <h1
                 id="hero-title"
@@ -136,7 +136,7 @@ export default function Home() {
               >
                 Websites, shops and the software behind&nbsp;them.
               </h1>
-              <div className="min-[1024px]:max-w-[var(--copy-w)]">
+              <div className="desk:max-w-[var(--copy-w)]">
                 <p className="mt-6 max-w-[34em] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
                   Ropely is a digital studio in Wiesbaden. We design and build the tools that bring you more customers
                   and take manual work off your desk, with one team from first conversation to launch.
@@ -157,7 +157,7 @@ export default function Home() {
               className={cx(
                 "grid grid-cols-[repeat(3,auto)] justify-start gap-x-4 gap-y-2 border-t border-charcoal pt-4",
                 "font-display text-[0.9375rem]/[1.3] font-semibold tracking-[-0.01em] whitespace-nowrap",
-                "max-[389px]:grid-cols-1 min-[1024px]:max-w-[min(var(--copy-w),560px)] min-[1024px]:justify-between min-[1024px]:text-base",
+                "max-[389px]:grid-cols-1 desk:max-w-[min(var(--copy-w),560px)] desk:justify-between desk:text-base",
               )}
             >
               <li>More customers</li>

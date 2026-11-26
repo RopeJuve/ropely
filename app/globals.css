@@ -20,6 +20,7 @@
 
   --breakpoint-md: 45rem; /* 720px */
   --breakpoint-lg: 56.25rem; /* 900px */
+  --breakpoint-desk: 64rem; /* 1024px: the hero's full-height R layout */
   --breakpoint-xl: 68.75rem; /* 1100px */
 
   --radius-sm: 6px;
