@@ -9,3 +9,4 @@ next-env.d.ts
 # local tooling and editor state
 .claude/settings.local.json
 *.stackdump
+.impeccable/hook.cache.json
