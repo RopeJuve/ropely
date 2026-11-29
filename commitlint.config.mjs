@@ -22,6 +22,7 @@ const config = {
         "footer",
         "form",
         "workflow",
+        "products",
         "content",
         "design-system",
         "seo",
