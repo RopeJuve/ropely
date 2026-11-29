@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Logo } from "@/components/ui/Logo";
 import { mainNavigation, primaryAction } from "@/content/navigation";
 import { cx } from "@/lib/cx";
@@ -7,17 +9,17 @@ const navLink = "inline-flex min-h-11 items-center text-[0.9375rem] font-medium 
 export function SiteHeader() {
   return (
     <header className="absolute inset-x-0 top-0 z-10 container-page flex h-[var(--nav-h)] items-center gap-10">
-      <a href="#top" className="inline-flex min-h-11 items-center no-underline" aria-label="Ropely, back to top">
+      <Link href="/#top" className="inline-flex min-h-11 items-center no-underline" aria-label="Ropely, home">
         <Logo />
-      </a>
+      </Link>
       <nav aria-label="Main" className="ml-auto hidden gap-8 lg:flex">
         {mainNavigation.map((item) => (
-          <a key={item.href} href={item.href} className={cx(navLink, "no-underline hover:text-deep-violet")}>
+          <Link key={item.href} href={item.href} className={cx(navLink, "no-underline hover:text-deep-violet")}>
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
-      <a
+      <Link
         href={primaryAction.href}
         className={cx(
           navLink,
@@ -25,7 +27,7 @@ export function SiteHeader() {
         )}
       >
         {primaryAction.label}
-      </a>
+      </Link>
     </header>
   );
 }
