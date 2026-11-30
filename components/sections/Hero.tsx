@@ -35,16 +35,16 @@ export function Hero() {
           </h1>
           <div className="desk:max-w-[var(--copy-w)]">
             <p className="mt-6 max-w-[34em] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
-              Ropely is a digital studio in Wiesbaden. We design and build the tools that bring you more customers and
-              take manual work off your desk, with one team from first conversation to launch.
+              From professional websites to custom software, Ropely helps businesses turn ideas into useful digital
+              products. A digital studio in Wiesbaden, with one team from first conversation to launch.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a href="#contact" className="btn">
-                Tell us about your project
+                Start a project
                 <ArrowIcon />
               </a>
               <a href="#services" className="text-link">
-                See what we build
+                Explore services
               </a>
             </div>
           </div>

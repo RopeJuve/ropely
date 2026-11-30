@@ -28,7 +28,7 @@ npm run check   # typecheck + lint + format check + tests; must pass
 
 - **Types:** `feat` (something new for the visitor), `fix` (a bug), `style` (visual/design change, no new behaviour), `refactor` (no visible change), `perf`, `test`, `docs`, `chore`, `ci`, `build`, `revert`.
 - **Scopes** are optional. Leave the scope out for a change that spans the whole site. When you use one, it must be one of:
-  - page parts: `header`, `hero`, `services`, `software`, `audience`, `process`, `contact`, `footer`, `form`, `workflow`, `products` (the products list and product pages)
+  - page parts: `header`, `hero`, `services`, `software`, `audience`, `process`, `pricing`, `faq`, `contact`, `footer`, `form`, `workflow`, `products` (the products list and product pages)
   - cross-cutting: `content` (copy in `content/`), `design-system` (tokens, `globals.css`, `components/ui`), `seo`, `a11y`
   - repo: `deps`, `tooling`, `ci`, `docs`
 

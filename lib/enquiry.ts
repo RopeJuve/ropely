@@ -1,4 +1,4 @@
-import { enquiryMessages } from "@/content/enquiry";
+import { enquiryMessages, enquiryPathKeys, enquiryPaths, type EnquiryPath } from "@/content/enquiry";
 
 /**
  * The enquiry form's logic, free of React and the DOM:
@@ -54,4 +54,9 @@ export function buildMailto(enquiry: Enquiry, inbox: string): string {
     enquiry.message,
   ];
   return `mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+/** the enquiry path a link hash opens ("#website-quote" → "website"); any other hash is the general path */
+export function enquiryPathFromHash(hash: string): EnquiryPath {
+  return enquiryPathKeys.find((key) => enquiryPaths[key].hash === hash) ?? "general";
 }

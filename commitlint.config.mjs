@@ -18,6 +18,8 @@ const config = {
         "software",
         "audience",
         "process",
+        "pricing",
+        "faq",
         "contact",
         "footer",
         "form",
