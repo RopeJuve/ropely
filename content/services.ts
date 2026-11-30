@@ -8,7 +8,7 @@ export type Service = {
 
 export const services: readonly Service[] = [
   {
-    name: "Websites",
+    name: "Websites & landing pages",
     outcome: "Turn more of the right visitors into enquiries.",
     detail: "Company sites and landing pages, written and designed around what your customers ask before they call.",
   },
@@ -28,8 +28,9 @@ export const services: readonly Service[] = [
     detail: "Ordering on your own site, kitchen screens and guest updates, so more orders come to you directly.",
   },
   {
-    name: "Automation",
+    name: "Automation & integrations",
     outcome: "Reduce repetitive admin and manual hand-offs.",
-    detail: "Connect the tools you already use so quotes, bookings, invoices and reports stop being copied by hand.",
+    detail:
+      "Connect the tools and APIs you already use so quotes, bookings, invoices and reports stop being copied by hand.",
   },
 ];
