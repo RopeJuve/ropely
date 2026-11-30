@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { enquiryMessages } from "@/content/enquiry";
-import { buildMailto, readEnquiry, validateEnquiry, type Enquiry } from "@/lib/enquiry";
+import { buildMailto, enquiryPathFromHash, readEnquiry, validateEnquiry, type Enquiry } from "@/lib/enquiry";
 
 const valid: Enquiry = {
   name: "Ana Weber",
@@ -74,5 +74,16 @@ describe("buildMailto", () => {
 
     expect(url.searchParams.get("subject")).toBe("Project enquiry from Ana Weber");
     expect(url.searchParams.get("body")).not.toMatch(/Company:|Looking for:/);
+  });
+});
+
+describe("enquiryPathFromHash", () => {
+  it("opens the website and software paths from their pricing links", () => {
+    expect(enquiryPathFromHash("#website-quote")).toBe("website");
+    expect(enquiryPathFromHash("#software-project")).toBe("software");
+  });
+
+  it.each(["", "#contact", "#pricing"])("treats %j as the general path", (hash) => {
+    expect(enquiryPathFromHash(hash)).toBe("general");
   });
 });

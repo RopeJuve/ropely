@@ -12,7 +12,7 @@ const originalLocation = window.location;
 
 beforeEach(() => {
   mockSite.contactEmail = "";
-  Object.defineProperty(window, "location", { configurable: true, value: { href: "" } });
+  Object.defineProperty(window, "location", { configurable: true, value: { href: "", hash: "" } });
 });
 
 afterEach(() => {
@@ -81,5 +81,14 @@ describe("EnquiryForm", () => {
     expect(url.searchParams.get("body")).toContain("Looking for: Online shop");
     expect(url.searchParams.get("body")).toContain("We take orders by phone");
     expect(screen.getByRole("status")).toHaveTextContent(/email app should now open/i);
+  });
+
+  it("ticks the website need and asks about the site when opened from a website quote link", () => {
+    Object.defineProperty(window, "location", { configurable: true, value: { href: "", hash: "#website-quote" } });
+    render(<EnquiryForm />);
+
+    expect(screen.getByLabelText("Website or landing page")).toBeChecked();
+    expect(screen.getByLabelText("Custom software")).not.toBeChecked();
+    expect(screen.getByLabelText("Tell us about your business and the site you need.")).toBeInTheDocument();
   });
 });

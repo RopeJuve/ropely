@@ -1,11 +1,11 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { enquiryMessages, enquiryNeeds } from "@/content/enquiry";
+import { enquiryMessages, enquiryNeeds, enquiryPaths } from "@/content/enquiry";
 import { cx } from "@/lib/cx";
-import { buildMailto, readEnquiry, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
+import { buildMailto, enquiryPathFromHash, readEnquiry, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { site } from "@/lib/site";
 
 type Status = keyof typeof enquiryMessages.status;
@@ -20,10 +20,28 @@ const input = cx(
 );
 const error = "text-[0.9375rem] text-error";
 
+/* the page's hash, kept in sync so a pricing link can open the matching enquiry path */
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+const readHash = () => window.location.hash;
+const serverHash = () => "";
+
 export function EnquiryForm() {
   const id = useId();
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+  const path = enquiryPaths[enquiryPathFromHash(useSyncExternalStore(subscribeToHash, readHash, serverHash))];
+
+  // arriving from "Request a website quote" or "Discuss your project" ticks that need; the visitor can untick it
+  useEffect(() => {
+    if (!path.need) return;
+    const checkboxes = formRef.current?.querySelectorAll<HTMLInputElement>('input[name="needs"]') ?? [];
+    const match = Array.from(checkboxes).find((checkbox) => checkbox.value === path.need);
+    if (match) match.checked = true;
+  }, [path.need]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,7 +88,7 @@ export function EnquiryForm() {
     );
 
   return (
-    <form className="grid gap-7" onSubmit={handleSubmit} noValidate suppressHydrationWarning>
+    <form ref={formRef} className="grid gap-7" onSubmit={handleSubmit} noValidate suppressHydrationWarning>
       <div className="grid gap-7 md:grid-cols-2 md:gap-6">
         <div className="grid gap-2.5">
           <label htmlFor={`${id}-name`} className={label}>
@@ -124,12 +142,12 @@ export function EnquiryForm() {
 
       <div className="grid gap-2.5">
         <label htmlFor={`${id}-message`} className={label}>
-          What slows your business down?
+          {path.messageLabel}
         </label>
         <textarea
           {...field("message")}
           rows={5}
-          placeholder="For example: we take orders by phone and lose track during the rush."
+          placeholder={path.placeholder}
           required
           className={cx(input, "min-h-35 resize-y")}
         />

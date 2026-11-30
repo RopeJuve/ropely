@@ -1,12 +1,50 @@
 /** the "What do you need?" choices in the enquiry form */
 export const enquiryNeeds = [
-  "Website",
+  "Website or landing page",
   "Online shop",
   "Custom software",
   "Restaurant ordering",
-  "Automation",
+  "Automation & integrations",
+  "Website care",
   "Not sure yet",
 ] as const;
+
+export type EnquiryNeed = (typeof enquiryNeeds)[number];
+
+export const enquiryPathKeys = ["general", "website", "software"] as const;
+
+/** where a visitor came from: a general "Start a project", or one of the two pricing paths */
+export type EnquiryPath = (typeof enquiryPathKeys)[number];
+
+export type EnquiryPathCopy = {
+  /** the link target that opens this path; it is an anchor inside the contact section */
+  hash: `#${string}`;
+  /** the need that is ticked when the visitor arrives on this path */
+  need: EnquiryNeed | null;
+  messageLabel: string;
+  placeholder: string;
+};
+
+export const enquiryPaths: Record<EnquiryPath, EnquiryPathCopy> = {
+  general: {
+    hash: "#contact",
+    need: null,
+    messageLabel: "What slows your business down?",
+    placeholder: "For example: we take orders by phone and lose track during the rush.",
+  },
+  website: {
+    hash: "#website-quote",
+    need: "Website or landing page",
+    messageLabel: "Tell us about your business and the site you need.",
+    placeholder: "For example: a 4-page site for our physiotherapy practice, with online booking links.",
+  },
+  software: {
+    hash: "#software-project",
+    need: "Custom software",
+    messageLabel: "What process or problem should it solve?",
+    placeholder: "For example: we take orders by phone and lose track during the rush.",
+  },
+};
 
 export const enquiryMessages = {
   errors: {
