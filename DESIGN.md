@@ -329,6 +329,15 @@ The page's signature interaction, on the charcoal band. A figure with a Sora cap
 ### Order ticket
 The tool's own output, set in mono because it is data. Graphite panel, 12px radius, Data Mono off-white text with tabular figures; a header row (order number left, "Sample" label right) over a 1px dashed Field Stroke divider; a definition list with 9ch mono labels in Mist. Unknown values on the paper-slip version ("Unknown. Call the guest back.", "Ask the kitchen.") are set in Lavender, not an error colour. The built version's status list uses 8px dots (done: filled Mist; current: Signal Cyan; pending: hollow Mist, "Ready: guest gets a text"). Always labelled as sample data.
 
+### Product card
+Ropely's own products sit at the end of the software band, under a Rule Dark hairline and an h3 ("Our own products"), as a list driven by `content/products.ts`. Each product is one bordered row (1px Rule Dark, 12px radius, border lifts to Mist on hover): the product's own logo at 40px beside its name (Sora 700, 24px), a Mist pitch (max 36ch) and a text link whose `::after` covers the whole card, so the card is a single target; the link's underline turns Lavender, not violet, on dark. The right side (7 of 12 columns from 900px, below the text on smaller screens) is a Graphite panel holding a real screen capture. A product's logo keeps its own colours; it is the product's identity, not a Ropely accent.
+
+### Screen capture
+`components/ui/ScreenCapture.tsx`: an authentic product screenshot through `next/image`, full width of its column, 12px radius, 1px hairline (Rule Light on off-white, Rule Dark on charcoal). No device chrome, no shadow, no tilt. Phone captures are held to 17.5rem wide. Every page that shows captures says once, in a caption, that they show sample data.
+
+### Product page
+`/products/<slug>`: the site header and footer, then an intro (product lockup, h1 at up to 76px, lede and actions on the 12-column split, a full-width capture with its sample-data caption, and a three-column roles list on a Rule Light hairline), then the flow: the process strand turned vertical at every width, one knot per step, with the step text in columns 1–4 and its captures in 5–12. A desktop capture and its phone version share a row 3:1; two desktop captures share it 1:1. The page closes on a charcoal band with one violet button. Header links point to `/#section`, so they work from any page.
+
 ### Footer lockup
 Charcoal footer continuing the contact close, separated by a Rule Dark top border, 40px block padding, Mist 15px text. Left: a horizontal lockup (24px violet R plus "ropely" wordmark in off-white, announced as one image named "Ropely") beside the tagline. Right (from 720px, right-aligned): descriptor and location, then the copyright line.
 

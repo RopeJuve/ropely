@@ -61,6 +61,8 @@ export default defineConfig([
   },
   {
     files: ["content/**/*.ts"],
+    // tests check content against the files it names, so they may read the disk
+    ignores: ["**/*.test.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
