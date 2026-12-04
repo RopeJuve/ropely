@@ -14,7 +14,16 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, type: "website", locale: site.locale },
+  alternates: { canonical: "/products/plate-vista" },
+  // this page's openGraph replaces the layout's, so it names the shared image again
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    locale: site.locale,
+    siteName: site.name,
+    images: "/opengraph-image",
+  },
 };
 
 /* Plate Vista's product page: what it is, then one order followed screen by screen */
