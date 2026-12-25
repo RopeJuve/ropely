@@ -8,7 +8,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="pt-[clamp(5rem,9vw,8rem)] pb-[clamp(6rem,11vw,10rem)]"
+      className="pt-[clamp(5rem,9vw,8rem)] pb-[clamp(3rem,5vw,4.5rem)]"
       aria-labelledby="process-title"
     >
       <div className="container-page">

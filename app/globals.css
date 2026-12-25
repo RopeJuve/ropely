@@ -201,16 +201,20 @@
   min-height: 3.5rem;
   padding: 0 1.75rem;
   border-radius: var(--radius-sm);
-  background: var(--color-violet);
+  /* two flat fills that meet at the R's angle; hover slides the darker one across */
+  background: linear-gradient(42deg, var(--color-violet-press) 50%, var(--color-violet) 50%) 100% 0 / 300% 100%;
   color: var(--color-white);
   font: 600 1.0625rem/1 var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color 200ms var(--ease-out-expo),
+    background-position 450ms var(--ease-out-expo),
     transform 200ms var(--ease-out-expo);
   &:hover {
-    background: var(--color-violet-press);
+    background-position: 0 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
   &:active {
     transform: translateY(1px);
@@ -477,10 +481,52 @@
   }
 }
 
+/*
+ * The hero's R, joined on load, comes apart again along the same three strokes as the hero leaves the screen.
+ * The load animation moves `transform`, this one `translate`, so the two never fight.
+ */
+@utility part-on-exit {
+  @variant scroll-motion {
+    view-timeline: --hero block;
+    & path {
+      animation-timeline: auto, --hero;
+      animation-range:
+        normal,
+        exit 0% exit 90%;
+    }
+    & path:nth-child(1) {
+      --part-x: 9%;
+      --part-y: -7.5%;
+      animation-name: join-bowl, part;
+    }
+    & path:nth-child(2) {
+      --part-x: 5%;
+      --part-y: 4.5%;
+      animation-name: join-diagonal, part;
+    }
+    & path:nth-child(3) {
+      --part-x: -14%;
+      --part-y: 10%;
+      animation-name: join-stem, part;
+    }
+    & path:nth-child(n) {
+      animation-duration: 1100ms, auto;
+      animation-timing-function: var(--ease-out-expo), linear;
+    }
+  }
+}
+@keyframes part {
+  to {
+    translate: var(--part-x) var(--part-y);
+  }
+}
+
 /* The workflow demo stays on screen while the visitor scrolls the six manual steps away (large screens only) */
 @utility workflow-track {
   @media (min-width: 56.25rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
     height: 230svh;
+    /* the stage is taller than the demo; its neighbours move into the empty part */
+    margin-block: calc(clamp(0rem, (100svh - 38rem) / 2, 8rem) * -1);
     & > * {
       position: sticky;
       top: 0;
@@ -497,9 +543,13 @@
   animation-duration: 600ms;
   animation-timing-function: var(--ease-out-expo);
 }
-::view-transition-old(root),
+/* the new page's words wait until the capture has passed them */
+::view-transition-old(root) {
+  animation-duration: 160ms;
+}
 ::view-transition-new(root) {
-  animation-duration: 240ms;
+  animation-duration: 300ms;
+  animation-delay: 200ms;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

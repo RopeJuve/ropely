@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative z-1 flex min-h-[var(--hero-h)] flex-col pt-[var(--nav-h)] hero-geometry"
+      className="relative z-1 flex min-h-[var(--hero-h)] flex-col pt-[var(--nav-h)] part-on-exit hero-geometry"
       aria-labelledby="hero-title"
     >
       <Monogram
