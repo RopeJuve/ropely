@@ -1,38 +1,37 @@
-// STAND-IN: English text until the Serbian translation is written (issue #12). Remove this line once it is.
 import { home } from "@/content/copy/sr/home";
 import { plateVista } from "@/content/copy/sr/plateVista";
 import type { SiteCopy } from "@/content/copy/types";
 
 export const sr: SiteCopy = {
-  skipLink: "Skip to content",
+  skipLink: "Pređite na sadržaj",
   header: {
-    home: "Ropely, home",
-    navigation: "Main",
+    home: "Ropely, početna stranica",
+    navigation: "Glavna navigacija",
     links: {
-      services: "Services",
-      software: "Software",
-      process: "How we work",
-      pricing: "Pricing",
-      contact: "Start a project",
+      services: "Usluge",
+      software: "Softver",
+      process: "Kako radimo",
+      pricing: "Cene",
+      contact: "Započnite projekat",
     },
-    menu: { title: "Menu", close: "Close" },
+    menu: { title: "Meni", close: "Zatvori" },
   },
   footer: {
-    tagline: "Connecting ideas with technology.",
-    descriptor: "Digital Studio",
-    location: "Wiesbaden, Germany",
+    tagline: "Povezujemo ideje sa tehnologijom.",
+    descriptor: "Digitalni studio",
+    location: "Visbaden, Nemačka",
   },
   home,
   plateVista,
   notFound: {
     meta: {
-      title: "Page not found | Ropely",
+      title: "Stranica nije pronađena | Ropely",
       description:
-        "This address doesn't lead to a page on the Ropely site. Go back to the home page or see our products.",
+        "Na ovoj adresi nema stranice sajta Ropely. Vratite se na početnu stranicu ili pogledajte naše proizvode.",
     },
-    title: "This page isn’t connected to\u00a0anything.",
-    intro: "The address may have changed, or it has a typo. These two lead somewhere.",
-    homeAction: "Go to the home page",
-    productAction: "See Plate Vista",
+    title: "Ova stranica nije povezana ni\u00a0sa\u00a0čim.",
+    intro: "Adresa je možda promenjena ili sadrži grešku u kucanju. Ova dva linka vode dalje.",
+    homeAction: "Idite na početnu stranicu",
+    productAction: "Pogledajte sistem Plate Vista",
   },
 };

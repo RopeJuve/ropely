@@ -1,55 +1,57 @@
-// STAND-IN: English text until the Serbian translation is written (issue #12). Remove this line once it is.
 import type { EnquiryCopy } from "@/content/copy/types";
 
 export const enquiry: EnquiryCopy = {
   fields: {
-    name: "Your name",
-    email: "Email",
-    company: "Company",
-    optional: "(optional)",
-    needs: "What do you need?",
+    name: "Vaše ime",
+    email: "Imejl",
+    company: "Firma",
+    optional: "(nije obavezno)",
+    needs: "Šta Vam je potrebno?",
   },
   needs: {
-    website: "Website or landing page",
-    shop: "Online shop",
-    software: "Custom software",
-    restaurant: "Restaurant ordering",
-    automation: "Automation & integrations",
-    care: "Website care",
-    unsure: "Not sure yet",
+    website: "Sajt ili landing stranica",
+    shop: "Internet prodavnica",
+    software: "Softver po meri",
+    restaurant: "Naručivanje za restorane",
+    automation: "Automatizacija i integracije",
+    care: "Održavanje sajta",
+    unsure: "Još ne znam",
   },
   paths: {
     general: {
-      messageLabel: "What slows your business down?",
-      placeholder: "For example: we take orders by phone and lose track during the rush.",
+      messageLabel: "Šta usporava Vaš posao?",
+      placeholder: "Na primer: porudžbine primamo telefonom i u gužvi gubimo pregled.",
     },
     website: {
-      messageLabel: "Tell us about your business and the site you need.",
-      placeholder: "For example: a 4-page site for our physiotherapy practice, with online booking links.",
+      messageLabel: "Recite nam nešto o svojoj firmi i sajtu koji Vam treba.",
+      placeholder:
+        "Na primer: sajt od 4 stranice za našu fizioterapeutsku ordinaciju, sa linkovima za zakazivanje preko interneta.",
     },
     software: {
-      messageLabel: "What process or problem should it solve?",
-      placeholder: "For example: we take orders by phone and lose track during the rush.",
+      messageLabel: "Koji proces ili problem treba rešiti?",
+      placeholder: "Na primer: porudžbine primamo telefonom i u gužvi gubimo pregled.",
     },
   },
-  submit: "Send enquiry",
+  submit: "Pošaljite upit",
   errors: {
-    nameMissing: "Please add your name so we know who to reply to.",
-    emailMissing: "Please add your email address so we can reply.",
-    emailInvalid: "That email address looks incomplete. Check for a missing @ or domain.",
-    messageTooShort: "Tell us a little about your project, even one or two sentences.",
+    nameMissing: "Unesite svoje ime da bismo znali kome odgovaramo.",
+    emailMissing: "Unesite svoju imejl adresu da bismo mogli da Vam odgovorimo.",
+    emailInvalid: "Imejl adresa deluje nepotpuno. Proverite da li nedostaje znak @ ili domen.",
+    messageTooShort: "Napišite nam nešto o svom projektu, makar rečenicu ili dve.",
   },
   status: {
-    idle: "Opens your email app with everything filled in, ready to send.",
-    opened: "Your email app should now open with your enquiry filled in. Press send there to reach us.",
-    unavailable: "Sorry, our enquiry inbox isn't connected yet. Please try again soon.",
+    idle: "Otvara Vašu aplikaciju za imejl sa popunjenim upitom, spremnim za slanje.",
+    opened:
+      "Vaša aplikacija za imejl trebalo bi sada da se otvori sa popunjenim upitom. Pošaljite ga odatle da bi stigao do nas.",
+    unavailable: "Nažalost, prijem upita još nije povezan. Pokušajte ponovo uskoro.",
   },
   email: {
-    subject: "Project enquiry from {name}",
-    subjectWithCompany: "Project enquiry from {name}, {company}",
-    name: "Name",
-    email: "Email",
-    company: "Company",
-    needs: "Looking for",
+    // a colon instead of "od", which would need the name in the genitive
+    subject: "Upit za projekat: {name}",
+    subjectWithCompany: "Upit za projekat: {name}, {company}",
+    name: "Ime",
+    email: "Imejl",
+    company: "Firma",
+    needs: "Potrebno",
   },
 };
