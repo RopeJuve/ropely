@@ -1,88 +1,88 @@
-// STAND-IN: English text until the Serbian translation is written (issue #12). Remove this line once it is.
 import type { SiteCopy } from "@/content/copy/types";
 
 export const plateVista: SiteCopy["plateVista"] = {
   meta: {
-    title: "Plate Vista: restaurant ordering by Ropely",
+    title: "Plate Vista: naručivanje u restoranu | Ropely",
     description:
-      "Plate Vista connects the guest's phone, the bar and kitchen board and the owner's dashboard. See how one order moves through it, screen by screen.",
+      "Plate Vista povezuje telefon gosta, tablu za šank i kuhinju i kontrolni panel vlasnika. Pogledajte put jedne porudžbine, ekran po ekran.",
   },
   intro: {
-    title: "Restaurant ordering, from the table to the\u00a0kitchen.",
+    title: "Naručivanje u restoranu, od stola do\u00a0kuhinje.",
     intro:
-      "Plate Vista is an ordering system we built and run at Ropely. Guests order from their own phone, the order lands on the bar and kitchen board, and their bill keeps up with every step.",
-    primaryAction: "Ask for a demo",
-    secondaryAction: "See how it works",
-    caption: "The staff order board. All screens on this page come from Plate Vista and show sample data.",
+      "Plate Vista je sistem za naručivanje koji smo u studiju Ropely napravili i sami vodimo. Gosti naručuju sa svog telefona, porudžbina stiže na tablu za šank i kuhinju, a račun prati svaki korak.",
+    primaryAction: "Zatražite prezentaciju",
+    secondaryAction: "Pogledajte kako radi",
+    caption:
+      "Tabla sa porudžbinama za osoblje. Svi ekrani na ovoj stranici su iz sistema Plate Vista, na engleskom, i prikazuju probne podatke.",
     roles: [
       {
-        term: "Guests",
-        description: "Order and follow their bill from their own phone, with nothing to install.",
+        term: "Gosti",
+        description: "Naručuju i prate svoj račun na sopstvenom telefonu, bez ikakve instalacije.",
       },
       {
-        term: "Bar and kitchen",
-        description: "See every open ticket at a glance and never lose one, even when the connection drops.",
+        term: "Šank i kuhinja",
+        description: "Vide sve otvorene porudžbine na prvi pogled i ne gube nijednu, čak ni kada se veza prekine.",
       },
       {
-        term: "Owners",
-        description: "Manage the menu, tables, staff and QR codes, and see sales in one place.",
+        term: "Vlasnici",
+        description: "Uređuju meni, stolove, osoblje i QR kodove i prate prodaju na jednom mestu.",
       },
     ],
   },
   flow: {
-    title: "One order, from the table to the kitchen and\u00a0back.",
+    title: "Jedna porudžbina, od stola do kuhinje i\u00a0nazad.",
     intro:
-      "Follow a single order through Plate Vista. Owner, guest and staff each see the same order, with the same status, at the same moment.",
-    who: { owner: "Owner", guest: "Guest", staff: "Staff" },
+      "Ispratite jednu porudžbinu kroz sistem Plate Vista. Vlasnik, gost i osoblje vide istu porudžbinu, sa istim statusom, u istom trenutku.",
+    who: { owner: "Vlasnik", guest: "Gost", staff: "Osoblje" },
     steps: {
       print: {
-        title: "Print a code for every table",
-        body: "The owner sets up the menu and the tables in the dashboard, then prints one QR card per table. A lost card can be replaced with a new code in one click.",
+        title: "Odštampajte kod za svaki sto",
+        body: "Vlasnik u kontrolnom panelu unosi meni i stolove, a zatim štampa po jednu QR karticu za svaki sto. Izgubljena kartica se jednim klikom zamenjuje novim kodom.",
       },
       scan: {
-        title: "Scan and browse the menu",
-        body: "The guest scans the card with their own phone. No app and no account: the menu opens in the browser, already knowing which table they sit at.",
+        title: "Skeniranje i pregled menija",
+        body: "Gost skenira karticu svojim telefonom. Bez aplikacije i bez naloga: meni se otvara u pregledaču i već zna za kojim stolom gost sedi.",
       },
       order: {
-        title: "Order from the table",
-        body: "Dishes go into a cart, with a note for the kitchen if needed. One tap on Order now sends it, without waiting to catch a waiter's eye.",
+        title: "Naručivanje za stolom",
+        body: "Jela se dodaju u korpu, po potrebi uz napomenu za kuhinju. Jedan dodir na dugme „Order now” (naruči sada) šalje porudžbinu, bez čekanja da konobar pogleda ka stolu.",
       },
       board: {
-        title: "The ticket lands on the board",
-        body: "The order appears on the bar and kitchen board the moment it is placed. Each ticket moves along the rail, from New to On the line, At the pass and Served, with the oldest first. It works on a desktop, a tablet or a phone.",
+        title: "Porudžbina stiže na tablu",
+        body: "Porudžbina se pojavljuje na tabli za šank i kuhinju čim je poslata. Zatim prelazi iz kolone u kolonu: „New” (nova), „On the line” (u pripremi), „At the pass” (spremna za iznošenje) i „Served” (poslužena), a najstarije su prve. Tabla radi na računaru, tabletu i telefonu.",
       },
       floor: {
-        title: "Take orders at the table, too",
-        body: "The floor shows which tables are seated and what each one owes. Staff can open a table and add an order for guests who would rather ask a person.",
+        title: "Porudžbinu može da primi i osoblje",
+        body: "Pregled sale pokazuje koji su stolovi zauzeti i koliki je račun svakog od njih. Osoblje može da otvori sto i doda porudžbinu za goste koji radije naručuju uživo.",
       },
       bill: {
-        title: "The bill follows along",
-        body: "Every step staff take shows up on the guest's bill straight away, so they can see their order is being made. The total is always up to date.",
+        title: "Račun prati porudžbinu",
+        body: "Svaki korak osoblja odmah se vidi na računu gosta, pa gost zna da se njegova porudžbina priprema. Ukupan iznos je uvek ažuran.",
       },
     },
   },
   screens: {
     adminQr:
-      "The admin dashboard's QR Codes page: eight table buttons with table 7 selected, and its printable card with the Plate Vista logo, a QR code and a large table number.",
+      "Stranica „QR Codes” (QR kodovi) u kontrolnom panelu: osam dugmića za stolove, izabran je sto 7, a pored je njegova kartica za štampu sa logotipom Plate Vista, QR kodom i velikim brojem stola.",
     guestMenu:
-      "The guest menu on a phone at table 5: a search field, category chips, beers with prices and quantity steppers, one item marked sold out, and a View order bar with 2 items for 9,70 €.",
+      "Meni za gosta na telefonu, za stolom 5: polje za pretragu, dugmad sa kategorijama, piva sa cenama i dugmadima za količinu, jedna stavka označena kao rasprodata i traka „View order” (pogledaj porudžbinu) sa 2 stavke za 9,70 €.",
     guestCart:
-      "The guest's cart sheet: a lager and a pale ale with quantity controls and notes, a total of 9,70 € and an Order now button.",
+      "Korpa gosta: jedan lager i jedan pejl ejl sa dugmadima za količinu i napomenama, ukupno 9,70 € i dugme „Order now” (naruči sada).",
     guestBill:
-      "The guest's bill sheet: the placed order with a progress bar marked Pending, the items, buttons to edit or cancel, and the total.",
+      "Račun gosta: poslata porudžbina sa trakom napretka i oznakom „Pending” (na čekanju), stavke, dugmad za izmenu ili otkazivanje i ukupan iznos.",
     boardRail:
-      "The staff order board as a rail of tickets in four columns: New, On the line, At the pass and Served. Each ticket shows the table, the time since ordering, the items and one action such as Accept, Start or Served.",
+      "Tabla sa porudžbinama za osoblje, u četiri kolone: „New” (nova), „On the line” (u pripremi), „At the pass” (spremna za iznošenje) i „Served” (poslužena). Svaka porudžbina prikazuje sto, vreme od naručivanja, stavke i jednu radnju, na primer „Accept” (prihvati), „Start” (započni) ili „Served” (posluženo).",
     boardRailMobile:
-      "The same order board on a phone: the New column with tickets for tables 7 and 5, each with an Accept button.",
+      "Ista tabla na telefonu: kolona „New” (nova) sa porudžbinama za stolove 7 i 5, svaka sa dugmetom „Accept” (prihvati).",
     boardFloor:
-      "Tables 2 to 5 on the staff floor view: three are seated, each with one open order, the time since ordering and the running check; table 3 is free.",
+      "Stolovi od 2 do 5 u pregledu sale za osoblje: tri su zauzeta, svaki sa jednom otvorenom porudžbinom, vremenom od naručivanja i trenutnim iznosom računa; sto 3 je slobodan.",
     boardTicket:
-      "Table 4's ticket on the staff board: one order marked ready, and two items added by staff that are not sent yet.",
+      "Prikaz stola 4 na tabli za osoblje: jedna porudžbina označena kao spremna i dve stavke koje je osoblje dodalo, ali još nisu poslate.",
   },
   close: {
-    title: "Want Plate Vista in your\u00a0restaurant?",
+    title: "Želite li sistem Plate Vista u svom\u00a0restoranu?",
     intro:
-      "Tell us about your restaurant. We will walk you through Plate Vista and what it would take to set it up for your tables and menu.",
-    action: "Ask for a demo",
+      "Recite nam nešto o svom restoranu. Pokazaćemo Vam kako Plate Vista radi i šta je potrebno da se podesi za Vaše stolove i meni.",
+    action: "Zatražite prezentaciju",
   },
 };
