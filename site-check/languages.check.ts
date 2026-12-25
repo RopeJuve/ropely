@@ -119,6 +119,20 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
     expect(await openMissing(build, address)).toMatchObject({ status: 404, language: "de", hiddenFromSearch: true });
   });
 
+  it.each(
+    served.flatMap((language) =>
+      ["/%E0%A4%A", "/%zz/part", "/products/plate-vista/%FF"].map(
+        (path) => [`${prefixes[language]}${path}`, language] as const,
+      ),
+    ),
+  )("answers %s, which can't be decoded, with the 404 page in %s", async (address, language) => {
+    expect(await openMissing(build, address)).toMatchObject({
+      status: 404,
+      language: languageTags[language],
+      hiddenFromSearch: true,
+    });
+  });
+
   it("names no missing language on any page", async () => {
     for (const { address } of pages) {
       const { page } = await open(build, address);

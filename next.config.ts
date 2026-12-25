@@ -2,11 +2,13 @@ import type { NextConfig } from "next";
 
 import { defaultLanguage } from "@/content/languages";
 import { publishedLanguages } from "@/lib/languages";
+import { malformedPath } from "@/lib/malformedPath";
 
 /* German has no prefix (docs/adr/0001), but its pages are app/[language] like the others, so it is rewritten to /de. */
 
 /** first segments that keep their meaning: the other published languages, and Next's own files */
-const ownSegments = [...publishedLanguages.filter((language) => language !== defaultLanguage), "_next"];
+const prefixedLanguages = publishedLanguages.filter((language) => language !== defaultLanguage);
+const ownSegments = [...prefixedLanguages, "_next"];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -28,6 +30,12 @@ const nextConfig: NextConfig = {
       // after the files in public/ and the icon, which have one address for every language
       afterFiles: [
         { source: "/", destination: `/${defaultLanguage}` },
+        // to an address that no page has, for the 404 in the address's language
+        ...prefixedLanguages.map((language) => ({
+          source: `/${language}/(${malformedPath})`,
+          destination: `/${language}/malformed`,
+        })),
+        { source: `/(${malformedPath})`, destination: `/${defaultLanguage}/malformed` },
         {
           source: `/:path((?!(?:${ownSegments.join("|")})(?:/|$)).*)`,
           destination: `/${defaultLanguage}/:path`,

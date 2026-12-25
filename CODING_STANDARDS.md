@@ -127,7 +127,7 @@ Dependencies point one way: `app` → `components/sections` → `components/*` a
 
 ### Languages and addresses
 
-- Pages live in `app/[language]/`. German has no prefix: `next.config.ts` rewrites its addresses to `/de` internally and redirects a visitor's `/de` back. Unknown addresses reach `[...unknown]`, which gives the 404 page in the address's language.
+- Pages live in `app/[language]/`. German has no prefix: `next.config.ts` rewrites its addresses to `/de` internally and redirects a visitor's `/de` back. Unknown addresses reach `[...unknown]`, which gives the 404 page in the address's language. Addresses that can't be decoded (`/%E0%A4%A`) are rewritten there too ([lib/malformedPath.ts](lib/malformedPath.ts)), because Next.js would answer them with a 500.
 - Nothing reads the browser's language, the location or a cookie, and there is no proxy. Pages stay prerendered.
 - A page gets its language from `pageLanguage()`; a layout or the 404 uses `layoutLanguage()`. Both are in [app/pageLanguage.ts](app/pageLanguage.ts).
 - **Write every link to a page as `addressIn(language, path)`** from [lib/address.ts](lib/address.ts), with the path as it is in German (`/products/plate-vista`, `/#contact`). `pathOf(address)` turns an address back into that path, so `addressIn("en", pathOf(address))` is the page's English counterpart. Anchors within the page stay plain (`#contact`).
