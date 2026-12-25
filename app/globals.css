@@ -39,6 +39,34 @@
   --animate-join-diagonal: join-diagonal 1100ms var(--ease-out-expo) both;
   --animate-join-stem: join-stem 1100ms var(--ease-out-expo) 200ms both;
 
+  --animate-tick: tick 420ms var(--ease-out-expo) both;
+  --animate-carry: carry 2600ms var(--ease-out-expo) calc(var(--i) * 650ms) infinite;
+
+  /* a figure settles down the R's diagonal when its value changes */
+  @keyframes tick {
+    from {
+      opacity: 0;
+      translate: -0.18em -0.16em;
+    }
+  }
+  /* an order travelling along the finished strand */
+  @keyframes carry {
+    0%,
+    60% {
+      translate: 0;
+      opacity: 0;
+    }
+    65% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 1;
+    }
+    100% {
+      translate: 100%;
+      opacity: 0;
+    }
+  }
   @keyframes step-in {
     from {
       opacity: 0.25;
@@ -195,6 +223,7 @@
   }
 }
 
+/* An underline drawn as a strand: on hover it leaves to the right and is drawn again from the left */
 @utility text-link {
   display: inline-flex;
   align-items: center;
@@ -202,11 +231,284 @@
   font-weight: 600;
   font-size: 1.0625rem;
   white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.375rem;
-  transition: text-decoration-color 200ms var(--ease-out-expo);
-  &:hover {
-    text-decoration-color: var(--color-violet);
+  text-decoration: none;
+  /* placed from the text, not from any padding a use adds */
+  background: linear-gradient(currentColor 0 0) 0 calc(50% + 0.8em) / 100% 2px no-repeat content-box border-box;
+  & svg {
+    transition: transform 200ms var(--ease-out-expo);
   }
+  &:hover {
+    background-size: 100% 4px;
+  }
+  &:hover svg {
+    transform: translateX(3px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      animation: strand-redraw 500ms var(--ease-out-expo);
+    }
+  }
+}
+
+/* The header's links: the same strand, drawn on hover only */
+@utility nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(currentColor 0 0) 100% calc(50% + 0.85em) / 0 2px no-repeat;
+  transition: background-size 300ms var(--ease-out-expo);
+  &:hover {
+    background-position-x: 0;
+    background-size: 100% 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@keyframes strand-redraw {
+  0% {
+    background-position-x: 100%;
+    background-size: 100% 2px;
+  }
+  45% {
+    background-position-x: 100%;
+    background-size: 0 2px;
+  }
+  46% {
+    background-position-x: 0;
+    background-size: 0 4px;
+  }
+  100% {
+    background-position-x: 0;
+    background-size: 100% 4px;
+  }
+}
+
+/*
+ * Scroll motion (DESIGN.md, "Motion"). One verb: join. Pieces arrive along the R's diagonal (255 across, 230 down)
+ * and strands draw themselves as they are read. It is all CSS scroll timelines: no script, nothing pinned or slowed.
+ * Browsers without scroll timelines, and visitors who prefer reduced motion, get the finished page.
+ */
+@custom-variant scroll-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
+}
+
+@property --seam {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* arrives from up-left; add join-from-below to arrive from down-right, so two pieces meet */
+@utility join-in {
+  @variant scroll-motion {
+    animation: join-in var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 32%;
+  }
+}
+@utility join-from-below {
+  --join: 1;
+}
+@keyframes join-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--join, -1) * 3.5rem) calc(var(--join, -1) * 3.16rem);
+  }
+}
+
+/* a capture is uncovered by an edge cut at the R's angle */
+@utility uncover {
+  @variant scroll-motion {
+    animation: uncover var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 38%;
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: polygon(0 0, 12% 0, 45% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 145% 0, 178% 100%, 0 100%);
+  }
+}
+
+/* a strand drawn downwards while it passes through the screen */
+@utility draw-down {
+  @variant scroll-motion {
+    animation: draw-down linear both;
+    animation-timeline: view();
+    animation-range: entry 70% cover 50%;
+  }
+}
+@keyframes draw-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/*
+ * A strand with knots (process, product flow): the list carries the timeline, its ::before is the line and
+ * each .knot fills as the line reaches it. --from and --to set where on screen the drawing starts and ends.
+ */
+@utility strand {
+  view-timeline: --strand block;
+  &::before {
+    @variant scroll-motion {
+      animation: strand-draw linear both;
+      animation-timeline: --strand;
+      animation-range: var(--from, cover 20%) var(--to, cover 60%);
+      transform-origin: 0 0;
+    }
+  }
+}
+@keyframes strand-draw {
+  from {
+    transform: scale(var(--draw-x, 1), var(--draw-y, 0));
+  }
+}
+@utility knot {
+  @variant scroll-motion {
+    animation: knot linear both;
+    animation-timeline: view();
+    animation-range: cover 42% cover 50%;
+  }
+}
+@keyframes knot {
+  from {
+    background-color: var(--color-off-white);
+  }
+  to {
+    background-color: var(--color-charcoal);
+  }
+}
+
+/* the audience statement: each <em> turns from slate to charcoal in reading order */
+@utility ink-in {
+  view-timeline: --statement block;
+  & em {
+    @variant scroll-motion {
+      animation: ink-in linear both;
+      animation-timeline: --statement;
+      animation-range: cover var(--ink, 24%) cover calc(var(--ink, 24%) + 8%);
+    }
+  }
+  & em:nth-of-type(2) {
+    --ink: 32%;
+  }
+  & em:nth-of-type(3) {
+    --ink: 40%;
+  }
+  & em:nth-of-type(4) {
+    --ink: 48%;
+  }
+}
+@keyframes ink-in {
+  from {
+    color: var(--color-slate);
+  }
+}
+
+/*
+ * The top edge of a charcoal band, cut at the R's angle. The cut travels across as the band arrives.
+ * seam-left leaves the high side on the left, seam-right on the right.
+ */
+@utility seam {
+  --cut: clamp(2.5rem, 8vw, 7.5rem);
+  --seam: 46%;
+  padding-top: calc(var(--spacing-section) + var(--cut));
+  @variant scroll-motion {
+    animation: seam linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100vh;
+  }
+}
+@utility seam-left {
+  clip-path: polygon(
+    0 0,
+    var(--seam) 0,
+    calc(var(--seam) + var(--cut) * 1.109) var(--cut),
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+}
+@utility seam-right {
+  clip-path: polygon(
+    0 var(--cut),
+    calc(100% - var(--seam) - var(--cut) * 1.109) var(--cut),
+    calc(100% - var(--seam)) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+@keyframes seam {
+  from {
+    --seam: 4%;
+  }
+  to {
+    --seam: 68%;
+  }
+}
+
+/* the contact section's R joins as it arrives: the same three strokes as the hero, tied to the scroll */
+@utility join-on-arrival {
+  @variant scroll-motion {
+    view-timeline: --arrival block;
+    & path {
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timeline: --arrival;
+      animation-range: entry 10% entry 95%;
+    }
+  }
+}
+
+/* The workflow demo stays on screen while the visitor scrolls the six manual steps away (large screens only) */
+@utility workflow-track {
+  @media (min-width: 56.25rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+    height: 230svh;
+    & > * {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+}
+
+/* The product capture grows from the home page's card into the product page's opening, and back */
+::view-transition-group(.capture) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }

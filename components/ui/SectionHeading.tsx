@@ -20,7 +20,7 @@ export function SectionHeading({ id, title, children, tone = "light" }: SectionH
       <h2
         id={id}
         className={cx(
-          "text-[clamp(2rem,1.3rem+2.2vw,3.25rem)] leading-[1.1] tracking-[-0.03em] lg:col-span-7",
+          "join-in text-[clamp(2rem,1.3rem+2.2vw,3.25rem)] leading-[1.1] tracking-[-0.03em] lg:col-span-7",
           dark ? "max-w-[15ch]" : "max-w-[16ch]",
         )}
       >
@@ -28,7 +28,7 @@ export function SectionHeading({ id, title, children, tone = "light" }: SectionH
       </h2>
       <p
         className={cx(
-          "text-lg/[1.55] lg:col-end-[-1]",
+          "join-in text-lg/[1.55] join-from-below lg:col-end-[-1]",
           dark ? "max-w-[46ch] text-mist lg:col-start-8" : "max-w-[38ch] text-slate lg:col-start-9",
         )}
       >
