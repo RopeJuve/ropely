@@ -127,10 +127,10 @@ export const home: SiteCopy["home"] = {
       "Einführungspreise für typische Website-Projekte. Bei jedem Projekt legen wir den Umfang fest und machen Ihnen ein schriftliches Angebot, bevor die Arbeit beginnt.",
     websites: {
       title: "Websites und Landingpages",
-      everyWebsite: {
-        lead: "In jeder Website enthalten:",
-        rest: "passende Darstellung auf allen Bildschirmgrößen, Grundeinrichtung für Suchmaschinen (SEO), Bereitstellung und Livegang, zwei Feedbackrunden.",
-      },
+      everyWebsite: [
+        { emphasis: "In jeder Website enthalten:" },
+        " passende Darstellung auf allen Bildschirmgrößen, Grundeinrichtung für Suchmaschinen (SEO), Bereitstellung und Livegang, zwei Feedbackrunden.",
+      ],
       from: "ab",
       packages: {
         landing: {

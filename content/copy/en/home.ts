@@ -119,10 +119,10 @@ export const home: SiteCopy["home"] = {
       "Introductory prices for standard website projects. Every project gets a defined scope and a written proposal before work starts.",
     websites: {
       title: "Websites and landing pages",
-      everyWebsite: {
-        lead: "Every website includes",
-        rest: "responsive design, basic SEO setup, deployment and launch, two feedback rounds.",
-      },
+      everyWebsite: [
+        { emphasis: "Every website includes" },
+        " responsive design, basic SEO setup, deployment and launch, two feedback rounds.",
+      ],
       from: "From",
       packages: {
         landing: {

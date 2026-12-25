@@ -1,4 +1,5 @@
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
+import { Emphasised } from "@/components/ui/Emphasised";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { SiteCopy } from "@/content/copy/types";
 import { enquiryPaths } from "@/content/enquiry";
@@ -30,8 +31,8 @@ export function Pricing({ copy, language }: PricingProps) {
         </SectionHeading>
 
         <h3 className="sr-only">{websites.title}</h3>
-        <p className="mb-6 max-w-[60ch] text-lg/[1.55]">
-          <span className="font-semibold">{websites.everyWebsite.lead}</span> {websites.everyWebsite.rest}
+        <p className="mb-6 max-w-[60ch] text-lg/[1.55] [&_em]:font-semibold [&_em]:not-italic">
+          <Emphasised text={websites.everyWebsite} />
         </p>
         <ul>
           {websitePackageKeys.map((key) => (

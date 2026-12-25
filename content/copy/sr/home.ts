@@ -126,10 +126,10 @@ export const home: SiteCopy["home"] = {
       "Uvodne cene za standardne projekte izrade sajta. Za svaki projekat pre početka rada dobijate definisan obim i pisanu ponudu.",
     websites: {
       title: "Sajtovi i landing stranice",
-      everyWebsite: {
-        lead: "Svaki sajt obuhvata",
-        rest: "prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga izmena.",
-      },
+      everyWebsite: [
+        { emphasis: "Svaki sajt obuhvata" },
+        " prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga izmena.",
+      ],
       from: "Od",
       packages: {
         landing: {

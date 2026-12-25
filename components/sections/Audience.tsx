@@ -1,3 +1,4 @@
+import { Emphasised } from "@/components/ui/Emphasised";
 import type { SiteCopy } from "@/content/copy/types";
 
 /* One sentence, not four boxes */
@@ -9,9 +10,7 @@ export function Audience({ copy }: { copy: SiteCopy["home"]["audience"] }) {
           {copy.title}
         </h2>
         <p className="max-w-[30ch] ink-in font-display text-[clamp(1.625rem,0.9rem+2.4vw,3rem)] leading-[1.22] font-semibold tracking-[-0.025em] text-balance text-slate [&_em]:text-charcoal [&_em]:not-italic">
-          {copy.statement.map((part) =>
-            typeof part === "string" ? part : <em key={part.emphasis}>{part.emphasis}</em>,
-          )}
+          <Emphasised text={copy.statement} />
         </p>
       </div>
     </section>

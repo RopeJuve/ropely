@@ -124,7 +124,7 @@ export type SiteCopy = {
       websites: {
         title: string;
         /** one sentence; `lead` is its opening words, which stand out */
-        everyWebsite: { lead: string; rest: string };
+        everyWebsite: EmphasisedText;
         /** the word before a starting price */
         from: string;
         packages: Record<WebsitePackageKey, { name: string; includes: ListOf<string, 3> }>;
