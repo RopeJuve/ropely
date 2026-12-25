@@ -37,7 +37,7 @@ export function PlateVistaIntro() {
               Restaurant ordering, from the table to the&nbsp;kitchen.
             </h1>
           </div>
-          <div className="mt-6 lg:col-start-8 lg:col-end-[-1] lg:mt-0">
+          <div className="mt-6 animate-after-capture motion-reduce:animate-none lg:col-start-8 lg:col-end-[-1] lg:mt-0">
             <p className="max-w-[38ch] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
               Plate Vista is an ordering system we built and run at Ropely. Guests order from their own phone, the order
               lands on the bar and kitchen board, and their bill keeps up with every step.

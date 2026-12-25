@@ -27,7 +27,7 @@ export function PlateVistaFlow() {
               <li key={step.title} className="group relative lg:grid lg:grid-cols-12 lg:gap-x-6">
                 {/* the knot sits level with the step's first line */}
                 <span
-                  className="absolute top-1 -left-10 size-4 knot rounded-full border-2 border-charcoal bg-off-white group-last:bg-charcoal"
+                  className="absolute top-1 -left-10 size-4 knot rounded-full border-2 border-charcoal bg-charcoal"
                   aria-hidden="true"
                 />
                 {/* the words stay beside their screen while it scrolls past */}
@@ -49,17 +49,19 @@ export function PlateVistaFlow() {
                   )}
                 >
                   {step.shots.map((shot) => (
-                    <div key={shot.src} className={cx("uncover", isPhone(shot) && "max-w-90")}>
+                    <div key={shot.src} className={cx("uncover", (step.detail || isPhone(shot)) && "max-w-90")}>
                       <ScreenCapture
                         {...shot}
                         sizes={
-                          isPhone(shot) ? "22.5rem" : "(min-width: 77.5rem) 51rem, (min-width: 56.25rem) 66vw, 100vw"
+                          step.detail || isPhone(shot)
+                            ? "22.5rem"
+                            : "(min-width: 77.5rem) 51rem, (min-width: 56.25rem) 66vw, 100vw"
                         }
                       />
                     </div>
                   ))}
                   {step.detail && (
-                    <div className="hidden join-in self-center join-from-below md:block">
+                    <div className="hidden join-in self-end join-from-below md:block">
                       <ScreenCapture {...step.detail} sizes="(min-width: 77.5rem) 27rem, 40vw" />
                     </div>
                   )}

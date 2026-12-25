@@ -45,8 +45,10 @@ export const plateVistaShots = {
     "mobile-guest-menu",
     "The guest menu on a phone at table 5: a search field, category chips, beers with prices and quantity steppers, one item marked sold out, and a View order bar with 2 items for 9,70 €.",
   ),
-  guestCart: plateVistaShot(
-    "mobile-guest-cart",
+  guestCart: plateVistaCrop(
+    "crop-guest-cart-sheet",
+    780,
+    876,
     "The guest's cart sheet: a lager and a pale ale with quantity controls and notes, a total of 9,70 € and an Order now button.",
   ),
   boardRail: plateVistaShot(
@@ -65,15 +67,17 @@ export const plateVistaShots = {
   ),
   boardTicket: plateVistaCrop(
     "crop-board-ticket",
-    424,
-    330,
+    408,
+    320,
     "Table 4's ticket on the staff board: one order marked ready, and two items added by staff that are not sent yet.",
   ),
   guestMenuDetail: plateVistaCrop("crop-guest-menu", 748, 520, ""),
   guestCartDetail: plateVistaCrop("crop-guest-cart", 748, 284, ""),
   guestBillDetail: plateVistaCrop("crop-guest-bill", 720, 250, ""),
-  guestBill: plateVistaShot(
-    "mobile-guest-bill",
+  guestBill: plateVistaCrop(
+    "crop-guest-bill-sheet",
+    780,
+    688,
     "The guest's bill sheet: the placed order with a progress bar marked Pending, the items, buttons to edit or cancel, and the total.",
   ),
 } as const;
