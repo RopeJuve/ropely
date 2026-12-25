@@ -168,7 +168,7 @@ components:
 
 > **Single source of truth for the Ropely marketing website.** Read this before designing or changing any user-facing page. The supplied 24-page Ropely Brand Book is the authority for brand identity. This file translates it into practical frontend decisions.
 >
-> The frontmatter and the eight canonical sections below record the system as shipped on the homepage (`app/page.tsx`, `components/sections/*`, `components/*`, `content/*`, `app/globals.css`). The brand brief that preceded the build is kept in full after them. Where the build deliberately departs from the brief, the build is recorded and the reason noted.
+> The frontmatter and the eight canonical sections below record the system as shipped on the homepage (`app/[language]/page.tsx`, `components/sections/*`, `components/*`, `content/*`, `app/globals.css`). The brand brief that preceded the build is kept in full after them. Where the build deliberately departs from the brief, the build is recorded and the reason noted.
 
 ## Overview
 
@@ -490,7 +490,7 @@ The generated reference is a concept image, not final vector artwork. Rebuild th
 - On busy imagery, use a quiet area or a controlled background rather than a glow.
 
 **Asset status**
-The previous SVGs in `assets/logo/` are exploratory vector drafts and are not yet the final approved master. Treat the selected PNG as a visual reference only. The next design iteration must create production-ready SVG paths and export all logo family variants from one approved master.
+The earlier exploratory SVG drafts are not in the repository, and no final approved vector master exists yet. Treat the selected PNG as a visual reference only. The next design iteration must create production-ready SVG paths and export all logo family variants from one approved master.
 
 > **Build note (interim mark).** The homepage's `components/ui/Monogram.tsx` and `app/icon.svg` use an interim three-path trace of the approved concept so the page could ship. It is not the production master. The logo master must still be produced; when it exists, replace the paths in `Monogram.tsx` (keeping the bowl / diagonal / stem split that the join animation depends on) and regenerate the favicon from it. The nav and footer use horizontal lockups (symbol left, live Sora wordmark right) because the layout requires it.
 
@@ -643,7 +643,7 @@ When instructions conflict, use this order:
 
 1. The user's latest explicit request and factual project constraints.
 2. The supplied Ropely Brand Book and approved master logo assets.
-3. This `design.md` specification.
+3. This `DESIGN.md` specification.
 4. Existing product behaviour and accessibility requirements.
 5. Impeccable recommendations and general design conventions.
 

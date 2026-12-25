@@ -55,7 +55,7 @@ Ropely builds real software, not just websites. Alongside marketing sites and sh
 
 ## Evidence on Hand
 
-- Brand assets: the logo concept PNG above. The earlier SVG logo drafts mentioned in README.md are not in the repository.
+- Brand assets: the logo concept PNG above. The earlier SVG logo drafts are not in the repository.
 - Not yet confirmed: real case studies, client testimonials, client logos, founder/team details and photos. Until the user supplies them, no page may show proof of this kind, and none may be invented.
 
 ## Product Principles

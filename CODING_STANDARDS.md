@@ -46,7 +46,7 @@ npm run check   # typecheck + lint + format check + tests; must pass
 - No `any`. **(enforced)** Use `unknown` and narrow it instead.
 - No `as` casts in components. The only sanctioned casts live in small helpers. For example, CSS custom properties go through `cssVars()` in [lib/cssVars.ts](lib/cssVars.ts), never `as React.CSSProperties`.
 - Use `type`, not `interface`. **(enforced)** Type-only imports are marked as such (`import type { Metadata } from "next"`). **(enforced)**
-- Use the `@/` alias, never parent-relative imports such as `../`. **(enforced)**
+- Use the `@/` alias, never parent-relative imports such as `../`. **(enforced)** The one exception is the import of `content/languages` in [lib/languages.ts](lib/languages.ts): `next.config.ts` loads that file too, and its loader resolves `@/` only from the project's root.
 
 ## Formatting
 
