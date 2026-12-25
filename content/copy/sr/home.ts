@@ -4,65 +4,65 @@ import type { SiteCopy } from "@/content/copy/types";
 
 export const home: SiteCopy["home"] = {
   meta: {
-    title: "Ropely: sajtovi, prodavnice i softver po meri iz Visbadena",
+    title: "Ropely: veb-sajtovi, internet prodavnice i softver po meri",
     description:
-      "Ropely je digitalni studio iz Visbadena. Pravimo sajtove, internet prodavnice, softver po meri i automatizaciju, uz jasne početne cene za sajtove.",
+      "Digitalni studio iz Visbadena u Nemačkoj. Izrada veb-sajtova, internet prodavnica, softvera po meri i automatizacije, uz jasne početne cene za veb-sajtove.",
     shareTitle: "Ropely, digitalni studio",
-    shareDescription: "Sajtovi, internet prodavnice i softver iza njih. Dizajn i izrada u Visbadenu.",
+    shareDescription: "Veb-sajtovi, internet prodavnice i softver po meri. Dizajn i izrada u Visbadenu.",
   },
   hero: {
-    title: "Sajtovi, prodavnice i softver iza\u00a0njih.",
+    title: "Veb-sajtovi, internet prodavnice i softver po\u00a0meri.",
     intro:
-      "Od profesionalnih sajtova do softvera po meri, Ropely pomaže firmama da ideje pretvore u korisne digitalne proizvode. Digitalni studio u Visbadenu, sa jednim timom od prvog razgovora do puštanja u rad.",
-    primaryAction: "Započnite projekat",
+      "Ropely pomaže kompanijama da svoje ideje pretvore u funkcionalna digitalna rešenja – od profesionalnih veb-sajtova do softvera prilagođenog njihovim potrebama. Digitalni studio iz Visbadena u Nemačkoj, koji vodi ceo proces – od prve ideje do gotovog proizvoda.",
+    primaryAction: "Pokrenite projekat",
     secondaryAction: "Pogledajte usluge",
     outcomesLabel: "Šta se za Vas menja",
-    outcomes: ["Više kupaca", "Manje papira", "Prostor za rast"],
+    outcomes: ["Više klijenata", "Manje administrativnog posla", "Spremni za rast"],
   },
   services: {
-    title: "Jedan studio za ceo projekat.",
+    title: "Jedan studio za sve Vaše digitalne potrebe.",
     intro:
-      "Počnite od jedne usluge ili povežite više njih. Prodavnici je potreban sajt kojem ljudi veruju, a posećenom sajtu često i alat koji radi u pozadini.",
+      "Izaberite jednu uslugu ili kombinujte više rešenja. Bilo da Vam je potreban profesionalan veb-sajt, internet prodavnica ili softver za svakodnevno poslovanje, kreiramo rešenje prilagođeno Vašim potrebama.",
     services: [
       {
-        name: "Sajtovi i landing stranice",
-        outcome: "Pretvorite više pravih posetilaca u upite.",
+        name: "Veb-sajtovi i landing stranice",
+        outcome: "Profesionalno prisustvo na internetu koje privlači posetioce i pretvara ih u potencijalne klijente.",
         detail:
-          "Sajtovi firmi i landing stranice, sa tekstom i dizajnom koji odgovaraju na pitanja Vaših kupaca pre nego što pozovu.",
+          "Veb-sajtovi za firme i landing stranice čiji tekst i dizajn odgovaraju na pitanja Vaših klijenata još pre nego što Vas pozovu.",
       },
       {
         name: "Internet prodavnice",
-        outcome: "Omogućite kupcima da jednostavno kupuju od Vas, u bilo koje vreme.",
-        detail: "Prodavnice koje se lako vode iz dana u dan: proizvodi, plaćanje, dostava i zalihe na jednom mestu.",
+        outcome: "Prodajte putem interneta, u bilo koje doba dana.",
+        detail: "Jednostavno upravljanje proizvodima, porudžbinama, plaćanjima, dostavom i zalihama na jednom mestu.",
       },
       {
         name: "Softver po meri",
-        outcome: "Zamenite nezgrapna privremena rešenja alatima napravljenim prema Vašem načinu rada.",
-        detail: "Interni alati, portali za kupce i softver na pretplatu (SaaS), od prve verzije do sledeće.",
+        outcome: "Digitalni alati razvijeni prema načinu na koji Vaše poslovanje funkcioniše.",
+        detail: "Interni alati, portali za klijente i softver na pretplatu (SaaS) – od prve verzije do svake sledeće.",
       },
       {
         name: "Rešenja za restorane",
-        outcome: "Olakšajte gostima direktno naručivanje, a timu svakodnevni rad.",
+        outcome: "Lakše direktno naručivanje za goste i jednostavniji svakodnevni rad za tim.",
         detail:
-          "Naručivanje na Vašem sajtu, ekrani u kuhinji i obaveštenja za goste, da više porudžbina stiže direktno Vama.",
+          "Digitalne porudžbine preko Vašeg veb-sajta, ekrani za kuhinju i obaveštenja za goste, kako bi Vam više porudžbina stizalo direktno.",
       },
       {
         name: "Automatizacija i integracije",
-        outcome: "Manje administracije koja se ponavlja i manje ručnog prosleđivanja.",
+        outcome: "Povežite alate koje već koristite i automatizujte zadatke koji se ponavljaju.",
         detail:
-          "Povezujemo alate i servise koje već koristite, da ponude, rezervacije, račune i izveštaje više niko ne prepisuje ručno.",
+          "Ponude, rezervacije, računi i izveštaji prenose se između Vaših alata i servisa, bez ručnog prepisivanja.",
       },
     ],
   },
   software: {
-    title: "Za neke probleme sajt nije\u00a0dovoljan.",
+    title: "Neki problemi traže više od veb-sajta.",
     intro:
-      "Mnogi studiji mogu da Vam naprave sajt koji lepo izgleda. Mi pravimo i alate iza njega: za naručivanje, rezervacije, ponude i izveštaje, prilagođene načinu na koji Vaš tim već radi. Prebacite prikaz ispod sa jedne verzije na drugu i pogledajte razliku.",
+      "Mnogi studiji mogu da Vam naprave lep veb-sajt. Mi razvijamo i alate iza njega: za naručivanje, rezervacije, ponude i izveštaje, prilagođene načinu na koji Vaš tim već radi. Uporedite dve verzije ispod i pogledajte razliku.",
     workflow,
     products: {
       title: "Naši proizvodi",
       intro:
-        "Deo softvera koji pravimo i sami vodimo. To je isti posao koji radimo za klijente, u svakodnevnoj upotrebi.",
+        "Deo softvera koji razvijamo je naš i sami brinemo o njegovom svakodnevnom radu. Isto to radimo i za svoje klijente.",
       items: {
         plateVista: {
           pitch:
@@ -77,9 +77,9 @@ export const home: SiteCopy["home"] = {
     statement: [
       "Radimo sa ",
       { emphasis: "lokalnim firmama" },
-      " kojima treba više pravih upita, ",
+      " kojima je potrebno više upita od pravih klijenata, ",
       { emphasis: "osnivačima" },
-      " koji ideju pretvaraju u proizvod koji ljudi mogu da koriste, ",
+      " koji ideju žele da pretvore u proizvod spreman za korišćenje, ",
       { emphasis: "restoranima" },
       " koji žele da im porudžbine stižu direktno, i ",
       { emphasis: "timovima koji rastu" },
@@ -87,135 +87,135 @@ export const home: SiteCopy["home"] = {
     ],
   },
   process: {
-    title: "Jedan tim, od prvog razgovora do puštanja u rad.",
+    title: "Jedan tim – od prvog razgovora do gotovog proizvoda.",
     intro:
-      "Strategija, dizajn i razvoj ostaju na jednom mestu, pa se ništa ne gubi između ljudi koji međusobno ne razgovaraju.",
+      "Strategija, dizajn i razvoj su na jednom mestu, pa se ništa ne gubi u komunikaciji između različitih izvođača.",
     steps: [
       {
         name: "Upoznavanje",
-        body: "Vi nam kažete šta usporava posao i čega želite više. Mi postavljamo mnogo pitanja.",
+        body: "Vi nam kažete šta usporava Vaše poslovanje i šta želite da postignete. Mi postavljamo mnogo pitanja.",
       },
       {
-        name: "Plan",
-        body: "Definisan obim, pisana ponuda i realan vremenski plan. Pre početka znate šta dobijate i koliko to košta.",
+        name: "Planiranje",
+        body: "Jasno definisan obim posla, pisana ponuda i realni rokovi. Pre početka znate šta dobijate i koliko to košta.",
       },
       {
         name: "Dizajn i izrada",
-        body: "Dizajn i razvoj u jednom timu, uz radne verzije koje rano možete da isprobate, a ne samo slajdove.",
+        body: "Dizajn i razvoj u jednom timu, uz radne verzije koje možete rano da isprobate, a ne samo prezentacije.",
       },
       {
         name: "Puštanje u rad i podrška",
-        body: "Puštamo projekat u rad, proveravamo da li sve radi i predajemo Vam ga. Održavanje i dalja unapređenja su po izboru.",
+        body: "Puštamo projekat u rad, proveravamo da li sve funkcioniše i predajemo Vam ga. Održavanje i dalja unapređenja su po izboru.",
       },
     ],
     principles: [
       {
-        term: "Razumljiv jezik",
-        description: "Tehničke odluke objašnjavamo rečima koje možete da prenesete svom timu.",
+        term: "Jasna komunikacija",
+        description: "Tehničke odluke objašnjavamo jednostavno, tako da ih lako prenesete svom timu.",
       },
       {
         term: "Napravljeno da traje",
-        description: "Brzo, bezbedno i dostupno svim korisnicima, da se ulaganje isplati i posle puštanja u rad.",
+        description: "Brzo, bezbedno i dostupno svim korisnicima, da Vam se ulaganje isplati i posle puštanja u rad.",
       },
-      { term: "Jedan kontakt", description: "Jedna osoba koja poznaje Vaš projekat, a ne broj tiketa." },
+      { term: "Jedna osoba za kontakt", description: "Neko ko poznaje Vaš projekat, a ne broj tiketa." },
     ],
   },
   pricing: {
-    title: "Jasne početne cene za sajtove. Ponude po meri za softver.",
+    title: "Veb-sajtovi po transparentnim početnim cenama. Softver uz ponudu po\u00a0meri.",
     intro:
-      "Uvodne cene za standardne projekte izrade sajta. Za svaki projekat pre početka rada dobijate definisan obim i pisanu ponudu.",
+      "Uvodne početne cene za izradu standardnih veb-sajtova. Pre početka svakog projekta dobijate pisanu ponudu sa jasno definisanim obimom posla, rokovima i cenom.",
     websites: {
-      title: "Sajtovi i landing stranice",
+      title: "Veb-sajtovi i landing stranice",
       everyWebsite: [
-        { emphasis: "Svaki sajt obuhvata" },
+        { emphasis: "Svaki veb-sajt obuhvata" },
         " prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga primedbi i izmena.",
       ],
       from: "Od",
       packages: {
         landing: {
           name: "Landing stranica",
-          includes: ["Jedna stranica", "Jasan poziv na sledeći korak", "Formular ili linkovi za kontakt"],
+          includes: ["Jedna stranica", "Jasan poziv na sledeći korak", "Kontakt forma ili linkovi za kontakt"],
         },
         business: {
-          name: "Poslovni sajt",
-          includes: ["Do 4 stranice", "Usluge i informacije o firmi", "Formular za kontakt ili zahtev za ponudu"],
+          name: "Poslovni veb-sajt",
+          includes: ["Do 4 stranice", "Informacije o uslugama i firmi", "Kontakt forma ili forma za traženje ponude"],
         },
         businessPlus: {
-          name: "Poslovni sajt Plus",
+          name: "Poslovni veb-sajt Plus",
           includes: [
             "Do 5 stranica sa strukturom po meri",
-            "Osmišljen put do kontakta i upita",
-            "Jedna dogovorena dodatna funkcija, na primer povezivanje sa sistemom za rezervacije, galerija sa filterima ili drugi jezik",
+            "Osmišljen put posetioca do kontakta i upita",
+            "Jedna dogovorena dodatna funkcija, na primer integracija sa sistemom za rezervacije, galerija sa filterima ili drugi jezik",
           ],
         },
       },
       notes: [
-        "Konačna cena zavisi od obima projekta, sadržaja i potrebnih funkcija. Za hosting, produženje domena i stalno održavanje dobijate posebnu ponudu, osim ako su izričito uključeni.",
-        "Cene su konačne. Ropely je mali preduzetnik prema § 19 nemačkog Zakona o porezu na dodatu vrednost (UStG) i ne obračunava PDV.",
+        "Konačna cena zavisi od obima projekta, sadržaja i potrebnih funkcija. Za hosting, produženje domena i redovno održavanje dobijate posebnu ponudu, osim ako su izričito uključeni.",
+        "Cene su konačne. Kao mali preduzetnik prema § 19 nemačkog Zakona o porezu na dodatu vrednost (UStG), Ropely ne obračunava PDV.",
       ],
-      action: "Zatražite ponudu za sajt",
+      action: "Zatražite ponudu za veb-sajt",
     },
     software: {
       title: "Softver po meri i digitalna rešenja",
       price: "Ponuda po meri",
       intro:
-        "Imate određen proces, ideju za proizvod ili poslovni izazov? Planiramo i pravimo digitalna rešenja prema Vašim zahtevima.",
+        "Imate konkretan proces, ideju za proizvod ili poslovni izazov? Planiramo i razvijamo digitalna rešenja prema Vašim potrebama.",
       detail:
-        "Svaki softverski projekat je drugačiji. Kada upoznamo Vaše ciljeve, zahteve i obim posla, dobijate ponudu po meri i jasnu procenu projekta. I za internet prodavnice i naručivanje u restoranima cenu određujemo po projektu.",
+        "Svaki softverski projekat je drugačiji. Kada upoznamo Vaše ciljeve, zahteve i obim posla, dobijate ponudu po meri i transparentnu procenu projekta. I za internet prodavnice i sisteme za naručivanje u restoranima ponudu pravimo prema projektu.",
       action: "Razgovarajmo o projektu",
       examplesLabel: "Primeri",
       examples: [
         "Veb-aplikacije i kontrolni paneli",
-        "Alati za kupce ili interni poslovni alati",
+        "Alati za klijente ili internu upotrebu",
         "API integracije",
         "Automatizacija radnih procesa",
         "Funkcije po meri",
       ],
     },
     care: {
-      title: "Održavanje sajta",
+      title: "Održavanje veb-sajta",
       optional: "Po izboru",
       intro:
-        "Uz stalno tehničko održavanje Vaš sajt je bezbedan i ažuran i radi kako treba. Posebnu ponudu pravimo prema Vašem sajtu.",
+        "Uz redovno tehničko održavanje Vaš veb-sajt ostaje bezbedan i ažuran i radi bez smetnji. Za održavanje dobijate posebnu ponudu, prema Vašem veb-sajtu.",
       includes:
-        "U zavisnosti od plana: koordinacija hostinga, tehnički nadzor, održavanje, rezervne kopije gde je to podržano, unapred definisane manje izmene sadržaja i podrška.",
-      note: "Produženje domena, plaćeni alati i neuobičajeno velika potrošnja mogu se posebno naplatiti.",
+        "U zavisnosti od plana: koordinacija hostinga, tehnički nadzor, održavanje, rezervne kopije gde je to podržano, unapred dogovorene manje izmene sadržaja i podrška.",
+      note: "Produženje domena, plaćeni alati i neuobičajeno veliki obim korišćenja mogu se posebno naplatiti.",
     },
   },
   faq: {
     title: "Pitanja pre početka.",
     cost: {
-      question: "Koliko košta sajt?",
+      question: "Koliko košta veb-sajt?",
       answer:
-        "Naše uvodne cene su: landing stranica od {landing}, poslovni sajt od {business}, poslovni sajt Plus od {businessPlus}. Konačna cena zavisi od obima, sadržaja i funkcija. Pisanu ponudu sa cenom dobijate pre početka rada.",
+        "Naše uvodne cene su: landing stranica od {landing}, poslovni veb-sajt od {business} i poslovni veb-sajt Plus od {businessPlus}. Konačna cena zavisi od obima, sadržaja i funkcija. Pre početka rada dobijate pisanu ponudu sa cenom.",
     },
     questions: [
       {
-        question: "Šta je uključeno u paket za sajt?",
+        question: "Šta je uključeno u paket za veb-sajt?",
         answer:
           "Dizajn i izrada, prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga primedbi i izmena. Tekstove i slike dostavljate Vi, osim ako u ponudi piše drugačije. Za dodatne stranice ili funkcije van dogovorenog obima dobijate posebnu ponudu.",
       },
       {
         question: "Ko plaća hosting i domen?",
         answer:
-          "Domen i nalog za hosting su Vaše vlasništvo, pa sajt uvek ostaje Vaš. Pomažemo Vam da ih podesite, postavljamo sajt i predajemo Vam pristup. Produženje domena i hosting plaćaju se pružaocu usluge i nisu deo cene sajta.",
+          "Domen i nalog za hosting su Vaše vlasništvo, pa veb-sajt uvek ostaje Vaš. Pomažemo Vam da ih podesite, postavljamo veb-sajt i predajemo Vam pristup. Produženje domena i hosting plaćaju se pružaocu usluge i nisu deo cene veb-sajta.",
       },
       {
         question: "Kako određujete cenu softvera po meri?",
         answer:
-          "Svaki softverski projekat je drugačiji, zato ne objavljujemo početnu cenu. Prvo razgovaramo o Vašim ciljevima, procesu i zahtevima, a zatim zajedno određujemo obim. Pre nego što bilo šta napravimo, dobijate ponudu po meri sa jasnom procenom.",
+          "Svaki softverski projekat je drugačiji, zato ne objavljujemo početnu cenu. Prvo razgovaramo o Vašim ciljevima, procesima i potrebama, a zatim zajedno definišemo obim posla. Pre početka izrade dobijate ponudu po meri sa transparentnom procenom.",
       },
       {
         question: "Šta se dešava posle puštanja u rad?",
         answer:
-          "Stalno održavanje je po izboru i odvojeno od izrade sajta. Plan održavanja može da obuhvati nadzor, održavanje, rezervne kopije gde je to podržano, unapred definisane manje izmene sadržaja i podršku, a ponudu pravimo prema Vašem sajtu.",
+          "Redovno održavanje je po izboru i odvojeno od izrade veb-sajta. Plan održavanja može da obuhvati tehnički nadzor, održavanje, rezervne kopije gde je to podržano, unapred dogovorene manje izmene sadržaja i podršku, a ponudu pravimo prema Vašem veb-sajtu.",
       },
     ],
   },
   contact: {
     title: "Recite nam šta Vas usporava. Pokazaćemo Vam rešenje.",
     intro:
-      "Dovoljna je kratka poruka. Javićemo se sa pitanjima i iskreno Vam reći šta vredi napraviti i šta je za to potrebno. Treba Vam ponuda za sajt ili imate ideju za softver? Počnite ovde.",
+      "Dovoljna je kratka poruka. Javićemo Vam se sa pitanjima i iskrenim mišljenjem o tome šta vredi napraviti i šta je za to potrebno. Potrebna Vam je ponuda za veb-sajt ili imate ideju za softver? Počnite ovde.",
     form: enquiry,
   },
 };

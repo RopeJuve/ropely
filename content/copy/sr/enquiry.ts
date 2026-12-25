@@ -9,26 +9,26 @@ export const enquiry: EnquiryCopy = {
     needs: "Šta Vam je potrebno?",
   },
   needs: {
-    website: "Sajt ili landing stranica",
+    website: "Veb-sajt ili landing stranica",
     shop: "Internet prodavnica",
     software: "Softver po meri",
-    restaurant: "Naručivanje za restorane",
+    restaurant: "Naručivanje u restoranu",
     automation: "Automatizacija i integracije",
-    care: "Održavanje sajta",
+    care: "Održavanje veb-sajta",
     unsure: "Još ne znam",
   },
   paths: {
     general: {
-      messageLabel: "Šta usporava Vaš posao?",
+      messageLabel: "Šta usporava Vaše poslovanje?",
       placeholder: "Na primer: porudžbine primamo telefonom i u gužvi gubimo pregled.",
     },
     website: {
-      messageLabel: "Recite nam nešto o svojoj firmi i sajtu koji Vam treba.",
+      messageLabel: "Recite nam nešto o svojoj firmi i veb-sajtu koji Vam je potreban.",
       placeholder:
-        "Na primer: sajt od 4 stranice za našu fizioterapeutsku ordinaciju, sa linkovima za zakazivanje preko interneta.",
+        "Na primer: veb-sajt od 4 stranice za našu fizioterapeutsku ordinaciju, sa linkovima za zakazivanje preko interneta.",
     },
     software: {
-      messageLabel: "Koji proces ili problem treba rešiti?",
+      messageLabel: "Koji proces ili problem softver treba da reši?",
       placeholder: "Na primer: porudžbine primamo telefonom i u gužvi gubimo pregled.",
     },
   },
@@ -40,10 +40,10 @@ export const enquiry: EnquiryCopy = {
     messageTooShort: "Napišite nam nešto o svom projektu, makar rečenicu ili dve.",
   },
   status: {
-    idle: "Otvara Vašu aplikaciju za imejl sa popunjenim upitom, spremnim za slanje.",
+    idle: "Otvoriće se Vaša aplikacija za imejl sa popunjenim upitom, spremnim za slanje.",
     opened:
       "Vaša aplikacija za imejl trebalo bi sada da se otvori sa popunjenim upitom. Pošaljite ga odatle da bi stigao do nas.",
-    unavailable: "Nažalost, prijem upita još nije povezan. Pokušajte ponovo uskoro.",
+    unavailable: "Nažalost, kontakt forma još nije povezana sa našim imejlom. Pokušajte ponovo uskoro.",
   },
   email: {
     // a colon instead of "od", which would need the name in the genitive
@@ -52,6 +52,6 @@ export const enquiry: EnquiryCopy = {
     name: "Ime",
     email: "Imejl",
     company: "Firma",
-    needs: "Potrebno",
+    needs: "Potrebne usluge",
   },
 };

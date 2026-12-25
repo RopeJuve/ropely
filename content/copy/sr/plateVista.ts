@@ -2,14 +2,14 @@ import type { SiteCopy } from "@/content/copy/types";
 
 export const plateVista: SiteCopy["plateVista"] = {
   meta: {
-    title: "Plate Vista: naručivanje u restoranu | Ropely",
+    title: "Plate Vista: sistem za naručivanje u restoranu | Ropely",
     description:
-      "Plate Vista povezuje telefon gosta, tablu za šank i kuhinju i kontrolni panel vlasnika. Pogledajte put jedne porudžbine, ekran po ekran.",
+      "Plate Vista povezuje telefon gosta, tablu za šank i kuhinju i kontrolni panel vlasnika. Ispratite jednu porudžbinu, ekran po ekran.",
   },
   intro: {
     title: "Naručivanje u restoranu, od stola do\u00a0kuhinje.",
     intro:
-      "Plate Vista je sistem za naručivanje koji smo u studiju Ropely napravili i sami vodimo. Gosti naručuju sa svog telefona, porudžbina stiže na tablu za šank i kuhinju, a račun prati svaki korak.",
+      "Plate Vista je sistem za naručivanje koji smo razvili i održavamo u studiju Ropely. Gosti naručuju sa svog telefona, porudžbina odmah stiže na tablu za šank i kuhinju, a račun se ažurira sa svakim korakom.",
     primaryAction: "Zatražite prezentaciju",
     secondaryAction: "Pogledajte kako radi",
     caption:
@@ -25,7 +25,7 @@ export const plateVista: SiteCopy["plateVista"] = {
       },
       {
         term: "Vlasnici",
-        description: "Uređuju meni, stolove, osoblje i QR kodove i prate prodaju na jednom mestu.",
+        description: "Na jednom mestu upravljaju menijem, stolovima, osobljem i QR kodovima i prate prodaju.",
       },
     ],
   },
@@ -37,7 +37,7 @@ export const plateVista: SiteCopy["plateVista"] = {
     steps: {
       print: {
         title: "Odštampajte kod za svaki sto",
-        body: "Vlasnik u kontrolnom panelu unosi meni i stolove, a zatim štampa po jednu QR karticu za svaki sto. Izgubljena kartica se jednim klikom zamenjuje novim kodom.",
+        body: "Vlasnik u kontrolnom panelu unosi meni i stolove, a zatim štampa po jednu QR karticu za svaki sto. Ako se kartica izgubi, novi kod dobijate jednim klikom.",
       },
       scan: {
         title: "Skeniranje i pregled menija",
@@ -45,7 +45,7 @@ export const plateVista: SiteCopy["plateVista"] = {
       },
       order: {
         title: "Naručivanje za stolom",
-        body: "Jela se dodaju u korpu, po potrebi uz napomenu za kuhinju. Jedan dodir na dugme „Order now” (naruči sada) šalje porudžbinu, bez čekanja da konobar pogleda ka stolu.",
+        body: "Jela se dodaju u korpu, po potrebi uz napomenu za kuhinju. Jedan dodir na dugme „Order now” (naruči sada) šalje porudžbinu, bez čekanja na konobara.",
       },
       board: {
         title: "Porudžbina stiže na tablu",
@@ -82,7 +82,7 @@ export const plateVista: SiteCopy["plateVista"] = {
   close: {
     title: "Želite li sistem Plate Vista u svom\u00a0restoranu?",
     intro:
-      "Recite nam nešto o svom restoranu. Pokazaćemo Vam kako Plate Vista radi i šta je potrebno da se podesi za Vaše stolove i meni.",
+      "Recite nam nešto o svom restoranu. Pokazaćemo Vam kako Plate Vista radi i šta je potrebno da je podesimo za Vaše stolove i meni.",
     action: "Zatražite prezentaciju",
   },
 };

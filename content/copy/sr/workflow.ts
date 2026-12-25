@@ -14,19 +14,19 @@ export const workflow: WorkflowCopy = {
         "Papir se nosi u kuhinju",
         "Kuhinja ima pitanje o alergiji, pa osoblje zove gosta",
         "Gost ponovo zove da pita da li je gotovo",
-        "Na kraju dana porudžbine se ukucavaju u tabelu",
+        "Na kraju dana porudžbine se prekucavaju u tabelu",
       ],
       ticket: {
         heading: "Porudžbina: papirić",
-        items: "2 paste, salata? (nečitko)",
+        items: "2 testenine, salata? (nečitko)",
         allergy: "Nepoznato. Pozvati gosta.",
         status: "Pitati kuhinju.",
       },
     },
     built: {
-      label: "Uz sopstveni alat",
+      label: "Uz sopstveni softver",
       steps: [
-        "Gost naručuje na Vašem sajtu i odmah navodi alergije",
+        "Gost naručuje preko Vašeg veb-sajta i odmah navodi alergije",
         "Porudžbina se pojavljuje na ekranu u kuhinji",
         "Gost dobija SMS kada je porudžbina spremna",
         "Prodaja se odmah beleži u Vašim izveštajima",
