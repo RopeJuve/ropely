@@ -1,215 +1,221 @@
-// STAND-IN: English text until the Macedonian translation is written (issue #11). Remove this line once it is.
 import { enquiry } from "@/content/copy/mk/enquiry";
 import { workflow } from "@/content/copy/mk/workflow";
 import type { SiteCopy } from "@/content/copy/types";
 
 export const home: SiteCopy["home"] = {
   meta: {
-    title: "Ropely: websites, shops and custom software from Wiesbaden",
+    title: "Ropely: веб-сајтови, продавници и софтвер по мерка од Висбаден",
     description:
-      "Ropely is a digital studio in Wiesbaden. We build websites, online shops, custom software and automation, with clear starting prices for websites.",
-    shareTitle: "Ropely Digital Studio",
-    shareDescription: "Websites, online shops and the software behind them. Designed and built in Wiesbaden.",
+      "Ropely е дигитално студио во Висбаден. Изработуваме веб-сајтови, онлајн-продавници, софтвер по мерка и автоматизација, со јасни почетни цени за веб-сајтови.",
+    shareTitle: "Ropely – дигитално студио",
+    shareDescription: "Веб-сајтови, онлајн-продавници и софтверот зад нив. Дизајнирани и изработени во Висбаден.",
   },
   hero: {
-    title: "Websites, shops and the software behind\u00a0them.",
+    title: "Веб-сајтови, продавници и софтверот зад\u00a0нив.",
     intro:
-      "From professional websites to custom software, Ropely helps businesses turn ideas into useful digital products. A digital studio in Wiesbaden, with one team from first conversation to launch.",
-    primaryAction: "Start a project",
-    secondaryAction: "Explore services",
-    outcomesLabel: "What changes for you",
-    outcomes: ["More customers", "Less admin", "Room to grow"],
+      "Од професионални веб-сајтови до софтвер по мерка, Ropely им помага на фирмите да ги претворат идеите во корисни дигитални производи. Дигитално студио во Висбаден, со еден тим од првиот разговор до готовиот проект.",
+    primaryAction: "Започнете проект",
+    secondaryAction: "Погледнете ги услугите",
+    outcomesLabel: "Што се менува за Вас",
+    outcomes: ["Повеќе клиенти", "Помалку папирологија", "Простор за раст"],
   },
   services: {
-    title: "One studio for the whole build.",
+    title: "Едно студио за целиот проект.",
     intro:
-      "Start with one, or combine them. A shop needs a site people trust, and a busy site often needs a tool behind it.",
+      "Почнете со едно или комбинирајте повеќе. На продавницата ѝ треба веб-сајт на кој луѓето му веруваат, а на посетениот веб-сајт често му треба и алатка во позадина.",
     services: [
       {
-        name: "Websites & landing pages",
-        outcome: "Turn more of the right visitors into enquiries.",
+        name: "Веб-сајтови и целни страници",
+        outcome: "Повеќе барања од вистинските посетители.",
         detail:
-          "Company sites and landing pages, written and designed around what your customers ask before they call.",
+          "Веб-сајтови за фирми и целни страници, со текст и дизајн што одговараат на прашањата на Вашите клиенти уште пред да Ви се јават.",
       },
       {
-        name: "Online shops",
-        outcome: "Give customers a simple way to buy from you, any time.",
-        detail: "Shops that are easy to run day to day: products, payments, shipping and stock in one place.",
+        name: "Онлајн-продавници",
+        outcome: "Клиентите лесно купуваат од Вас, во секое време.",
+        detail: "Продавници што лесно се водат секој ден: производи, плаќања, испорака и залиха на едно место.",
       },
       {
-        name: "Custom software",
-        outcome: "Replace awkward workarounds with tools built around your process.",
-        detail: "Internal tools, customer portals and SaaS products, from the first version to the next.",
+        name: "Софтвер по мерка",
+        outcome: "Наместо снаоѓање, алатки создадени според Вашиот начин на работа.",
+        detail: "Интерни алатки, портали за клиенти и SaaS-производи, од првата верзија до следната.",
       },
       {
-        name: "Restaurant solutions",
-        outcome: "Make direct ordering easier for guests and smoother for teams.",
-        detail: "Ordering on your own site, kitchen screens and guest updates, so more orders come to you directly.",
-      },
-      {
-        name: "Automation & integrations",
-        outcome: "Reduce repetitive admin and manual hand-offs.",
+        name: "Решенија за ресторани",
+        outcome: "Гостите едноставно нарачуваат директно, а тимот работи полесно.",
         detail:
-          "Connect the tools and APIs you already use so quotes, bookings, invoices and reports stop being copied by hand.",
+          "Нарачување на Вашиот веб-сајт, екрани во кујната и известувања за гостите, за повеќе нарачки да доаѓаат директно кај Вас.",
+      },
+      {
+        name: "Автоматизација и интеграции",
+        outcome: "Помалку рутинска администрација и рачно пренесување податоци.",
+        detail:
+          "Ги поврзуваме алатките и API-интерфејсите што веќе ги користите, за понудите, резервациите, фактурите и извештаите повеќе да не се препишуваат рачно.",
       },
     ],
   },
   software: {
-    title: "Some problems need more than a\u00a0website.",
+    title: "За некои проблеми веб-сајтот не е\u00a0доволен.",
     intro:
-      "Plenty of studios can make you a good-looking site. We also build the tools behind it: ordering, booking, quoting and reporting, shaped around how your team already works. Switch between the two versions below to see the difference.",
+      "Многу студија можат да Ви направат убав веб-сајт. Ние ги изработуваме и алатките зад него: за нарачки, резервации, понуди и извештаи, прилагодени на начинот на кој Вашиот тим веќе работи. Префрлете се меѓу двете верзии подолу за да ја видите разликата.",
     workflow,
     products: {
-      title: "Our own products",
+      title: "Нашите производи",
       intro:
-        "Some of the software we build, we also run ourselves. It is the same work we do for clients, in daily use.",
+        "Дел од софтверот што го изработуваме е наш, па самите се грижиме да работи секој ден. Тоа е истата работа што ја правиме и за клиентите.",
       items: {
         plateVista: {
           pitch:
-            "Restaurant ordering that connects the guest's phone, the kitchen and bar, and the owner's dashboard in real time.",
-          action: "See how Plate Vista works",
+            "Систем за нарачки во ресторан што во реално време ги поврзува телефонот на гостинот, кујната и шанкот и контролната табла на сопственикот.",
+          action: "Како работи Plate Vista",
         },
       },
     },
   },
   audience: {
-    title: "Who we work with",
+    title: "Со кого работиме",
     statement: [
-      "We work with ",
-      { emphasis: "local businesses" },
-      " that need more of the right enquiries, ",
-      { emphasis: "founders" },
-      " turning an idea into a product people can use, ",
-      { emphasis: "restaurants" },
-      " that want orders to come to them directly, and ",
-      { emphasis: "growing teams" },
-      " that have outgrown spreadsheets.",
+      "Работиме со ",
+      { emphasis: "локални фирми" },
+      " на кои им требаат повеќе соодветни барања, ",
+      { emphasis: "основачи" },
+      " што од идеја создаваат производ што луѓето можат да го користат, ",
+      { emphasis: "ресторани" },
+      " што сакаат нарачките да им доаѓаат директно и ",
+      { emphasis: "тимови што растат" },
+      " и на кои табелите веќе не им се доволни.",
     ],
   },
   process: {
-    title: "One team, from first conversation to launch.",
+    title: "Еден тим, од првиот разговор до готовиот проект.",
     intro:
-      "Strategy, design and engineering stay in one room, so nothing gets lost between people who never talk to each other.",
+      "Стратегијата, дизајнот и развојот се на едно место, па ништо не се губи меѓу луѓе што никогаш не разговараат меѓу себе.",
     steps: [
       {
-        name: "Discover",
-        body: "You tell us what slows the business down and what you want more of. We ask a lot of questions.",
+        name: "Запознавање",
+        body: "Ни кажувате што го кочи бизнисот и од што сакате да имате повеќе. Поставуваме многу прашања.",
       },
       {
-        name: "Plan",
-        body: "A defined scope, a written proposal and a realistic timeline. You know what you get and what it costs before we start.",
+        name: "Планирање",
+        body: "Дефиниран обем, писмена понуда и реални рокови. Знаете што добивате и колку чини пред да почнеме.",
       },
       {
-        name: "Design & build",
-        body: "Design and engineering in one team, with working versions you can click through early, not just slides.",
+        name: "Дизајн и изработка",
+        body: "Дизајн и развој во еден тим, со работни верзии што можете рано да ги испробате, а не само слајдови.",
       },
       {
-        name: "Launch & support",
-        body: "We launch, check everything works and hand it over. Ongoing care and further improvements are optional.",
+        name: "Објавување и поддршка",
+        body: "Го објавуваме проектот, проверуваме дали сè работи и Ви го предаваме. Тековното одржување и натамошните подобрувања се по избор.",
       },
     ],
     principles: [
-      { term: "Plain language", description: "We explain technical choices in words you can repeat to your team." },
-      { term: "Built to last", description: "Fast, accessible and secure, so the work keeps paying off after launch." },
-      { term: "One contact", description: "One person who knows your project, not a ticket number." },
+      {
+        term: "Јасен јазик",
+        description: "Техничките одлуки ги објаснуваме со зборови што можете да му ги пренесете на тимот.",
+      },
+      {
+        term: "Направено да трае",
+        description: "Брзо, пристапно и безбедно, за вложеното да се исплаќа и по објавувањето.",
+      },
+      { term: "Еден контакт", description: "Едно лице што го познава Вашиот проект, а не број на тикет." },
     ],
   },
   pricing: {
-    title: "Clear starting prices for websites. Tailored proposals for software.",
+    title: "Јасни почетни цени за веб-сајтови. Понуди по мерка за софтвер.",
     intro:
-      "Introductory prices for standard website projects. Every project gets a defined scope and a written proposal before work starts.",
+      "Воведни цени за стандардни проекти за веб-сајтови. За секој проект, пред почетокот на работата, се дефинира обемот и се изготвува писмена понуда.",
     websites: {
-      title: "Websites and landing pages",
+      title: "Веб-сајтови и целни страници",
       everyWebsite: {
-        lead: "Every website includes",
-        rest: "responsive design, basic SEO setup, deployment and launch, two feedback rounds.",
+        lead: "Секој веб-сајт вклучува",
+        rest: "дизајн прилагоден на сите уреди, основни SEO-поставки, поставување на сервер и објавување, два круга забелешки и корекции.",
       },
-      from: "From",
+      from: "Од",
       packages: {
         landing: {
-          name: "Landing page",
-          includes: ["One page", "A clear call to action", "Contact form or contact links"],
+          name: "Целна страница",
+          includes: ["Една страница", "Јасен повик за следниот чекор", "Формулар или линкови за контакт"],
         },
         business: {
-          name: "Business website",
-          includes: ["Up to 4 pages", "Services and business information", "Contact or quote-request form"],
+          name: "Деловен веб-сајт",
+          includes: ["До 4 страници", "Информации за услугите и фирмата", "Формулар за контакт или за барање понуда"],
         },
         businessPlus: {
-          name: "Business website Plus",
+          name: "Деловен веб-сајт Плус",
           includes: [
-            "Up to 5 pages with a tailored structure",
-            "Contact and enquiry flow",
-            "One agreed extra feature, such as booking integration, a filterable gallery or a second language",
+            "До 5 страници со структура по мерка",
+            "Осмислен пат до контакт и барање",
+            "Една договорена дополнителна функција, на пример поврзување со систем за резервации, галерија со филтри или втор јазик",
           ],
         },
       },
       notes: [
-        "Final pricing depends on project scope, content and required functionality. Hosting, domain renewals and ongoing care are quoted separately unless explicitly included.",
-        "Prices are final. As a small business under §19 UStG, Ropely does not charge VAT.",
+        "Конечната цена зависи од обемот на проектот, содржината и потребните функции. За хостинг, обновување на доменот и тековно одржување се изготвува посебна понуда, освен ако се изрично вклучени.",
+        "Цените се крајни. Како мал претприемач според §19 од германскиот Закон за ДДВ (UStG), Ropely не пресметува ДДВ.",
       ],
-      action: "Request a website quote",
+      action: "Побарајте понуда за веб-сајт",
     },
     software: {
-      title: "Custom software & digital solutions",
-      price: "Tailored proposal",
+      title: "Софтвер по мерка и дигитални решенија",
+      price: "Понуда по мерка",
       intro:
-        "Have a specific process, product idea or business challenge? We plan and build tailored digital solutions around your requirements.",
+        "Имате конкретен процес, идеја за производ или деловен предизвик? Планираме и изработуваме дигитални решенија според Вашите потреби.",
       detail:
-        "Every software project is different. After understanding your goals, requirements and scope, Ropely provides a tailored proposal and transparent project estimate. Online shops and restaurant ordering are quoted per project too.",
-      action: "Discuss your project",
-      examplesLabel: "Examples",
+        "Секој софтверски проект е различен. Откако ќе ги разбере Вашите цели и потреби и обемот на проектот, Ropely Ви дава понуда по мерка и транспарентна проценка. И за онлајн-продавници и нарачки за ресторани понудата се изготвува според проектот.",
+      action: "Разговарајте за проектот",
+      examplesLabel: "Примери",
       examples: [
-        "Web applications and dashboards",
-        "Customer or internal business tools",
-        "API integrations",
-        "Workflow automation",
-        "Custom functionality",
+        "Веб-апликации и контролни табли",
+        "Алатки за клиенти или за интерна употреба",
+        "API-интеграции",
+        "Автоматизација на работни процеси",
+        "Функции по мерка",
       ],
     },
     care: {
-      title: "Website care",
-      optional: "Optional",
+      title: "Одржување на веб-сајт",
+      optional: "По избор",
       intro:
-        "Keep your website secure, updated and working smoothly with ongoing technical care. Quoted separately to match your site.",
+        "Со тековно техничко одржување Вашиот веб-сајт останува безбеден, ажуриран и работи без пречки. Понудата е посебна, според Вашиот веб-сајт.",
       includes:
-        "Depending on the plan: hosting coordination, technical monitoring, maintenance, backups where supported, defined small content updates, support.",
-      note: "Domain renewals, paid tools and exceptional usage may be billed separately.",
+        "Во зависност од планот: координација на хостингот, техничко следење, одржување, резервни копии каде што е поддржано, договорени мали измени на содржината, поддршка.",
+      note: "Обновувањето на доменот, платените алатки и невообичаено големото користење може да се наплатат посебно.",
     },
   },
   faq: {
-    title: "Questions before you start.",
+    title: "Прашања пред да почнете.",
     cost: {
-      question: "What does a website cost?",
+      question: "Колку чини еден веб-сајт?",
       answer:
-        "Our introductory starting prices are: Landing page from {landing}, Business website from {business}, Business website Plus from {businessPlus}. The final price depends on your scope, content and functionality. You get a written proposal with the price before any work starts.",
+        "Нашите воведни почетни цени се: Целна страница од {landing}, Деловен веб-сајт од {business}, Деловен веб-сајт Плус од {businessPlus}. Конечната цена зависи од обемот, содржината и функциите. Пред да почне работата, добивате писмена понуда со цената.",
     },
     questions: [
       {
-        question: "What is included in a website package?",
+        question: "Што е вклучено во пакетот за веб-сајт?",
         answer:
-          "Design and build, a responsive layout, basic SEO setup, deployment and launch, and two feedback rounds. Texts and images come from you unless the proposal says otherwise. Extra pages or features beyond the agreed scope are quoted separately.",
+          "Дизајн и изработка, прилагоден приказ на сите уреди, основни SEO-поставки, поставување на сервер и објавување, и два круга забелешки и корекции. Текстовите и сликите ги обезбедувате Вие, освен ако во понудата е наведено поинаку. За дополнителни страници или функции надвор од договорениот обем се изготвува посебна понуда.",
       },
       {
-        question: "Who pays for hosting and the domain?",
+        question: "Кој ги плаќа хостингот и доменот?",
         answer:
-          "You own your domain and hosting account, so the site always stays yours. We help you set them up, deploy the site and hand over access. Domain renewals and hosting fees are paid to the provider and are not part of the website price.",
+          "Доменот и хостинг-сметката се Ваши, па веб-сајтот секогаш останува Ваш. Ви помагаме да ги отворите, го поставуваме веб-сајтот и Ви ги предаваме пристапите. Обновувањето на доменот и хостингот му се плаќаат на давателот на услугата и не се дел од цената на веб-сајтот.",
       },
       {
-        question: "How do you price custom software?",
+        question: "Како ја одредувате цената за софтвер по мерка?",
         answer:
-          "Every software project is different, so we don't publish a starting price. We first talk through your goals, process and requirements, then define the scope together. You receive a tailored proposal with a transparent estimate before anything is built.",
+          "Секој софтверски проект е различен, па затоа не објавуваме почетна цена. Прво разговараме за Вашите цели, процеси и потреби, а потоа заедно го дефинираме обемот. Пред да почне изработката, добивате понуда по мерка со транспарентна проценка.",
       },
       {
-        question: "What happens after launch?",
+        question: "Што следува по објавувањето?",
         answer:
-          "Ongoing care is optional and separate from building the site. A care plan can cover monitoring, maintenance, backups where supported, small defined content updates and support, and is quoted to match your site.",
+          "Тековното одржување е по избор и е одвоено од изработката на веб-сајтот. Планот за одржување може да опфати техничко следење, одржување, резервни копии каде што е поддржано, мали договорени измени на содржината и поддршка, а понудата се изготвува според Вашиот веб-сајт.",
       },
     ],
   },
   contact: {
-    title: "Tell us what slows your business down. We’ll show you what to build.",
+    title: "Кажете ни што го кочи Вашиот бизнис. Ќе Ви покажеме што треба да се изработи.",
     intro:
-      "A short message is enough. We’ll come back with questions, an honest view on what’s worth building and what it would take. Need a website quote or want to talk through a software idea? Either way, start here.",
+      "Доволна е кратка порака. Ќе Ви се јавиме со прашања, со искрено мислење за тоа што вреди да се изработи и што е потребно за тоа. Ви треба понуда за веб-сајт или сакате да разговарате за идеја за софтвер? Во секој случај, почнете тука.",
     form: enquiry,
   },
 };

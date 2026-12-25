@@ -1,38 +1,37 @@
-// STAND-IN: English text until the Macedonian translation is written (issue #11). Remove this line once it is.
 import { home } from "@/content/copy/mk/home";
 import { plateVista } from "@/content/copy/mk/plateVista";
 import type { SiteCopy } from "@/content/copy/types";
 
 export const mk: SiteCopy = {
-  skipLink: "Skip to content",
+  skipLink: "Прескокнете до содржината",
   header: {
-    home: "Ropely, home",
-    navigation: "Main",
+    home: "Ropely, почетна страница",
+    navigation: "Главна",
     links: {
-      services: "Services",
-      software: "Software",
-      process: "How we work",
-      pricing: "Pricing",
-      contact: "Start a project",
+      services: "Услуги",
+      software: "Софтвер",
+      process: "Како работиме",
+      pricing: "Цени",
+      contact: "Започнете проект",
     },
-    menu: { title: "Menu", close: "Close" },
+    menu: { title: "Мени", close: "Затворете" },
   },
   footer: {
-    tagline: "Connecting ideas with technology.",
-    descriptor: "Digital Studio",
-    location: "Wiesbaden, Germany",
+    tagline: "Ги поврзуваме идеите со технологијата.",
+    descriptor: "Дигитално студио",
+    location: "Висбаден, Германија",
   },
   home,
   plateVista,
   notFound: {
     meta: {
-      title: "Page not found | Ropely",
+      title: "Страницата не е пронајдена | Ropely",
       description:
-        "This address doesn't lead to a page on the Ropely site. Go back to the home page or see our products.",
+        "Оваа адреса не води до страница на веб-сајтот на Ropely. Вратете се на почетната страница или погледнете ги нашите производи.",
     },
-    title: "This page isn’t connected to\u00a0anything.",
-    intro: "The address may have changed, or it has a typo. These two lead somewhere.",
-    homeAction: "Go to the home page",
-    productAction: "See Plate Vista",
+    title: "Оваа страница не е поврзана со\u00a0ништо.",
+    intro: "Адресата можеби е сменета или има грешка во пишувањето. Овие две врски водат некаде.",
+    homeAction: "Кон почетната страница",
+    productAction: "Погледнете ја Plate Vista",
   },
 };
