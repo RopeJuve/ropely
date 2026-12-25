@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import type { TestProject } from "vitest/node";
 
 import type { SiteAddresses } from "@/site-check/site";
+import { siteUrls } from "@/site-check/siteUrls";
 
 /*
  * Serves the site twice for the checks, each on a free port:
@@ -35,7 +36,12 @@ function freePort(): Promise<number> {
 }
 
 async function buildPreview() {
-  const env = environment({ SHOW_UNAPPROVED_LANGUAGES: "true", NEXT_DIST_DIR: previewDir });
+  const env = environment({
+    SHOW_UNAPPROVED_LANGUAGES: "true",
+    NEXT_DIST_DIR: previewDir,
+    // with the slash people tend to leave at the end
+    NEXT_PUBLIC_SITE_URL: `${siteUrls.preview}/`,
+  });
   await promisify(execFile)(process.execPath, [next, "build"], { env });
 }
 
