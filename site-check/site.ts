@@ -2,6 +2,7 @@ import { inject } from "vitest";
 
 import { approvedLanguages, siteLanguages, type SiteLanguage } from "@/content/languages";
 import { products } from "@/content/products";
+import { siteUrls } from "@/site-check/siteUrls";
 
 /** where each build of the site is served while the checks run */
 export type SiteAddresses = { published: string; preview: string };
@@ -37,12 +38,18 @@ export const modes: readonly Mode[] = [
 /** written out rather than taken from lib/address.ts, so the checks don't repeat its mistakes */
 export const prefixes: Record<SiteLanguage, string> = { de: "", en: "/en", mk: "/mk", sr: "/sr" };
 
+/** how a page in each language declares it, written out for the same reason */
+export const declaredLanguages: Record<SiteLanguage, string> = { de: "de", en: "en", mk: "mk", sr: "sr-Latn" };
+
 /** every page's path; a new page that isn't a product is added here */
 export const pagePaths: readonly string[] = ["/", ...products.map((product) => product.href)];
 
 /** a page's address in a language */
 export const pageAddress = (language: SiteLanguage, path: string) =>
   path === "/" ? prefixes[language] || "/" : `${prefixes[language]}${path}`;
+
+/** the full public address of an address on the site, as search engines are given it */
+export const publicAddress = (build: keyof SiteAddresses, address: string) => new URL(address, siteUrls[build]).href;
 
 /** requests an address as it is, without following a redirect */
 export function request(build: keyof SiteAddresses, address: string, headers: Record<string, string> = {}) {
@@ -62,6 +69,8 @@ export async function open(build: keyof SiteAddresses, address: string, headers?
   };
 }
 
+const searchLink = /"rel":"(?:canonical|alternate)"/;
+
 /**
  * Requests an address that has no page. Next.js answers those with an empty document and the 404 page as data, which
  * the browser renders, so its language and links are read from that data.
@@ -74,7 +83,9 @@ export async function openMissing(build: keyof SiteAddresses, address: string) {
   return {
     status,
     hiddenFromSearch,
-    language: /"html",null,\{"lang":"(\w+)"/.exec(data)?.[1],
+    language: /"html",null,\{"lang":"([\w-]+)"/.exec(data)?.[1],
+    // in the document's head, or in the data the browser adds to it
+    namesAnAddress: page.querySelector("link[rel=canonical], link[rel=alternate]") !== null || searchLink.test(data),
     links: Array.from(data.matchAll(/"href":"([^"]+)"/g), ([, href]) => href),
   };
 }

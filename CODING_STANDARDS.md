@@ -105,7 +105,7 @@ assets/fonts/           the Cyrillic fonts and their licences; loaded by app/[la
 content/                typed facts that are the same in every language, no JSX and no logic (pricing, products, enquiry, navigation)
   copy/types.ts         the shape every language's copy has (SiteCopy)
   copy/<language>/      one language's copy: index, home, enquiry, workflow, plateVista
-lib/                    pure TypeScript: logic and helpers, no React (enquiry, price, fill, site, cx, cssVars)
+lib/                    pure TypeScript: logic and helpers, no React (enquiry, price, fill, address, searchLinks, site, cx, cssVars)
 hooks/                  custom React hooks; created when the first one is needed
 site-check/             checks of the built site, run by `npm run check:site`
 ```
@@ -132,6 +132,8 @@ Dependencies point one way: `app` → `components/sections` → `components/*` a
 - **Write every link to a page as `addressIn(language, path)`** from [lib/address.ts](lib/address.ts), with the path as it is in German (`/products/plate-vista`, `/#contact`). `pathOf(address)` turns an address back into that path, so `addressIn("en", pathOf(address))` is the page's English counterpart. Anchors within the page stay plain (`#contact`).
 - `approvedLanguages` in [content/languages.ts](content/languages.ts) records the approved translations. [lib/languages.ts](lib/languages.ts) derives `publishedLanguages`, the ones this build serves, and `isApproved()`.
 - **To review an unapproved language**, build or run the site with `SHOW_UNAPPROVED_LANGUAGES=true`. It is served with `noindex`. The setting is read while building, so changing it needs a new build.
+- `languageTags` in [content/languages.ts](content/languages.ts) is how a language is named in every `lang` and `hreflang`: Serbian is `sr-Latn`, though its address is `/sr`.
+- **Every page sets `alternates: searchLinks(language, path)`** ([lib/searchLinks.ts](lib/searchLinks.ts)) in its `generateMetadata`: its canonical address, its approved versions, and German as `x-default` once German is approved. A draft names only its own address. Never set it in the layout, because the 404 would inherit it. Full addresses start with `NEXT_PUBLIC_SITE_URL`.
 
 ### Translated copy
 

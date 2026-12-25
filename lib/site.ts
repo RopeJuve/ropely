@@ -6,10 +6,15 @@
  * NEXT_PUBLIC_CONTACT_EMAIL in .env.local (and in your host's settings).
  * Until it is set, the enquiry form explains that enquiries are not
  * connected yet instead of silently dropping them.
+ *
+ * url: the address the site is published at, without a trailing slash. It
+ * builds the full addresses search engines are given. Set
+ * NEXT_PUBLIC_SITE_URL once a custom domain is live.
  */
 export const site = {
   name: "Ropely",
   // the browser UI colour; matches --color-off-white in app/globals.css
   themeColor: "#f5f3ee",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ropely.netlify.app").replace(/\/$/, ""),
 } as const;
