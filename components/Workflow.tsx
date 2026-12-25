@@ -49,14 +49,18 @@ export function Workflow() {
   const [pressed, setPressed] = useState(false);
   const groupId = useId();
 
-  const scrolled: FlowKey = removed === manualSteps ? "built" : "today";
-  if (pressed && removed !== null && scrolled === choice) setPressed(false);
-  const active = removed === null || pressed ? choice : scrolled;
+  if (pressed && removed === (choice === "built" ? manualSteps : 0)) setPressed(false);
+  const following = removed !== null && !pressed;
 
-  const flow = flows[active];
-  const { ticket } = flow;
-  const built = active === "built";
-  const gone = built || pressed ? 0 : (removed ?? 0);
+  // as soon as the first step goes, this is the visitor's own tool at work: the switch and the ticket say so
+  const active = following ? (removed > 0 ? "built" : "today") : choice;
+  const { ticket } = flows[active];
+
+  // while steps are still leaving, the strand keeps the manual flow and strikes them out
+  const built = following ? removed === manualSteps : choice === "built";
+  const flowKey: FlowKey = built ? "built" : "today";
+  const flow = flows[flowKey];
+  const gone = following && !built ? removed : 0;
   const manualCount = built ? 0 : manualSteps - gone;
 
   const handleSwitch = (key: FlowKey) => {
@@ -99,7 +103,7 @@ export function Workflow() {
           </div>
 
           <ol
-            key={active}
+            key={flowKey}
             className="relative grid lg:grid-cols-[repeat(var(--count),minmax(0,1fr))] lg:gap-x-6"
             style={cssVars({ "--count": flow.steps.length })}
           >
