@@ -77,6 +77,7 @@ npm run check   # typecheck + lint + format check + tests; must pass
 
   | Token | Width | Used for |
   | --- | --- | --- |
+  | `2xs` | 22.5rem (360px) | used as `max-2xs:`; the header drops "Start a project", which stays in the menu |
   | `xs` | 24rem (384px) | used as `max-xs:`; the smallest phones |
   | `md` | 45rem (720px) | tablet: two-column form, larger nav |
   | `lg` | 56.25rem (900px) | desktop navigation, 12-column section grids, horizontal workflow |
@@ -100,12 +101,12 @@ app/                    routes only, and globals.css and the icon, which every l
 components/
   sections/             one file per page section (Hero, Services, …, SiteHeader, SiteFooter)
   ui/                   small shared building blocks with no business logic (Logo, Monogram, ArrowIcon, SectionHeading)
-  *.tsx                 interactive features ("use client"): EnquiryForm, Workflow
+  *.tsx                 interactive features ("use client"): EnquiryForm, Workflow, LanguageSwitcher
 content/                typed facts that are the same in every language, no JSX and no logic (pricing, products, enquiry, navigation)
   copy/types.ts         the shape every language's copy has (SiteCopy)
   copy/<language>/      one language's copy: index, home, enquiry, workflow, plateVista
 lib/                    pure TypeScript: logic and helpers, no React (enquiry, price, fill, address, searchLinks, site, cx, cssVars)
-hooks/                  custom React hooks; created when the first one is needed
+hooks/                  custom React hooks (useSection)
 site-check/             checks of the built site, run by `npm run check:site`
 ```
 
