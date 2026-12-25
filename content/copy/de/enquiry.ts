@@ -1,55 +1,58 @@
-// STAND-IN: English text until the German translation is written (issue #10). Remove this line once it is.
 import type { EnquiryCopy } from "@/content/copy/types";
 
 export const enquiry: EnquiryCopy = {
   fields: {
-    name: "Your name",
-    email: "Email",
-    company: "Company",
+    name: "Ihr Name",
+    email: "E-Mail",
+    company: "Unternehmen",
     optional: "(optional)",
-    needs: "What do you need?",
+    needs: "Was brauchen Sie?",
   },
   needs: {
-    website: "Website or landing page",
-    shop: "Online shop",
-    software: "Custom software",
-    restaurant: "Restaurant ordering",
-    automation: "Automation & integrations",
-    care: "Website care",
-    unsure: "Not sure yet",
+    website: "Website oder Landingpage",
+    shop: "Onlineshop",
+    software: "Individuelle Software",
+    restaurant: "Bestellsystem für Restaurants",
+    automation: "Automatisierung & Schnittstellen",
+    care: "Website-Betreuung",
+    unsure: "Noch nicht sicher",
   },
   paths: {
     general: {
-      messageLabel: "What slows your business down?",
-      placeholder: "For example: we take orders by phone and lose track during the rush.",
+      messageLabel: "Was bremst Ihr Unternehmen?",
+      placeholder: "Zum Beispiel: Wir nehmen Bestellungen telefonisch an und verlieren zu Stoßzeiten den Überblick.",
     },
     website: {
-      messageLabel: "Tell us about your business and the site you need.",
-      placeholder: "For example: a 4-page site for our physiotherapy practice, with online booking links.",
+      messageLabel: "Erzählen Sie uns von Ihrem Unternehmen und der Website, die Sie brauchen.",
+      placeholder:
+        "Zum Beispiel: eine Website mit 4 Seiten für unsere Physiotherapiepraxis, mit Links zur Online-Terminbuchung.",
     },
     software: {
-      messageLabel: "What process or problem should it solve?",
-      placeholder: "For example: we take orders by phone and lose track during the rush.",
+      messageLabel: "Um welchen Ablauf oder welches Problem geht es?",
+      placeholder: "Zum Beispiel: Wir nehmen Bestellungen telefonisch an und verlieren zu Stoßzeiten den Überblick.",
     },
   },
-  submit: "Send enquiry",
+  submit: "Anfrage senden",
   errors: {
-    nameMissing: "Please add your name so we know who to reply to.",
-    emailMissing: "Please add your email address so we can reply.",
-    emailInvalid: "That email address looks incomplete. Check for a missing @ or domain.",
-    messageTooShort: "Tell us a little about your project, even one or two sentences.",
+    nameMissing: "Bitte geben Sie Ihren Namen an, damit wir wissen, wem wir antworten.",
+    emailMissing: "Bitte geben Sie Ihre E-Mail-Adresse an, damit wir Ihnen antworten können.",
+    emailInvalid:
+      "Diese E-Mail-Adresse scheint unvollständig zu sein. Fehlt vielleicht das @ oder die Endung, zum Beispiel .de?",
+    messageTooShort: "Bitte beschreiben Sie Ihr Projekt kurz. Ein oder zwei Sätze genügen.",
   },
   status: {
-    idle: "Opens your email app with everything filled in, ready to send.",
-    opened: "Your email app should now open with your enquiry filled in. Press send there to reach us.",
-    unavailable: "Sorry, our enquiry inbox isn't connected yet. Please try again soon.",
+    idle: "Öffnet Ihr E-Mail-Programm mit der fertig ausgefüllten Anfrage. Sie müssen sie nur noch abschicken.",
+    opened:
+      "Ihr E-Mail-Programm sollte sich jetzt mit der ausgefüllten Anfrage öffnen. Schicken Sie die E-Mail dort ab, damit sie uns erreicht.",
+    unavailable:
+      "Unser Postfach für Anfragen ist leider noch nicht eingerichtet. Bitte versuchen Sie es in Kürze noch einmal.",
   },
   email: {
-    subject: "Project enquiry from {name}",
-    subjectWithCompany: "Project enquiry from {name}, {company}",
+    subject: "Projektanfrage von {name}",
+    subjectWithCompany: "Projektanfrage von {name}, {company}",
     name: "Name",
-    email: "Email",
-    company: "Company",
-    needs: "Looking for",
+    email: "E-Mail",
+    company: "Unternehmen",
+    needs: "Interesse an",
   },
 };
