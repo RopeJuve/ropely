@@ -29,11 +29,11 @@ export function MobileMenu({ copy, navigationLabel, items, languageLabel, langua
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const { section, readSection } = useSection();
-  const open = () => {
+  const handleOpen = () => {
     readSection();
     dialogRef.current?.showModal();
   };
-  const close = () => dialogRef.current?.close();
+  const handleClose = () => dialogRef.current?.close();
 
   return (
     <>
@@ -41,7 +41,7 @@ export function MobileMenu({ copy, navigationLabel, items, languageLabel, langua
         type="button"
         className="-mr-3 inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-semibold max-2xs:ml-auto lg:hidden"
         aria-haspopup="dialog"
-        onClick={open}
+        onClick={handleOpen}
       >
         {copy.title}
       </button>
@@ -58,7 +58,7 @@ export function MobileMenu({ copy, navigationLabel, items, languageLabel, langua
             <button
               type="button"
               className="-mr-3 inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-semibold"
-              onClick={close}
+              onClick={handleClose}
             >
               {copy.close}
             </button>
@@ -74,7 +74,7 @@ export function MobileMenu({ copy, navigationLabel, items, languageLabel, langua
                   <Link
                     href={item.href}
                     className="flex min-h-16 items-center font-display text-[1.875rem] leading-none font-bold tracking-[-0.03em] no-underline"
-                    onClick={close}
+                    onClick={handleClose}
                   >
                     {item.label}
                   </Link>
@@ -83,7 +83,13 @@ export function MobileMenu({ copy, navigationLabel, items, languageLabel, langua
             </ul>
           </nav>
           <nav aria-label={languageLabel} className="relative z-1 mt-6">
-            <LanguageList current={language} languages={languages} section={section} layout="row" onPick={close} />
+            <LanguageList
+              current={language}
+              languages={languages}
+              section={section}
+              layout="row"
+              onPick={handleClose}
+            />
           </nav>
           <Monogram className="absolute -right-24 -bottom-16 h-72 w-auto" />
         </div>
