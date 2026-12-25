@@ -273,7 +273,7 @@ Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps 
 - From 1024px the R's height is the hero height minus the nav and a 32px bottom margin (capped at 1000px). It is anchored bottom-right at `right: -3vw`, so it bleeds off the right edge and is never cut by the bottom of the screen. It no longer overhangs into the services section.
 - The copy block is vertically centred in the space left of the R. Lede, actions and outcomes are held to `--copy-w` (the room left of the R minus 48px); only the headline may cross the R.
 - The headline is sized by both width and height: `clamp(2.5rem, min(0.5rem + 5.6vw, 10.5svh), 5.75rem)`.
-- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one non-wrapping three-column row (max 560px wide on desktop; in Macedonian an outcome may wrap inside its column), stacking to one column below 384px (`max-xs`).
+- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one row (max 560px wide on desktop) that wraps onto a second line in longer languages, stacking to one column below 384px (`max-xs`).
 - Below 1024px the R sits top-right so that only the first headline line meets it: 360px tall, 80px off the right edge, copy starting 340px down; 432px tall and 420px down from 720px; 252px tall and 240px down below 384px.
 - The R returns in the contact close (35rem, anchored bottom-left, cropped) from 1024px (`desk`), and is hidden below that.
 

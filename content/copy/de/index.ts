@@ -1,39 +1,39 @@
-// STAND-IN: English text until the German translation is written (issue #10). Remove this line once it is.
 import { home } from "@/content/copy/de/home";
 import { plateVista } from "@/content/copy/de/plateVista";
 import type { SiteCopy } from "@/content/copy/types";
 
 export const de: SiteCopy = {
-  skipLink: "Skip to content",
+  skipLink: "Zum Inhalt springen",
   header: {
-    home: "Ropely, home",
-    navigation: "Main",
+    home: "Ropely, Startseite",
+    navigation: "Hauptmenü",
     links: {
-      services: "Services",
+      services: "Leistungen",
       software: "Software",
-      process: "How we work",
-      pricing: "Pricing",
-      contact: "Start a project",
+      process: "So arbeiten wir",
+      pricing: "Preise",
+      contact: "Projekt anfragen",
     },
-    menu: { title: "Menu", close: "Close" },
+    menu: { title: "Menü", close: "Schließen" },
     languages: "Sprache",
   },
   footer: {
-    tagline: "Connecting ideas with technology.",
-    descriptor: "Digital Studio",
-    location: "Wiesbaden, Germany",
+    tagline: "Ideen mit Technologie verbinden.",
+    descriptor: "Digitalstudio",
+    location: "Wiesbaden, Deutschland",
   },
   home,
   plateVista,
   notFound: {
     meta: {
-      title: "Page not found | Ropely",
+      title: "Seite nicht gefunden | Ropely",
       description:
-        "This address doesn't lead to a page on the Ropely site. Go back to the home page or see our products.",
+        "Unter dieser Adresse gibt es auf der Website von Ropely keine Seite. Gehen Sie zur Startseite oder sehen Sie sich unsere Produkte an.",
     },
-    title: "This page isn’t connected to\u00a0anything.",
-    intro: "The address may have changed, or it has a typo. These two lead somewhere.",
-    homeAction: "Go to the home page",
-    productAction: "See Plate Vista",
+    title: "Diese Seite ist mit nichts\u00a0verbunden.",
+    intro:
+      "Vielleicht hat sich die Adresse geändert oder sie enthält einen Tippfehler. Diese beiden Links führen weiter.",
+    homeAction: "Zur Startseite",
+    productAction: "Plate Vista ansehen",
   },
 };

@@ -48,14 +48,13 @@ export function Hero({ copy }: { copy: SiteCopy["home"]["hero"] }) {
             </div>
           </div>
         </div>
+        {/* longer languages wrap on phones; the margin is the slack that keeps English on one line at 24rem */}
         <ul
           aria-label={copy.outcomesLabel}
           className={cx(
-            "grid grid-cols-[repeat(3,auto)] justify-start gap-x-4 gap-y-2 border-t border-charcoal pt-4",
+            "flex flex-wrap gap-x-4 gap-y-2 border-t border-charcoal pt-4",
             "font-display text-[0.9375rem]/[1.3] font-semibold tracking-[-0.01em] whitespace-nowrap",
-            // the Macedonian outcomes are too long for one line on a phone
-            "[&:lang(mk)]:whitespace-normal",
-            "max-xs:grid-cols-1 desk:max-w-[min(var(--copy-w),35rem)] desk:justify-between desk:text-base",
+            "max-desk:-mr-1 max-xs:flex-col desk:max-w-[min(var(--copy-w),35rem)] desk:justify-between desk:text-base",
           )}
         >
           {copy.outcomes.map((outcome) => (
