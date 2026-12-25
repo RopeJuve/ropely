@@ -1,36 +1,36 @@
 import { describe, expect, it } from "vitest";
 
-import { approvedLanguages, siteLanguages } from "@/content/languages";
+import { siteLanguages } from "@/content/languages";
 import {
-  declaredLanguages,
   internalLinks,
+  isApproved,
+  languageTags,
   modes,
   open,
   openMissing,
   pageAddress,
   pagePaths,
+  pagesIn,
   prefixes,
   request,
 } from "@/site-check/site";
 
 describe.each(modes)("$name", ({ build, served, missing }) => {
-  const pages = served.flatMap((language) =>
-    pagePaths.map((path) => ({ language, path, address: pageAddress(language, path) })),
-  );
+  const pages = pagesIn(served);
 
   describe.each(pages)("$address", ({ language, path, address }) => {
     it("is a prerendered page that declares its language", async () => {
       const { status, headers, language: declared } = await open(build, address);
 
       expect(status).toBe(200);
-      expect(declared).toBe(declaredLanguages[language]);
+      expect(declared).toBe(languageTags[language]);
       expect(headers.get("x-nextjs-prerender")).toContain("1");
     });
 
     it("is hidden from search engines only while its language is unapproved", async () => {
       const { hiddenFromSearch } = await open(build, address);
 
-      expect(hiddenFromSearch).toBe(!approvedLanguages.includes(language));
+      expect(hiddenFromSearch).toBe(!isApproved(language));
     });
 
     it("links to pages and sections that exist, in the same language", async () => {
@@ -43,7 +43,7 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
         const linked = await open(build, target.pathname);
 
         expect(linked.status, href).toBe(200);
-        expect(linked.language, href).toBe(declaredLanguages[language]);
+        expect(linked.language, href).toBe(languageTags[language]);
         if (target.hash) expect(linked.page.getElementById(target.hash.slice(1)), href).not.toBeNull();
       }
     });
@@ -71,7 +71,7 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
       const { status, headers, language: declared } = await open(build, address, visitor);
 
       expect(status).toBe(200);
-      expect(declared).toBe(declaredLanguages[language]);
+      expect(declared).toBe(languageTags[language]);
       expect(headers.get("set-cookie")).toBeNull();
       expect(headers.get("vary") ?? "").not.toMatch(/accept-language|cookie/i);
     });
@@ -101,7 +101,7 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
 
     expect(missingPage).toMatchObject({
       status: 404,
-      language: declaredLanguages[language],
+      language: languageTags[language],
       hiddenFromSearch: true,
     });
     // the ways back stay in that language

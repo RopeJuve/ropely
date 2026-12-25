@@ -1,15 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import type { SiteLanguage } from "@/content/languages";
-import { modes, open, pageAddress, pagePaths } from "@/site-check/site";
-
-/** written out rather than taken from content/languages.ts, so the check doesn't repeat its mistakes */
-const tags: Record<SiteLanguage, string> = { de: "de", en: "en", mk: "mk", sr: "sr-Latn" };
+import { languageTags, modes, open, pageAddress, pagesIn } from "@/site-check/site";
 
 describe.each(modes)("the language switcher on $name", ({ build, served }) => {
-  const pages = served.flatMap((language) =>
-    pagePaths.map((path) => ({ language, path, address: pageAddress(language, path) })),
-  );
+  const pages = pagesIn(served);
 
   it.each(pages)("links $address to the same page in every published language", async ({ language, path, address }) => {
     const { page } = await open(build, address);
@@ -20,8 +14,8 @@ describe.each(modes)("the language switcher on $name", ({ build, served }) => {
       current: link.getAttribute("aria-current"),
     }));
     const expected = served.map((other) => ({
-      language: tags[other],
-      lang: tags[other],
+      language: languageTags[other],
+      lang: languageTags[other],
       address: pageAddress(other, path),
       current: other === language ? "true" : null,
     }));

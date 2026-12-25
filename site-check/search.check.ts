@@ -2,9 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { siteCopy } from "@/content/copy";
 import { approvedLanguages, shareLocales, type SiteLanguage } from "@/content/languages";
-import { modes, open, openMissing, pageAddress, pagePaths, prefixes, publicAddress } from "@/site-check/site";
-
-const isApproved = (language: SiteLanguage) => approvedLanguages.includes(language);
+import { isApproved, modes, open, openMissing, pageAddress, pagesIn, prefixes, publicAddress } from "@/site-check/site";
 
 const contentOf = (page: Document, selector: string) => page.querySelector(selector)?.getAttribute("content");
 
@@ -34,9 +32,7 @@ const shown: Record<
 };
 
 describe.each(modes)("$name", ({ build, served }) => {
-  const pages = served.flatMap((language) =>
-    pagePaths.map((path) => ({ language, path, address: pageAddress(language, path) })),
-  );
+  const pages = pagesIn(served);
 
   describe.each(pages)("$address", ({ language, path, address }) => {
     it("names its own full address as the canonical one", async () => {

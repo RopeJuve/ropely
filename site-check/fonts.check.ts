@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { modes, open, pageAddress, pagePaths, request } from "@/site-check/site";
+import { modes, open, pagesIn, request } from "@/site-check/site";
 
 type Face = { family: string; files: string[]; range: string };
 
@@ -32,9 +32,7 @@ async function openFonts(build: Parameters<typeof open>[0], address: string) {
 }
 
 describe.each(modes)("$name", ({ build, served }) => {
-  const pages = served.flatMap((language) =>
-    pagePaths.map((path) => ({ language, address: pageAddress(language, path) })),
-  );
+  const pages = pagesIn(served);
 
   it.each(pages)("preloads no Cyrillic font on $address", async ({ address }) => {
     const { faces, preloaded } = await openFonts(build, address);

@@ -22,7 +22,10 @@ type Mode = {
   missing: readonly SiteLanguage[];
 };
 
-const isPublic = (language: SiteLanguage) => language === "de" || approvedLanguages.includes(language);
+/** worked out here rather than taken from lib/languages.ts, so the checks don't repeat its mistakes */
+export const isApproved = (language: SiteLanguage) => approvedLanguages.includes(language);
+
+const isPublic = (language: SiteLanguage) => language === "de" || isApproved(language);
 
 /** both ways the site can be built; run a group of checks for each with `describe.each(modes)` */
 export const modes: readonly Mode[] = [
@@ -38,8 +41,8 @@ export const modes: readonly Mode[] = [
 /** written out rather than taken from lib/address.ts, so the checks don't repeat its mistakes */
 export const prefixes: Record<SiteLanguage, string> = { de: "", en: "/en", mk: "/mk", sr: "/sr" };
 
-/** how a page in each language declares it, written out for the same reason */
-export const declaredLanguages: Record<SiteLanguage, string> = { de: "de", en: "en", mk: "mk", sr: "sr-Latn" };
+/** how each language is named in `lang` and `hreflang`, written out rather than taken from content/languages.ts */
+export const languageTags: Record<SiteLanguage, string> = { de: "de", en: "en", mk: "mk", sr: "sr-Latn" };
 
 /** every page's path; a new page that isn't a product is added here */
 export const pagePaths: readonly string[] = ["/", ...products.map((product) => product.href)];
@@ -47,6 +50,10 @@ export const pagePaths: readonly string[] = ["/", ...products.map((product) => p
 /** a page's address in a language */
 export const pageAddress = (language: SiteLanguage, path: string) =>
   path === "/" ? prefixes[language] || "/" : `${prefixes[language]}${path}`;
+
+/** every page in each of these languages */
+export const pagesIn = (languages: readonly SiteLanguage[]) =>
+  languages.flatMap((language) => pagePaths.map((path) => ({ language, path, address: pageAddress(language, path) })));
 
 /** the full public address of an address on the site, as search engines are given it */
 export const publicAddress = (build: keyof SiteAddresses, address: string) => new URL(address, siteUrls[build]).href;
