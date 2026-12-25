@@ -11,6 +11,7 @@ import { Services } from "@/components/sections/Services";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Software } from "@/components/sections/Software";
+import { SkipLink } from "@/components/ui/SkipLink";
 import { siteCopy } from "@/content/copy";
 import { searchLinks } from "@/lib/searchLinks";
 
@@ -26,12 +27,7 @@ export default async function Home() {
   const { home } = copy;
   return (
     <div className="overflow-x-clip">
-      <a
-        className="absolute -top-25 left-[var(--gutter)] z-100 rounded-sm bg-charcoal px-4 py-3 font-semibold text-off-white focus:top-3"
-        href="#main"
-      >
-        {copy.skipLink}
-      </a>
+      <SkipLink>{copy.skipLink}</SkipLink>
       <SiteHeader copy={copy.header} language={language} />
       <main id="main">
         <Hero copy={home.hero} />

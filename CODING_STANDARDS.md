@@ -100,7 +100,7 @@ app/                    routes only, and globals.css and the icon, which every l
   pageLanguage.ts       the language of the address being rendered
 components/
   sections/             one file per page section (Hero, Services, …, SiteHeader, SiteFooter)
-  ui/                   small shared building blocks with no business logic (Logo, Monogram, ArrowIcon, SectionHeading)
+  ui/                   small shared building blocks with no business logic (Logo, Monogram, ArrowIcon, SectionHeading, SkipLink)
   *.tsx                 interactive features ("use client"): EnquiryForm, Workflow, LanguageSwitcher
 assets/fonts/           the Cyrillic fonts and their licences; loaded by app/[language]/layout.tsx
 content/                typed facts that are the same in every language, no JSX and no logic (pricing, products, enquiry, navigation)

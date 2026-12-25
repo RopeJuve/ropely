@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Monogram } from "@/components/ui/Monogram";
+import { SkipLink } from "@/components/ui/SkipLink";
 import { siteCopy } from "@/content/copy";
 import { plateVista } from "@/content/products";
 import { addressIn } from "@/lib/address";
@@ -22,12 +23,7 @@ export default async function NotFound() {
   const { notFound } = copy;
   return (
     <div className="overflow-x-clip">
-      <a
-        className="absolute -top-25 left-[var(--gutter)] z-100 rounded-sm bg-charcoal px-4 py-3 font-semibold text-off-white focus:top-3"
-        href="#main"
-      >
-        {copy.skipLink}
-      </a>
+      <SkipLink>{copy.skipLink}</SkipLink>
       <SiteHeader copy={copy.header} language={language} />
       <main id="main">
         <section
