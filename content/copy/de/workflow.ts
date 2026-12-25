@@ -27,7 +27,7 @@ export const workflow: WorkflowCopy = {
       label: "Mit eigener Software",
       steps: [
         "Der Gast bestellt auf Ihrer Website und wird dort gleich nach Allergien gefragt",
-        "Die Bestellung erscheint auf dem Bildschirm in der Küche",
+        "Die Bestellung erscheint auf dem Küchenbildschirm",
         "Der Gast bekommt eine SMS, sobald das Essen fertig ist",
         "Die Umsätze fließen direkt in Ihre Auswertungen",
       ],
@@ -39,12 +39,12 @@ export const workflow: WorkflowCopy = {
       },
     },
   },
-  byHand: "(von Hand erledigt)",
-  automatic: "(automatisch)",
+  byHand: ". Status: Manuell erledigt",
+  automatic: ". Status: Automatisch erledigt",
   counter: {
-    label: "Schritte von Hand",
+    label: "Manuelle Schritte",
     total: "von {total}",
-    announcement: "{count} von {total} Schritten werden von Hand erledigt",
+    announcement: "{count} von {total} Schritten werden manuell erledigt",
   },
   ticket: {
     label: "Die Bestellung, wie die Küche sie sieht",

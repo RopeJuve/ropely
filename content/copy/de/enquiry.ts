@@ -19,7 +19,7 @@ export const enquiry: EnquiryCopy = {
   },
   paths: {
     general: {
-      messageLabel: "Was bremst Ihr Unternehmen?",
+      messageLabel: "Was möchten Sie in Ihrem Unternehmen verbessern?",
       placeholder: "Zum Beispiel: Wir nehmen Bestellungen telefonisch an und verlieren zu Stoßzeiten den Überblick.",
     },
     website: {

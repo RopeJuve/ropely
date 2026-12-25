@@ -118,7 +118,9 @@ describe("EnquiryForm in German", () => {
     expect(screen.getByLabelText("Ihr Name")).toHaveFocus();
     expect(screen.getByLabelText("Ihr Name")).toHaveAccessibleDescription(/geben Sie Ihren Namen an/);
     expect(screen.getByLabelText("E-Mail")).toHaveAccessibleDescription(/geben Sie Ihre E-Mail-Adresse an/);
-    expect(screen.getByLabelText("Was bremst Ihr Unternehmen?")).toHaveAccessibleDescription(/beschreiben Sie/);
+    expect(screen.getByLabelText("Was möchten Sie in Ihrem Unternehmen verbessern?")).toHaveAccessibleDescription(
+      /beschreiben Sie/,
+    );
     expect(window.location.href).toBe("");
   });
 
@@ -154,7 +156,10 @@ describe("EnquiryForm in German", () => {
     await user.type(screen.getByLabelText("E-Mail"), "joerg@example.com");
     await user.type(screen.getByLabelText(/Unternehmen \(optional\)/), "Bäckerei Müller");
     await user.click(screen.getByLabelText("Onlineshop"));
-    await user.type(screen.getByLabelText("Was bremst Ihr Unternehmen?"), "Bestellungen gehen im Trubel unter.");
+    await user.type(
+      screen.getByLabelText("Was möchten Sie in Ihrem Unternehmen verbessern?"),
+      "Bestellungen gehen im Trubel unter.",
+    );
     await user.click(screen.getByRole("button", submit));
 
     const url = new URL(window.location.href);

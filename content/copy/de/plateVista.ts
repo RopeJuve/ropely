@@ -2,18 +2,18 @@ import type { SiteCopy } from "@/content/copy/types";
 
 export const plateVista: SiteCopy["plateVista"] = {
   meta: {
-    title: "Plate Vista: Bestellsystem für Restaurants von Ropely",
+    title: "PlateVista: Bestellsystem für Restaurants von Ropely",
     description:
-      "Plate Vista verbindet das Smartphone der Gäste, die Bestellübersicht in Bar und Küche und die Verwaltung für Inhaber. So läuft eine Bestellung, Bild für Bild.",
+      "PlateVista verbindet das Smartphone der Gäste, die Bestellübersicht in Bar und Küche und die Verwaltung für Inhaber. So läuft eine Bestellung, Bild für Bild.",
   },
   intro: {
     title: "Bestellen im Restaurant, vom Tisch bis in die\u00a0Küche.",
     intro:
-      "Plate Vista ist ein Bestellsystem, das wir bei Ropely entwickelt haben und selbst betreiben. Gäste bestellen mit dem eigenen Smartphone, die Bestellung erscheint sofort in Bar und Küche, und die Rechnung ist bei jedem Schritt aktuell.",
+      "PlateVista ist ein Bestellsystem, das wir bei Ropely entwickelt haben und selbst betreiben. Gäste bestellen mit dem eigenen Smartphone, die Bestellung erscheint sofort in Bar und Küche, und die Rechnung ist bei jedem Schritt aktuell.",
     primaryAction: "Demo anfragen",
     secondaryAction: "So funktioniert es",
     caption:
-      "Die Bestellübersicht für das Team. Alle Bilder auf dieser Seite stammen aus Plate Vista. Sie zeigen die englische Oberfläche mit Beispieldaten.",
+      "Die Bestellübersicht für das Team. Alle Bilder auf dieser Seite stammen aus PlateVista. Sie zeigen die englische Oberfläche mit Beispieldaten.",
     roles: [
       {
         term: "Gäste",
@@ -34,7 +34,7 @@ export const plateVista: SiteCopy["plateVista"] = {
   flow: {
     title: "Eine Bestellung, vom Tisch in die Küche und\u00a0zurück.",
     intro:
-      "Begleiten Sie eine einzelne Bestellung durch Plate Vista. Inhaber, Gast und Team sehen dieselbe Bestellung mit demselben Status, im selben Moment.",
+      "Begleiten Sie eine einzelne Bestellung durch PlateVista. Inhaber, Gast und Team sehen dieselbe Bestellung mit demselben Status, im selben Moment.",
     who: { owner: "Inhaber", guest: "Gast", staff: "Team" },
     steps: {
       print: {
@@ -65,7 +65,7 @@ export const plateVista: SiteCopy["plateVista"] = {
   },
   screens: {
     adminQr:
-      "Die Seite „QR Codes“ in der Verwaltung: acht Schaltflächen für Tische, ausgewählt ist Tisch 7, daneben das druckbare Kärtchen mit dem Logo von Plate Vista, einem QR-Code und einer großen Tischnummer.",
+      "Die Seite „QR Codes“ in der Verwaltung: acht Schaltflächen für Tische, ausgewählt ist Tisch 7, daneben das druckbare Kärtchen mit dem Logo von PlateVista, einem QR-Code und einer großen Tischnummer.",
     guestMenu:
       "Die Speisekarte auf dem Smartphone an Tisch 5: ein Suchfeld, Schaltflächen für die Kategorien, Biere mit Preisen und Mengenauswahl, ein ausverkaufter Artikel und die Leiste „View order“ (Bestellung ansehen) mit 2 Artikeln für 9,70 €.",
     guestCart:
@@ -82,9 +82,9 @@ export const plateVista: SiteCopy["plateVista"] = {
       "Der Bon von Tisch 4 in der Ansicht des Teams: Eine Bestellung ist als fertig markiert, zwei vom Team hinzugefügte Artikel sind noch nicht abgeschickt.",
   },
   close: {
-    title: "Plate Vista für Ihr\u00a0Restaurant?",
+    title: "PlateVista für Ihr\u00a0Restaurant?",
     intro:
-      "Erzählen Sie uns von Ihrem Restaurant. Wir führen Ihnen Plate Vista vor und besprechen, was nötig ist, um es für Ihre Tische und Ihre Speisekarte einzurichten.",
+      "Erzählen Sie uns von Ihrem Restaurant. Wir führen Ihnen PlateVista vor und besprechen, was nötig ist, um es für Ihre Tische und Ihre Speisekarte einzurichten.",
     action: "Demo anfragen",
   },
 };

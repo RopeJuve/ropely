@@ -34,6 +34,6 @@ export const de: SiteCopy = {
     intro:
       "Vielleicht hat sich die Adresse geändert oder sie enthält einen Tippfehler. Diese beiden Links führen weiter.",
     homeAction: "Zur Startseite",
-    productAction: "Plate Vista ansehen",
+    productAction: "PlateVista ansehen",
   },
 };
