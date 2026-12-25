@@ -37,7 +37,9 @@ Ropely builds real software, not just websites. Alongside marketing sites and sh
 ## Capabilities and Constraints
 
 - Services: websites and landing pages, e-commerce, custom software and SaaS, restaurant digital solutions, business automation.
-- Language: English first at launch. German follows later, so structure content and routes for localisation from the start. German copy must read naturally, not as literal translation.
+- Languages: the whole site is published in four site languages (GLOSSARY.md), German first: German, English, Macedonian and Serbian (Latin script). German is the default language at the main address; the others live under `/en`, `/mk` and `/sr`. The address alone decides the language, never the visitor's browser, location or a cookie (docs/adr/0001).
+- Translations read naturally, not literally, and use the formal address in German, Macedonian and Serbian. Facts and prices are the same in every language, and "Ropely" always stays in Latin letters.
+- A language is published only once its translation is approved. German, as the default language, is always served, so it must be approved before it goes live.
 - Market: Germany first. Wider Europe and the Balkan region may be served.
 - German legal pages (Impressum, Datenschutz) are required. Their content depends on real business details and the tracking setup.
 - Undecided: pricing, the contact/enquiry mechanism (form backend, booking tool), analytics/tracking.

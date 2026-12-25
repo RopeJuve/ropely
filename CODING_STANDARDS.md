@@ -11,7 +11,8 @@ npm run check   # typecheck + lint + format check + tests; must pass
 ```
 
 - On every commit, a pre-commit hook (Husky + lint-staged) runs Prettier and `eslint --fix` on the staged files. **(enforced)** Don't skip it with `--no-verify`.
-- CI runs `npm run check` and `npm run build` on every pull request (`.github/workflows/check.yml`). **(enforced)**
+- CI runs `npm run check`, `npm run build` and `npm run check:site` on every pull request (`.github/workflows/check.yml`). **(enforced)**
+- `npm run check:site` requests pages from the built site (see Tests). Run it after `npm run build` when you change routes, links, metadata or languages.
 - Other scripts: `npm run format` (write formatting), `npm run lint:fix`, `npm run test:watch`.
 
 ## Git
@@ -93,7 +94,9 @@ npm run check   # typecheck + lint + format check + tests; must pass
 ## Project structure
 
 ```
-app/                    routes only: page.tsx composes sections, layout.tsx, globals.css
+app/                    routes only, and globals.css and the icon, which every language shares
+  [language]/           the pages (page.tsx composes sections), layout.tsx and the 404, for every site language
+  pageLanguage.ts       the language of the address being rendered
 components/
   sections/             one file per page section (Hero, Services, …, SiteHeader, SiteFooter)
   ui/                   small shared building blocks with no business logic (Logo, Monogram, ArrowIcon, SectionHeading)
@@ -103,13 +106,14 @@ content/                typed facts that are the same in every language, no JSX 
   copy/<language>/      one language's copy: index, home, enquiry, workflow, plateVista
 lib/                    pure TypeScript: logic and helpers, no React (enquiry, price, fill, site, cx, cssVars)
 hooks/                  custom React hooks; created when the first one is needed
+site-check/             checks of the built site, run by `npm run check:site`
 ```
 
 Where does it go?
 
 | You are adding… | Put it in |
 | --- | --- |
-| A new page section | `components/sections/<Name>.tsx`, then add it to `app/page.tsx` |
+| A new page section | `components/sections/<Name>.tsx`, then add it to `app/[language]/page.tsx` |
 | Any text a visitor sees, hears or finds in search: headings, labels, messages, image descriptions, titles | `content/copy/types.ts`, then every language's folder in `content/copy/` |
 | A fact that is the same in every language: a price, an image file and its size, an anchor, a stable key | `content/<topic>.ts` |
 | Logic that doesn't need React (validation, formatting, building URLs) | `lib/<topic>.ts` with `lib/<topic>.test.ts` |
@@ -118,6 +122,15 @@ Where does it go?
 | A fact about the business that isn't translated (name, inbox) | [lib/site.ts](lib/site.ts) |
 
 Dependencies point one way: `app` → `components/sections` → `components/*` and `components/ui` → `hooks` → `lib` → `content`. `content/` imports nothing except other `content/` files, `lib/` imports at most types from React, and `components/ui/` never imports sections or content. **(enforced)**
+
+### Languages and addresses
+
+- Pages live in `app/[language]/`. German has no prefix: `next.config.ts` rewrites its addresses to `/de` internally and redirects a visitor's `/de` back. Unknown addresses reach `[...unknown]`, which gives the 404 page in the address's language.
+- Nothing reads the browser's language, the location or a cookie, and there is no proxy. Pages stay prerendered.
+- A page gets its language from `pageLanguage()`; a layout or the 404 uses `layoutLanguage()`. Both are in [app/pageLanguage.ts](app/pageLanguage.ts).
+- **Write every link to a page as `addressIn(language, path)`** from [lib/address.ts](lib/address.ts), with the path as it is in German (`/products/plate-vista`, `/#contact`). `pathOf(address)` turns an address back into that path, so `addressIn("en", pathOf(address))` is the page's English counterpart. Anchors within the page stay plain (`#contact`).
+- `approvedLanguages` in [content/languages.ts](content/languages.ts) records the approved translations. [lib/languages.ts](lib/languages.ts) derives `publishedLanguages`, the ones this build serves, and `isApproved()`.
+- **To review an unapproved language**, build or run the site with `SHOW_UNAPPROVED_LANGUAGES=true`. It is served with `noindex`. The setting is read while building, so changing it needs a new build.
 
 ### Translated copy
 
@@ -174,6 +187,7 @@ These are code-level restatements; the source of truth is DESIGN.md and PRODUCT.
 - Test behaviour that has logic: validation, state changes and generated output. Don't test static markup or copy.
 - Test logic at its own level first. Pure functions in `lib/` get direct unit tests (`lib/enquiry.test.ts`). Component tests then cover only the wiring a user sees: focus moves, messages appear, the email opens.
 - Query the way a user would: `getByRole` and `getByLabelText` before anything else, and `userEvent` rather than `fireEvent`.
+- `npm run check:site` tests what only the built site can show: statuses, the declared language, redirects, links and metadata. It serves the build in `.next`, and a second build with `SHOW_UNAPPROVED_LANGUAGES` on, each on a free port, and stops them afterwards. Add a check as `site-check/<topic>.check.ts`: `describe.each(modes)` runs it for both, and `open()` in [site-check/site.ts](site-check/site.ts) requests a page. Don't check wording there.
 - Visual checks are manual, using Impeccable screenshots (`.claude/skills/impeccable/scripts/impeccable shot http://localhost:3000/ --viewport 1536x695,390x844`).
 
 ## Dependencies and environment
