@@ -1,10 +1,10 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { principles, processSteps } from "@/content/process";
+import type { SiteCopy } from "@/content/copy/types";
 import { cssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
 
 /* One connected strand */
-export function Process() {
+export function Process({ copy }: { copy: SiteCopy["home"]["process"] }) {
   return (
     <section
       id="process"
@@ -12,9 +12,8 @@ export function Process() {
       aria-labelledby="process-title"
     >
       <div className="container-page">
-        <SectionHeading id="process-title" title="One team, from first conversation to launch.">
-          Strategy, design and engineering stay in one room, so nothing gets lost between people who never talk to each
-          other.
+        <SectionHeading id="process-title" title={copy.title}>
+          {copy.intro}
         </SectionHeading>
         <ol
           className={cx(
@@ -22,7 +21,7 @@ export function Process() {
             "lg:grid-cols-4 lg:gap-6 lg:pt-12 lg:pl-0 lg:[--draw-x:0] lg:[--draw-y:1] lg:before:inset-x-0 lg:before:top-1.75 lg:before:bottom-auto lg:before:h-0.5 lg:before:w-auto",
           )}
         >
-          {processSteps.map((step, i) => (
+          {copy.steps.map((step, i) => (
             <li key={step.name} className="group relative" style={cssVars({ "--i": i })}>
               <span
                 className="absolute top-1 -left-10 size-4 knot rounded-full border-2 border-charcoal bg-charcoal lg:-top-12 lg:left-0 lg:[animation-range:cover_calc(20%+var(--i)*10%)_cover_calc(23%+var(--i)*10%)] lg:[animation-timeline:--strand]"
@@ -34,7 +33,7 @@ export function Process() {
           ))}
         </ol>
         <dl className="mt-[clamp(4rem,8vw,6.5rem)] grid gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
-          {principles.map((principle) => (
+          {copy.principles.map((principle) => (
             <div key={principle.term}>
               <dt>{principle.term}</dt>
               <dd>{principle.description}</dd>

@@ -1,4 +1,6 @@
-import { enquiryMessages, enquiryPathKeys, enquiryPaths, type EnquiryPath } from "@/content/enquiry";
+import type { EnquiryCopy } from "@/content/copy/types";
+import { enquiryNeeds, enquiryPathKeys, enquiryPaths, type EnquiryNeed, type EnquiryPath } from "@/content/enquiry";
+import { fill } from "@/lib/fill";
 
 /**
  * The enquiry form's logic, free of React and the DOM:
@@ -10,7 +12,7 @@ export type Enquiry = {
   email: string;
   company: string;
   message: string;
-  needs: string[];
+  needs: EnquiryNeed[];
 };
 
 /** fields that can be invalid, in the order the form shows them (the first one gets focus) */
@@ -19,21 +21,21 @@ export type EnquiryErrors = Partial<Record<"name" | "email" | "message", string>
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const minMessageLength = 10;
 
-/** reads the form's named fields and trims them; a missing field reads as "" */
+/** reads the form's named fields and trims them; a missing field reads as "", and unknown needs are left out */
 export function readEnquiry(data: FormData): Enquiry {
   const text = (key: string) => String(data.get(key) ?? "").trim();
+  const chosen = data.getAll("needs");
   return {
     name: text("name"),
     email: text("email"),
     company: text("company"),
     message: text("message"),
-    needs: data.getAll("needs").map(String),
+    needs: enquiryNeeds.filter((need) => chosen.includes(need)),
   };
 }
 
-/** returns a message for each invalid field; an empty object means the enquiry can be sent */
-export function validateEnquiry(enquiry: Enquiry): EnquiryErrors {
-  const { errors } = enquiryMessages;
+/** returns a message from `errors` for each invalid field; an empty object means the enquiry can be sent */
+export function validateEnquiry(enquiry: Enquiry, errors: EnquiryCopy["errors"]): EnquiryErrors {
   const result: EnquiryErrors = {};
   if (!enquiry.name) result.name = errors.nameMissing;
   if (!enquiry.email) result.email = errors.emailMissing;
@@ -42,14 +44,18 @@ export function validateEnquiry(enquiry: Enquiry): EnquiryErrors {
   return result;
 }
 
-/** a mailto: URL addressed to `inbox`, with the enquiry as subject and body */
-export function buildMailto(enquiry: Enquiry, inbox: string): string {
-  const subject = `Project enquiry from ${enquiry.name}${enquiry.company ? `, ${enquiry.company}` : ""}`;
+/** a mailto: URL addressed to `inbox`, with the enquiry as subject and body, written in the language of `copy` */
+export function buildMailto(enquiry: Enquiry, inbox: string, copy: Pick<EnquiryCopy, "email" | "needs">): string {
+  const { email } = copy;
+  const { name, company } = enquiry;
+  const subject = company ? fill(email.subjectWithCompany, { name, company }) : fill(email.subject, { name });
   const lines = [
-    `Name: ${enquiry.name}`,
-    `Email: ${enquiry.email}`,
-    ...(enquiry.company ? [`Company: ${enquiry.company}`] : []),
-    ...(enquiry.needs.length > 0 ? [`Looking for: ${enquiry.needs.join(", ")}`] : []),
+    `${email.name}: ${name}`,
+    `${email.email}: ${enquiry.email}`,
+    ...(company ? [`${email.company}: ${company}`] : []),
+    ...(enquiry.needs.length > 0
+      ? [`${email.needs}: ${enquiry.needs.map((need) => copy.needs[need]).join(", ")}`]
+      : []),
     "",
     enquiry.message,
   ];

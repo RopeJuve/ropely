@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - run: npm run check:site
       - run: npm audit --audit-level=high --omit=dev
 
   # Pull request titles become the squash-merge commit, so they follow the commit rules too.

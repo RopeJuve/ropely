@@ -168,7 +168,7 @@ components:
 
 > **Single source of truth for the Ropely marketing website.** Read this before designing or changing any user-facing page. The supplied 24-page Ropely Brand Book is the authority for brand identity. This file translates it into practical frontend decisions.
 >
-> The frontmatter and the eight canonical sections below record the system as shipped on the homepage (`app/page.tsx`, `components/sections/*`, `components/*`, `content/*`, `app/globals.css`). The brand brief that preceded the build is kept in full after them. Where the build deliberately departs from the brief, the build is recorded and the reason noted.
+> The frontmatter and the eight canonical sections below record the system as shipped on the homepage (`app/[language]/page.tsx`, `components/sections/*`, `components/*`, `content/*`, `app/globals.css`). The brand brief that preceded the build is kept in full after them. Where the build deliberately departs from the brief, the build is recorded and the reason noted.
 
 ## Overview
 
@@ -227,8 +227,11 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 **Display Font:** Sora 600/700 (with Helvetica Neue, Arial, sans-serif)
 **Body Font:** Instrument Sans 400/500/600 (with Helvetica Neue, Arial, sans-serif)
 **Label/Mono Font:** JetBrains Mono 500 (with ui-monospace, SFMono-Regular, Menlo, monospace)
+**Cyrillic (Macedonian pages only):** Geologica 600/700 for display, Manrope 400/500/600 for body; JetBrains Mono has its own Cyrillic
 
-All three load through `next/font/google` with latin and latin-ext subsets and `display: swap`. Do not silently substitute a trendy display font. If a font cannot load, use a neutral sans-serif fallback and preserve line-height and measure.
+The first three load through `next/font/google` with latin and latin-ext subsets and `display: swap`. Do not silently substitute a trendy display font. If a font cannot load, use a neutral sans-serif fallback and preserve line-height and measure.
+
+Sora and Instrument Sans have no Cyrillic. Geologica and Manrope therefore supply Cyrillic letters and nothing else: on Macedonian pages, Latin words such as "Ropely", figures and punctuation stay in Sora and Instrument Sans. The two files in `assets/fonts` hold only Cyrillic, are offered only on Macedonian pages and are never preloaded. On other pages, "Македонски" in the language switcher uses the system font, so set it in the body font, never in mono: JetBrains Mono would download its Cyrillic file.
 
 **Character:** Sora is geometric and assertive, set tight so headlines read as shapes beside the R; Instrument Sans is plain and warm, so the copy reads like a person talking. Mono appears only where something is data.
 
@@ -270,7 +273,7 @@ Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps 
 - From 1024px the R's height is the hero height minus the nav and a 32px bottom margin (capped at 1000px). It is anchored bottom-right at `right: -3vw`, so it bleeds off the right edge and is never cut by the bottom of the screen. It no longer overhangs into the services section.
 - The copy block is vertically centred in the space left of the R. Lede, actions and outcomes are held to `--copy-w` (the room left of the R minus 48px); only the headline may cross the R.
 - The headline is sized by both width and height: `clamp(2.5rem, min(0.5rem + 5.6vw, 10.5svh), 5.75rem)`.
-- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one non-wrapping three-column row (max 560px wide on desktop), stacking to one column below 384px (`max-xs`).
+- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one row (max 560px wide on desktop) that wraps onto a second line in longer languages, stacking to one column below 384px (`max-xs`).
 - Below 1024px the R sits top-right so that only the first headline line meets it: 360px tall, 80px off the right edge, copy starting 340px down; 432px tall and 420px down from 720px; 252px tall and 240px down below 384px.
 - The R returns in the contact close (35rem, anchored bottom-left, cropped) from 1024px (`desk`), and is hidden below that.
 
@@ -294,7 +297,7 @@ The R monogram is the system's one expressive silhouette: three flat-filled stro
 
 ### Buttons
 Solid and calm; one per view.
-- **Shape:** gently curved (6px), 56px tall, 28px side padding, 12px gap to a 18px stroked arrow.
+- **Shape:** gently curved (6px), 56px tall, 28px side padding, 12px gap to a 18px stroked arrow. A label wider than its place wraps to a second line and the button grows; it is never cut off.
 - **Primary:** violet fill, white label, Instrument Sans 600 at 17px. Used for "Tell us about your project" and "Send enquiry", on both light and dark grounds.
 - **Hover / Focus:** Violet Press slides across from the bottom left behind an edge at the R's angle (450ms ease-out-expo) and the arrow nudges 3px right; active presses down 1px; disabled drops to 60% opacity. Focus is the global 2px ring (violet on light, lavender on dark) at 3px offset.
 - **Text link (secondary action):** charcoal text, 17px/600, 2px underline at 6px offset, 44px minimum target; on hover the underline is redrawn from the left. Pairs with the primary button with a 32px gap.
@@ -313,11 +316,19 @@ There are no cards. Grouped content is divided by rules (see Service index row, 
 - **Submit row:** primary button plus a Mist hint (max 44ch) that is also the `role="status"` region.
 
 ### Navigation
-In place over the page's opening, full width with gutter padding, 64/80px tall. Left: the nav lockup (26px R plus "ropely" in Sora 700 24px, -0.03em). From 900px four in-page links (Instrument Sans 500, 15px, 32px apart, a 2px strand drawn under the link from the left on hover), then "Start a project" as an underlined 600-weight link. All targets are at least 44px tall.
+In place over the page's opening, full width with gutter padding, 64/80px tall. Left: the nav lockup (26px R plus "ropely" in Sora 700 24px, -0.03em). From 900px four in-page links (Instrument Sans 500, 15px, 32px apart, a 2px strand drawn under the link from the left on hover), then "Start a project" as an underlined 600-weight link, then the language switcher. All targets are at least 44px tall.
 
 Once scrolled past, the header is off screen. Scrolling up brings it back as an off-white bar with a Rule Light hairline; scrolling down sends it away (300ms). Keyboard focus inside it always shows it.
 
-Below 900px a "Menu" button sits after "Start a project" and opens a full-screen charcoal `<dialog>`: the sections in Sora 700 30px on Rule Dark hairlines, the R cropped at the bottom right, and "Close" where "Menu" was. Escape closes it, and so does following a link.
+Below 900px a "Menu" button sits after "Start a project" (below 360px that link is only in the menu) and opens a full-screen charcoal `<dialog>`: the sections in Sora 700 30px on Rule Dark hairlines, the R cropped at the bottom right, and "Close" where "Menu" was. Escape closes it, and so does following a link.
+
+### Language switcher
+Moves the visitor to the same page and section in another site language. It lists only the published languages, each under its own name in the order Deutsch, English, Македонски, Srpski, as real links marked with their language. No flags, ever, and no detection.
+- **Header, from 900px:** the current code ("DE") in Instrument Sans 500 at 15px with a 10px chevron, last in the row. It opens a panel under it: Off-white with a 1px Rule Light border and dividers, 6px radius, no shadow, one language per 44px line.
+- **Phone menu, below 900px:** the same links side by side on Charcoal under the sections, 16px, 20px apart, wrapping when they need to. The menu scrolls rather than let the R run under them.
+- **Current language:** weight 600 and a 2px underline, plus `aria-current`; never colour alone. Hover draws the same underline on the others.
+- **Keyboard:** Enter or Space opens and closes the panel and Tab moves through it. Escape closes it and returns focus to the code. It also closes when focus or a click goes elsewhere. The chevron turns in 200ms, or at once with reduced motion.
+- The code and names are never in mono or violet. "Македонски" uses the system font on pages without the Cyrillic fonts.
 
 ### Services strand
 The five services hang on one strand. Each starts at a 16px knot; the 2px strand runs down beside its words, then steps right along the R's diagonal (255 across, 230 down) to the next knot: 80px across from 900px, 40px from 720px, 12px on phones. Name at up to 48px, outcome in Title Small (max 34ch) and detail in Slate body (max 44ch) beside it. The strand never crosses text.
@@ -479,7 +490,7 @@ The generated reference is a concept image, not final vector artwork. Rebuild th
 - On busy imagery, use a quiet area or a controlled background rather than a glow.
 
 **Asset status**
-The previous SVGs in `assets/logo/` are exploratory vector drafts and are not yet the final approved master. Treat the selected PNG as a visual reference only. The next design iteration must create production-ready SVG paths and export all logo family variants from one approved master.
+The earlier exploratory SVG drafts are not in the repository, and no final approved vector master exists yet. Treat the selected PNG as a visual reference only. The next design iteration must create production-ready SVG paths and export all logo family variants from one approved master.
 
 > **Build note (interim mark).** The homepage's `components/ui/Monogram.tsx` and `app/icon.svg` use an interim three-path trace of the approved concept so the page could ship. It is not the production master. The logo master must still be produced; when it exists, replace the paths in `Monogram.tsx` (keeping the bowl / diagonal / stem split that the join animation depends on) and regenerate the favicon from it. The nav and footer use horizontal lockups (symbol left, live Sora wordmark right) because the layout requires it.
 
@@ -632,7 +643,7 @@ When instructions conflict, use this order:
 
 1. The user's latest explicit request and factual project constraints.
 2. The supplied Ropely Brand Book and approved master logo assets.
-3. This `design.md` specification.
+3. This `DESIGN.md` specification.
 4. Existing product behaviour and accessibility requirements.
 5. Impeccable recommendations and general design conventions.
 
