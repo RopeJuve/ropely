@@ -9,3 +9,9 @@ export const mainNavigation: readonly NavItem[] = [
 ];
 
 export const primaryAction: NavItem = { href: "/#contact", label: "Start a project" };
+
+/** the legal pages German law requires, linked from every page's footer */
+export const legalNavigation = [
+  { href: "/impressum", label: "Legal notice" },
+  { href: "/datenschutz", label: "Privacy" },
+] as const;

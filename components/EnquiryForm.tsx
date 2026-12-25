@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
@@ -163,6 +164,13 @@ export function EnquiryForm() {
           {enquiryMessages.status[status]}
         </p>
       </div>
+      <p className="text-[0.9375rem] text-mist">
+        We use your details only to answer your enquiry. See our{" "}
+        <Link href="/datenschutz" className="underline decoration-1 underline-offset-[0.25em] hover:text-off-white">
+          privacy policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
