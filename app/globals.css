@@ -78,10 +78,13 @@
   }
 }
 
-/* next/font exposes its families as variables on <html> */
+/*
+ * next/font exposes its families as variables on <html>. Geologica and Manrope are set on Macedonian pages only and hold
+ * only Cyrillic; they come before Sora and Instrument Sans because those bring a fallback that has Cyrillic letters.
+ */
 @theme inline {
-  --font-display: var(--font-sora), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-geologica, var(--font-sora)), var(--font-sora), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-manrope, var(--font-instrument)), var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 

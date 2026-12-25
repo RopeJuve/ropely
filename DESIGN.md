@@ -227,8 +227,11 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 **Display Font:** Sora 600/700 (with Helvetica Neue, Arial, sans-serif)
 **Body Font:** Instrument Sans 400/500/600 (with Helvetica Neue, Arial, sans-serif)
 **Label/Mono Font:** JetBrains Mono 500 (with ui-monospace, SFMono-Regular, Menlo, monospace)
+**Cyrillic (Macedonian pages only):** Geologica 600/700 for display, Manrope 400/500/600 for body; JetBrains Mono has its own Cyrillic
 
-All three load through `next/font/google` with latin and latin-ext subsets and `display: swap`. Do not silently substitute a trendy display font. If a font cannot load, use a neutral sans-serif fallback and preserve line-height and measure.
+The first three load through `next/font/google` with latin and latin-ext subsets and `display: swap`. Do not silently substitute a trendy display font. If a font cannot load, use a neutral sans-serif fallback and preserve line-height and measure.
+
+Sora and Instrument Sans have no Cyrillic. Geologica and Manrope therefore supply Cyrillic letters and nothing else: on Macedonian pages, Latin words such as "Ropely", figures and punctuation stay in Sora and Instrument Sans. The two files in `assets/fonts` hold only Cyrillic, are offered only on Macedonian pages and are never preloaded. On other pages, "Македонски" in the language switcher uses the system font, so set it in the body font, never in mono: JetBrains Mono would download its Cyrillic file.
 
 **Character:** Sora is geometric and assertive, set tight so headlines read as shapes beside the R; Instrument Sans is plain and warm, so the copy reads like a person talking. Mono appears only where something is data.
 
@@ -270,7 +273,7 @@ Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps 
 - From 1024px the R's height is the hero height minus the nav and a 32px bottom margin (capped at 1000px). It is anchored bottom-right at `right: -3vw`, so it bleeds off the right edge and is never cut by the bottom of the screen. It no longer overhangs into the services section.
 - The copy block is vertically centred in the space left of the R. Lede, actions and outcomes are held to `--copy-w` (the room left of the R minus 48px); only the headline may cross the R.
 - The headline is sized by both width and height: `clamp(2.5rem, min(0.5rem + 5.6vw, 10.5svh), 5.75rem)`.
-- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one non-wrapping three-column row (max 560px wide on desktop), stacking to one column below 384px (`max-xs`).
+- Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one three-column row (max 560px wide on desktop; an outcome too long for a phone wraps inside its column), stacking to one column below 384px (`max-xs`).
 - Below 1024px the R sits top-right so that only the first headline line meets it: 360px tall, 80px off the right edge, copy starting 340px down; 432px tall and 420px down from 720px; 252px tall and 240px down below 384px.
 - The R returns in the contact close (35rem, anchored bottom-left, cropped) from 1024px (`desk`), and is hidden below that.
 

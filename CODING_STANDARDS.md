@@ -101,6 +101,7 @@ components/
   sections/             one file per page section (Hero, Services, …, SiteHeader, SiteFooter)
   ui/                   small shared building blocks with no business logic (Logo, Monogram, ArrowIcon, SectionHeading)
   *.tsx                 interactive features ("use client"): EnquiryForm, Workflow
+assets/fonts/           the Cyrillic fonts and their licences; loaded by app/[language]/layout.tsx
 content/                typed facts that are the same in every language, no JSX and no logic (pricing, products, enquiry, navigation)
   copy/types.ts         the shape every language's copy has (SiteCopy)
   copy/<language>/      one language's copy: index, home, enquiry, workflow, plateVista
