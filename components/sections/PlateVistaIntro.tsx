@@ -7,7 +7,7 @@ import { ScreenCapture } from "@/components/ui/ScreenCapture";
 import type { SiteCopy } from "@/content/copy/types";
 import type { SiteLanguage } from "@/content/languages";
 import { navigationHrefs } from "@/content/navigation";
-import { plateVista } from "@/content/products";
+import { plateVista, plateVistaShots } from "@/content/products";
 import { addressIn } from "@/lib/address";
 
 type PlateVistaIntroProps = {
@@ -58,8 +58,8 @@ export function PlateVistaIntro({ copy, screens, language }: PlateVistaIntroProp
           {/* phones show the board's first two columns, large enough to read; pairs with the product card on the home page */}
           <ViewTransition name={`capture-${plateVista.href}`} share="capture" default="none">
             <ScreenCapture
-              {...plateVista.preview}
-              alt={screens.boardRail}
+              {...plateVistaShots[plateVista.preview]}
+              alt={screens[plateVista.preview]}
               className="max-md:aspect-[4/5] max-md:object-cover max-md:object-left-top"
               sizes="(min-width: 77.5rem) 77.5rem, (min-width: 45rem) 100vw, 200vw"
             />

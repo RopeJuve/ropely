@@ -13,8 +13,8 @@ export type Product = {
   name: string;
   href: `/products/${string}`;
   logo: `/products/${string}.svg`;
-  /** the capture shown on the card */
-  preview: Screenshot;
+  /** the capture shown on the card and at the top of the product's page */
+  preview: PlateVistaShot;
 };
 
 const capture = (file: string, width: number, height: number): Screenshot => ({
@@ -53,7 +53,7 @@ export const plateVista: Product = {
   name: "Plate Vista",
   href: "/products/plate-vista",
   logo: "/products/plate-vista/logo.svg",
-  preview: plateVistaShots.boardRail,
+  preview: "boardRail",
 };
 
 /** Ropely's own products, listed in the software section; each one has its own page */

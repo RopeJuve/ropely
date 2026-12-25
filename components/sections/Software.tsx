@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Workflow } from "@/components/Workflow";
 import type { SiteCopy } from "@/content/copy/types";
 import type { SiteLanguage } from "@/content/languages";
-import { products } from "@/content/products";
+import { plateVistaShots, products } from "@/content/products";
 import { addressIn } from "@/lib/address";
 
 type SoftwareProps = { copy: SiteCopy["home"]["software"]; language: SiteLanguage };
@@ -66,7 +66,7 @@ export function Software({ copy, language }: SoftwareProps) {
                 {/* pairs with the same capture on the product page, so it grows into place there */}
                 <ViewTransition name={`capture-${product.href}`} share="capture" default="none">
                   <ScreenCapture
-                    {...product.preview}
+                    {...plateVistaShots[product.preview]}
                     alt=""
                     tone="dark"
                     className="transition-[scale] duration-500 group-hover:scale-[1.02] motion-reduce:transition-none max-md:aspect-[4/5] max-md:object-cover max-md:object-left-top"
