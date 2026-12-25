@@ -1,10 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { flowOrder, flows, type FlowKey, type TicketEvent } from "@/content/workflow";
+import { trackRange, useTrackProgress } from "@/hooks/useTrackProgress";
 import { cssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
+import { stepsRemoved } from "@/lib/workflowProgress";
 
 /* The strand: steps hang off one line. Broken when work is passed by hand, continuous when the tool carries it. */
 const connector = {
@@ -32,120 +34,178 @@ const statusDotState: Record<TicketEvent["state"], string> = {
   next: "text-mist before:border-mist",
 };
 
+const manualSteps = flows.today.steps.length;
+const toRemoved = (progress: number) => stepsRemoved(progress, manualSteps);
+
+/*
+ * One order, before and after. The switch changes it at any time. On large screens the demo also stays in place
+ * while the visitor scrolls, and the manual steps leave one by one until the tool carries the order.
+ */
 export function Workflow() {
-  const [active, setActive] = useState<FlowKey>("today");
+  const trackRef = useRef<HTMLDivElement>(null);
+  const removed = useTrackProgress(trackRef, toRemoved);
+  const [choice, setChoice] = useState<FlowKey>("today");
+  // a press of the switch wins until the scroll it started has arrived
+  const [pressed, setPressed] = useState(false);
   const groupId = useId();
-  const flow = flows[active];
-  const { ticket } = flow;
-  const built = active === "built";
-  const manualCount = flow.steps.filter((s) => s.manual).length;
+
+  if (pressed && removed === (choice === "built" ? manualSteps : 0)) setPressed(false);
+  const following = removed !== null && !pressed;
+
+  // as soon as the first step goes, this is the visitor's own tool at work: the switch and the ticket say so
+  const active = following ? (removed > 0 ? "built" : "today") : choice;
+  const { ticket } = flows[active];
+
+  // while steps are still leaving, the strand keeps the manual flow and strikes them out
+  const built = following ? removed === manualSteps : choice === "built";
+  const flowKey: FlowKey = built ? "built" : "today";
+  const flow = flows[flowKey];
+  const gone = following && !built ? removed : 0;
+  const manualCount = built ? 0 : manualSteps - gone;
+
+  const handleSwitch = (key: FlowKey) => {
+    setChoice(key);
+    setPressed(true);
+    const range = trackRange(trackRef.current);
+    if (range) window.scrollTo({ top: key === "built" ? range.to : range.from, behavior: "smooth" });
+  };
 
   return (
-    <figure className="border-t border-rule-dark pt-8" aria-labelledby={`${groupId}-caption`}>
-      <div className="mb-12 flex flex-wrap items-center justify-between gap-6">
-        <figcaption
-          id={`${groupId}-caption`}
-          className="flex flex-wrap items-baseline gap-x-4 gap-y-2 font-display text-xl/[1.33] font-semibold"
-        >
-          One phone order at a restaurant
-          <span className={cx(label, "leading-[1.3]")}>Example workflow</span>
-        </figcaption>
-
-        <div
-          className="inline-flex rounded-sm border border-rule-dark bg-charcoal p-1"
-          role="group"
-          aria-label="Compare workflows"
-        >
-          {flowOrder.map((key) => (
-            <button
-              key={key}
-              type="button"
-              className="min-h-11 rounded px-4.5 text-[0.9375rem] leading-none font-semibold text-mist transition-colors hover:text-off-white aria-pressed:bg-off-white aria-pressed:text-charcoal"
-              aria-pressed={active === key}
-              onClick={() => setActive(key)}
+    <div ref={trackRef} className="workflow-track">
+      <div>
+        <figure className="border-t border-rule-dark pt-8" aria-labelledby={`${groupId}-caption`}>
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
+            <figcaption
+              id={`${groupId}-caption`}
+              className="flex flex-wrap items-baseline gap-x-4 gap-y-2 font-display text-xl/[1.33] font-semibold"
             >
-              {flows[key].label}
-            </button>
-          ))}
-        </div>
-      </div>
+              One phone order at a restaurant
+              <span className={cx(label, "leading-[1.3]")}>Example workflow</span>
+            </figcaption>
 
-      <ol
-        key={active}
-        className="relative grid lg:grid-cols-[repeat(var(--count),minmax(0,1fr))] lg:gap-x-6"
-        style={cssVars({ "--count": flow.steps.length })}
-      >
-        {flow.steps.map((step, i) => (
-          <li
-            key={step.text}
-            className={cx(
-              "relative grid animate-step-in grid-cols-[1.25rem_1fr] gap-4 pb-7 [animation-delay:calc(var(--i)*70ms)] motion-reduce:animate-none lg:grid-cols-1 lg:gap-5 lg:pb-0",
-              connector.base,
-              built ? connector.connected : connector.broken,
-            )}
-            style={cssVars({ "--i": i })}
-          >
-            <span
-              className={cx(
-                "relative z-1 mx-[3px] mt-1 size-3.5 rounded-full lg:m-0",
-                step.manual ? "border-2 border-mist bg-charcoal" : "bg-lavender",
-              )}
-              aria-hidden="true"
-            />
-            <span className="max-w-[30ch] text-[1.0625rem]/[1.45] text-off-white">{step.text}</span>
-            <span className="sr-only">{step.manual ? "(done by hand)" : "(automatic)"}</span>
-          </li>
-        ))}
-      </ol>
-
-      <div className="mt-10 grid gap-8 border-t border-rule-dark pt-6 lg:mt-14 lg:grid-cols-[1fr_minmax(0,32.5rem)] lg:items-start">
-        <p className="flex items-baseline gap-3" aria-live="polite">
-          <span className={cx(label, "leading-[1.3]")}>Steps done by hand</span>
-          <span className="font-display text-[2rem] leading-none font-bold text-off-white tabular-nums">
-            {manualCount}
-          </span>
-          <span className="font-mono text-[0.8125rem] leading-none font-medium text-mist">of {flow.steps.length}</span>
-        </p>
-
-        {/* The ticket: the tool's own output, set in mono because it is data */}
-        <div
-          key={`ticket-${active}`}
-          className="animate-step-in rounded-md bg-graphite px-6 pt-5 pb-6 font-mono text-sm/normal font-medium text-off-white tabular-nums motion-reduce:animate-none"
-          role="group"
-          aria-label="The order as the kitchen sees it"
-        >
-          <div className="mb-3.5 flex justify-between gap-4 border-b border-dashed border-rule-input pb-3.5">
-            <span>{ticket.heading}</span>
-            <span className="text-xs tracking-[0.08em] text-mist uppercase">Sample</span>
+            <div
+              className="inline-flex rounded-sm border border-rule-dark bg-charcoal p-1"
+              role="group"
+              aria-label="Compare workflows"
+            >
+              {flowOrder.map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  className="min-h-11 rounded px-4.5 text-[0.9375rem] leading-none font-semibold text-mist transition-colors hover:text-off-white aria-pressed:bg-off-white aria-pressed:text-charcoal"
+                  aria-pressed={active === key}
+                  onClick={() => handleSwitch(key)}
+                >
+                  {flows[key].label}
+                </button>
+              ))}
+            </div>
           </div>
-          <dl className="grid gap-3 [&_dt]:pt-0.5 [&_dt]:text-xs [&_dt]:tracking-[0.06em] [&_dt]:text-mist [&_dt]:uppercase [&>div]:grid [&>div]:grid-cols-[9ch_1fr] [&>div]:gap-3">
-            <div>
-              <dt>Items</dt>
-              <dd>{ticket.items}</dd>
-            </div>
-            <div>
-              <dt>Allergy</dt>
-              <dd className={ticket.allergy.flagged ? "text-lavender" : undefined}>{ticket.allergy.text}</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>
-                {ticket.status.kind === "timeline" ? (
-                  <ol className="grid gap-1.5">
-                    {ticket.status.events.map((event) => (
-                      <li key={event.text} className={cx(statusDot, statusDotState[event.state])}>
-                        {event.text}
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <span className="text-lavender">{ticket.status.text}</span>
+
+          <ol
+            key={flowKey}
+            className="relative grid lg:grid-cols-[repeat(var(--count),minmax(0,1fr))] lg:gap-x-6"
+            style={cssVars({ "--count": flow.steps.length })}
+          >
+            {flow.steps.map((step, i) => (
+              <li
+                key={step.text}
+                className={cx(
+                  "relative grid animate-step-in grid-cols-[1.25rem_1fr] content-start gap-4 pb-7 [animation-delay:calc(var(--i)*70ms)] motion-reduce:animate-none lg:grid-cols-1 lg:gap-5 lg:pb-0",
+                  connector.base,
+                  built || i < gone ? connector.connected : connector.broken,
                 )}
-              </dd>
+                style={cssVars({ "--i": i })}
+              >
+                <span
+                  className={cx(
+                    "relative z-1 mx-[3px] mt-1 size-3.5 rounded-full transition-colors lg:m-0",
+                    step.manual && i >= gone ? "border-2 border-mist bg-charcoal" : "bg-lavender",
+                  )}
+                  aria-hidden="true"
+                />
+                <span
+                  className={cx(
+                    "max-w-[30ch] text-[1.0625rem]/[1.45] transition-colors",
+                    i < gone ? "text-mist line-through decoration-1" : "text-off-white",
+                  )}
+                >
+                  {step.text}
+                </span>
+                {/* the order moves along the finished strand by itself */}
+                {built && i < flow.steps.length - 1 && (
+                  <span className="absolute top-0 left-3.5 hidden h-3.5 w-full lg:block" aria-hidden="true">
+                    <span className="absolute inset-0 carry motion-reduce:hidden">
+                      <span className="absolute top-0.75 left-0 size-2 rounded-full bg-off-white" />
+                    </span>
+                  </span>
+                )}
+                <span className="sr-only">{step.manual ? "(done by hand)" : "(automatic)"}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-10 grid gap-8 border-t border-rule-dark pt-6 lg:mt-12 lg:grid-cols-[1fr_minmax(0,36rem)] lg:items-end">
+            <div>
+              <p className={cx(label, "leading-[1.3]")}>Steps done by hand</p>
+              <p className="mt-4 flex items-baseline gap-4 font-display font-bold text-off-white tabular-nums">
+                <span
+                  key={manualCount}
+                  className="animate-tick text-[clamp(7rem,min(4rem+13vw,30svh),17rem)] leading-[0.78] tracking-[-0.06em] motion-reduce:animate-none"
+                >
+                  {manualCount}
+                </span>
+                <span className="font-mono text-base leading-none font-medium tracking-normal text-mist">
+                  of {flow.steps.length}
+                </span>
+              </p>
+              {/* announced after a press of the switch, not while scrolling */}
+              <p className="sr-only" role="status">
+                {pressed || removed === null ? `${manualCount} of ${flow.steps.length} steps are done by hand` : ""}
+              </p>
             </div>
-          </dl>
-        </div>
+
+            {/* The ticket: the tool's own output, set in mono because it is data */}
+            <div
+              key={`ticket-${active}`}
+              className="animate-step-in rounded-md bg-graphite px-6 pt-5 pb-6 font-mono text-sm/normal font-medium text-off-white tabular-nums motion-reduce:animate-none lg:min-h-56 lg:px-8 lg:pt-7 lg:pb-8 lg:text-base/normal"
+              role="group"
+              aria-label="The order as the kitchen sees it"
+            >
+              <div className="mb-3.5 flex justify-between gap-4 border-b border-dashed border-rule-input pb-3.5">
+                <span>{ticket.heading}</span>
+                <span className="text-xs tracking-[0.08em] text-mist uppercase">Sample</span>
+              </div>
+              <dl className="grid gap-3 [&_dt]:pt-0.5 [&_dt]:text-xs [&_dt]:tracking-[0.06em] [&_dt]:text-mist [&_dt]:uppercase [&>div]:grid [&>div]:grid-cols-[9ch_1fr] [&>div]:gap-3">
+                <div>
+                  <dt>Items</dt>
+                  <dd>{ticket.items}</dd>
+                </div>
+                <div>
+                  <dt>Allergy</dt>
+                  <dd className={ticket.allergy.flagged ? "text-lavender" : undefined}>{ticket.allergy.text}</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>
+                    {ticket.status.kind === "timeline" ? (
+                      <ol className="grid gap-1.5">
+                        {ticket.status.events.map((event) => (
+                          <li key={event.text} className={cx(statusDot, statusDotState[event.state])}>
+                            {event.text}
+                          </li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <span className="text-lavender">{ticket.status.text}</span>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </figure>
       </div>
-    </figure>
+    </div>
   );
 }

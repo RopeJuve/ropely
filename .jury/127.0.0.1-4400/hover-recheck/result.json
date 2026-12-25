@@ -1,0 +1,72 @@
+[
+  {
+    "n": 1,
+    "label": "Skip to content",
+    "changed": []
+  },
+  {
+    "n": 2,
+    "label": "ropely",
+    "changed": []
+  },
+  {
+    "n": 3,
+    "label": "Services",
+    "changed": [
+      "0color",
+      "0borderColor",
+      "0textDecorationColor",
+      "0::beforecolor",
+      "0::beforeborderColor",
+      "0::beforetextDecorationColor",
+      "0::aftercolor",
+      "0::afterborderColor",
+      "0::aftertextDecorationColor"
+    ]
+  },
+  {
+    "n": 4,
+    "label": "Start a project",
+    "changed": ["0textDecorationColor"]
+  },
+  {
+    "n": 5,
+    "label": "Start a project",
+    "changed": ["0backgroundColor", "1transform"]
+  },
+  {
+    "n": 6,
+    "label": "Explore services",
+    "changed": ["0textDecorationColor"]
+  },
+  {
+    "n": 7,
+    "label": "Today",
+    "changed": []
+  },
+  {
+    "n": 8,
+    "label": "See how Plate Vista works",
+    "changed": ["0textDecorationColor"]
+  },
+  {
+    "n": 9,
+    "label": "Request a website quote",
+    "changed": ["0backgroundColor", "1transform"]
+  },
+  {
+    "n": 10,
+    "label": "Discuss your project",
+    "changed": ["0backgroundColor", "1transform"]
+  },
+  {
+    "n": 11,
+    "label": "What does a website cost?",
+    "changed": []
+  },
+  {
+    "n": 12,
+    "label": "Send enquiry",
+    "changed": ["0backgroundColor", "1transform"]
+  }
+]

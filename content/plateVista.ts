@@ -6,6 +6,8 @@ export type FlowStep = {
   /** who is holding the screen at this step */
   who: "Owner" | "Guest" | "Staff";
   shots: readonly Screenshot[];
+  /** a close-up of the phone screen in `shots`; decorative, because the screen already describes it */
+  detail?: Screenshot;
 };
 
 /** one order, followed from the printed QR code to the guest's bill */
@@ -21,12 +23,14 @@ export const plateVistaFlow: readonly FlowStep[] = [
     title: "Scan and browse the menu",
     body: "The guest scans the card with their own phone. No app and no account: the menu opens in the browser, already knowing which table they sit at.",
     shots: [plateVistaShots.guestMenu],
+    detail: plateVistaShots.guestMenuDetail,
   },
   {
     who: "Guest",
     title: "Order from the table",
     body: "Dishes go into a cart, with a note for the kitchen if needed. One tap on Order now sends it, without waiting to catch a waiter's eye.",
     shots: [plateVistaShots.guestCart],
+    detail: plateVistaShots.guestCartDetail,
   },
   {
     who: "Staff",
@@ -38,13 +42,14 @@ export const plateVistaFlow: readonly FlowStep[] = [
     who: "Staff",
     title: "Take orders at the table, too",
     body: "The floor shows which tables are seated and what each one owes. Staff can open a table and add an order for guests who would rather ask a person.",
-    shots: [plateVistaShots.boardFloor, plateVistaShots.boardTable],
+    shots: [plateVistaShots.boardFloor, plateVistaShots.boardTicket],
   },
   {
     who: "Guest",
     title: "The bill follows along",
     body: "Every step staff take shows up on the guest's bill straight away, so they can see their order is being made. The total is always up to date.",
     shots: [plateVistaShots.guestBill],
+    detail: plateVistaShots.guestBillDetail,
   },
 ];
 

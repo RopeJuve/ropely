@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { ScreenCapture } from "@/components/ui/ScreenCapture";
@@ -36,7 +37,7 @@ export function PlateVistaIntro() {
               Restaurant ordering, from the table to the&nbsp;kitchen.
             </h1>
           </div>
-          <div className="mt-6 lg:col-start-8 lg:col-end-[-1] lg:mt-0">
+          <div className="mt-6 animate-after-capture motion-reduce:animate-none lg:col-start-8 lg:col-end-[-1] lg:mt-0">
             <p className="max-w-[38ch] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
               Plate Vista is an ordering system we built and run at Ropely. Guests order from their own phone, the order
               lands on the bar and kitchen board, and their bill keeps up with every step.
@@ -54,13 +55,20 @@ export function PlateVistaIntro() {
         </div>
 
         <figure className="mt-[clamp(3rem,6vw,5rem)]">
-          <ScreenCapture {...plateVistaShots.boardRail} sizes="(min-width: 77.5rem) 77.5rem, 100vw" />
+          {/* phones show the board's first two columns, large enough to read; pairs with the product card on the home page */}
+          <ViewTransition name="capture-/products/plate-vista" share="capture" default="none">
+            <ScreenCapture
+              {...plateVistaShots.boardRail}
+              className="max-md:aspect-[4/5] max-md:object-cover max-md:object-left-top"
+              sizes="(min-width: 77.5rem) 77.5rem, (min-width: 45rem) 100vw, 200vw"
+            />
+          </ViewTransition>
           <figcaption className="mt-3 text-[0.9375rem] text-slate">
             The staff order board. All screens on this page come from Plate Vista and show sample data.
           </figcaption>
         </figure>
 
-        <dl className="mt-[clamp(3rem,6vw,4.5rem)] grid gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
+        <dl className="mt-[clamp(3rem,6vw,4.5rem)] grid join-in gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
           {plateVistaRoles.map((role) => (
             <div key={role.term}>
               <dt>{role.term}</dt>

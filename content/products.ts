@@ -26,17 +26,29 @@ const plateVistaShot = (file: string, alt: string): Screenshot => {
   };
 };
 
+/** part of a capture, cut to what the step is about and shown close to its real size */
+const plateVistaCrop = (file: string, width: number, height: number, alt: string): Screenshot => ({
+  src: `/products/plate-vista/${file}.png`,
+  width,
+  height,
+  alt,
+});
+
 export const plateVistaShots = {
-  adminQr: plateVistaShot(
-    "desktop-admin-qr",
-    "The admin dashboard's QR Codes page: table 7 is selected and its printable card shows the Plate Vista logo, a QR code and a large table number.",
+  adminQr: plateVistaCrop(
+    "crop-admin-qr",
+    625,
+    480,
+    "The admin dashboard's QR Codes page: eight table buttons with table 7 selected, and its printable card with the Plate Vista logo, a QR code and a large table number.",
   ),
   guestMenu: plateVistaShot(
     "mobile-guest-menu",
     "The guest menu on a phone at table 5: a search field, category chips, beers with prices and quantity steppers, one item marked sold out, and a View order bar with 2 items for 9,70 €.",
   ),
-  guestCart: plateVistaShot(
-    "mobile-guest-cart",
+  guestCart: plateVistaCrop(
+    "crop-guest-cart-sheet",
+    780,
+    876,
     "The guest's cart sheet: a lager and a pale ale with quantity controls and notes, a total of 9,70 € and an Order now button.",
   ),
   boardRail: plateVistaShot(
@@ -47,16 +59,25 @@ export const plateVistaShots = {
     "mobile-board-rail",
     "The same order board on a phone: the New column with tickets for tables 7 and 5, each with an Accept button.",
   ),
-  boardFloor: plateVistaShot(
-    "desktop-board-floor",
-    "The staff floor view: eight tables, four of them seated with an open order, the time since ordering and the running check.",
+  boardFloor: plateVistaCrop(
+    "crop-board-floor",
+    712,
+    172,
+    "Tables 2 to 5 on the staff floor view: three are seated, each with one open order, the time since ordering and the running check; table 3 is free.",
   ),
-  boardTable: plateVistaShot(
-    "desktop-board-table",
-    "One table opened on the staff board: the menu on the left, and on the right the table's ticket with its ready order, two items not sent yet and a Place order button.",
+  boardTicket: plateVistaCrop(
+    "crop-board-ticket",
+    408,
+    320,
+    "Table 4's ticket on the staff board: one order marked ready, and two items added by staff that are not sent yet.",
   ),
-  guestBill: plateVistaShot(
-    "mobile-guest-bill",
+  guestMenuDetail: plateVistaCrop("crop-guest-menu", 748, 520, ""),
+  guestCartDetail: plateVistaCrop("crop-guest-cart", 748, 284, ""),
+  guestBillDetail: plateVistaCrop("crop-guest-bill", 720, 250, ""),
+  guestBill: plateVistaCrop(
+    "crop-guest-bill-sheet",
+    780,
+    688,
     "The guest's bill sheet: the placed order with a progress bar marked Pending, the items, buttons to edit or cancel, and the total.",
   ),
 } as const;

@@ -44,7 +44,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cx(sora.variable, instrument.variable, jetbrains.variable)}>
+    <html
+      lang="en"
+      className={cx(sora.variable, instrument.variable, jetbrains.variable)}
+      // page changes start at the top at once; smooth scrolling stays for links within a page
+      data-scroll-behavior="smooth"
+    >
       {/* extensions such as Grammarly add attributes to <body> before hydration */}
       <body suppressHydrationWarning>{children}</body>
     </html>

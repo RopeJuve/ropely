@@ -4,14 +4,16 @@ import { enquiryPaths } from "@/content/enquiry";
 import { careInclusions, customExamples, websiteInclusions, websitePackages } from "@/content/pricing";
 import { cx } from "@/lib/cx";
 
-const row = "grid gap-3 border-t border-rule-light pt-7 pb-8 lg:grid-cols-12 lg:items-baseline lg:gap-x-6 lg:py-9";
 const rowTitle = "text-[clamp(1.625rem,1.2rem+1.3vw,2.25rem)] leading-[1.15] tracking-[-0.025em] lg:col-span-4";
 const price = "font-display text-[clamp(1.75rem,1.35rem+1.2vw,2.5rem)] leading-none font-semibold tracking-[-0.03em]";
-const from = "mr-2 font-sans text-base font-medium tracking-normal text-slate";
-const list = "grid max-w-[44ch] gap-1.5 text-slate lg:col-start-9 lg:col-end-[-1]";
+/* the price is the headline of its row */
+const displayPrice = cx(
+  "flex join-in items-baseline gap-3 font-display font-bold tabular-nums",
+  "text-[clamp(4.5rem,2rem+8.5vw,9rem)] leading-[0.85] tracking-[-0.055em]",
+);
 const note = "max-w-[60ch] text-[0.9375rem] text-slate";
 
-/* Prices as an index, like the services: hairline rows, no cards */
+/* The prices are the composition: three figures at display size, with what each one buys beside it */
 export function Pricing() {
   return (
     <section id="pricing" className="pt-[clamp(5rem,9vw,8rem)] pb-section" aria-labelledby="pricing-title">
@@ -27,13 +29,18 @@ export function Pricing() {
         </p>
         <ul>
           {websitePackages.map((item) => (
-            <li key={item.name} className={cx(row, "last:border-b")}>
-              <h4 className={cx(rowTitle, "font-display font-bold")}>{item.name}</h4>
-              <p className={cx(price, "lg:col-span-4")}>
-                <span className={from}>From</span>
+            <li
+              key={item.name}
+              className="grid gap-x-6 gap-y-5 border-t border-rule-light py-8 last:border-b lg:grid-cols-12 lg:items-end lg:py-10"
+            >
+              <h4 className="font-display text-2xl/[1.25] font-bold tracking-[-0.02em] lg:order-2 lg:col-span-3 lg:col-start-6">
+                {item.name}
+              </h4>
+              <p className={cx(displayPrice, "lg:order-1 lg:col-span-5")}>
+                <span className="font-sans text-base font-medium tracking-normal text-slate">From</span>
                 {item.price}
               </p>
-              <ul className={cx(list, "list-none")}>
+              <ul className="grid max-w-[44ch] gap-1.5 text-slate lg:order-3 lg:col-start-9 lg:col-end-[-1]">
                 {item.includes.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
@@ -75,7 +82,7 @@ export function Pricing() {
               <ArrowIcon />
             </a>
           </div>
-          <ul aria-label="Examples" className="lg:col-start-9 lg:col-end-[-1]">
+          <ul aria-label="Examples" className="join-in join-from-below lg:col-start-9 lg:col-end-[-1]">
             {customExamples.map((example) => (
               <li
                 key={example}

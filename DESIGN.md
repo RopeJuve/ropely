@@ -131,8 +131,6 @@ components:
     textColor: "{colors.charcoal}"
     typography: "{typography.ui}"
     height: "44px"
-  nav-link-hover:
-    textColor: "{colors.deep-violet}"
   switch-option:
     backgroundColor: "{colors.charcoal}"
     textColor: "{colors.mist}"
@@ -188,7 +186,7 @@ Use: strong typographic hierarchy and deliberate line breaks; generous negative 
 - Sora display set big and tight (negative tracking, 1.03–1.15 line height), Instrument Sans for everything you read and press.
 - Mono is for data only: the workflow demo's labels, tally and ticket.
 - Light ground with two charcoal bands (software demo, contact close plus footer).
-- Motion is one-time and structural: the R's strokes join once on load; state changes take 200ms.
+- Motion has one verb, join: pieces arrive along the R's diagonal, strands draw as they are read, and the hero R joins once on load. State changes take 200ms.
 
 ## Colors
 
@@ -200,7 +198,7 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 
 ### Secondary
 - **Lavender** (`lavender`): secondary accent and readable accent text on dark. In the build: the automatic workflow nodes and connected strand, the unknown values flagged on the paper-slip ticket, focus rings and input caret on dark sections, and text selection on light.
-- **Deep Violet** (`deep-violet`): violet text on light surfaces. On the homepage it appears only as the nav-link hover colour; it is deliberately not used for accent text (see the Departures rule).
+- **Deep Violet** (`deep-violet`): violet text on light surfaces. Not used on the site at present: link hovers draw a strand instead of changing colour.
 
 ### Tertiary
 - **Signal Cyan** (`signal-cyan`): tiny data/status signal on dark only. In the build: the single "current" dot in the order ticket's status list.
@@ -211,7 +209,7 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 - **Graphite** (`graphite`): dark cards and panels. Used for the order ticket and form fields on charcoal, and as the hero lede colour on off-white.
 - **Mist** (`mist`): secondary text on dark: ledes, hints, ticket labels, manual workflow nodes.
 - **Slate** (`slate`): secondary text on light: section ledes, service detail, principle descriptions, the muted part of the audience statement.
-- **Rule Light** (`rule-light`): the hairline on off-white. Service index rows and the principles row.
+- **Rule Light** (`rule-light`): the hairline on off-white. Pricing rows, FAQ and the principles row.
 - **Rule Dark** (`rule-dark`): the hairline on charcoal. Workflow top and result rules, switch outline, footer top border.
 - **Field Stroke** (`field-stroke`): 1px stroke on dark inputs and chips, and the dashed ticket divider. Lighter than Rule Dark so controls read as controls.
 - **White** (`white`): label text on the violet button only (and selection text on dark).
@@ -220,7 +218,7 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 ### Named Rules
 **The One Violet Rule.** Violet is the R and the primary action. If a third thing on a screen is violet, one of them is wrong. Violet should be visually rare: logo, main action and a few meaningful emphasis points.
 
-**The Departures Rule.** The brief allowed Deep Violet for violet text on light surfaces. The homepage does not use it for accent text: emphasis in the audience statement is charcoal against slate, and violet is reserved for the R and the primary action. Deep Violet survives as the nav-link hover colour only.
+**The Departures Rule.** The brief allowed Deep Violet for violet text on light surfaces. The homepage does not use it for accent text: emphasis in the audience statement is charcoal against slate, and violet is reserved for the R and the primary action.
 
 **Colour behaviour (from the brief, still binding).** Keep most surfaces Charcoal or Off-white; use Graphite for a limited number of dark panels. Use Lavender rather than Violet for small accent text on Graphite. Never use Violet text on Graphite. Never use Cyan on Off-white. Violet on Charcoal is for the logo and large display elements only, not small text. Do not place Violet on Violet. Recheck contrast for actual font size, opacity, hover and focus states. Target WCAG 2.2 AA for text and controls.
 
@@ -239,7 +237,7 @@ All three load through `next/font/google` with latin and latin-ext subsets and `
 - **Headline** (700, `headline` clamp 32–52px, 1.1, -0.03em, max 16ch): section h2s.
 - **Headline Close** (700, `headline-close` clamp 32–56px, 1.08, -0.03em, max 14ch): the contact section's closing line.
 - **Statement** (600, `statement` clamp 26–48px, 1.22, -0.025em, max 30ch): the audience sentence. Slate, with the audiences in charcoal.
-- **Title Index** (700, `title-index` clamp 26–36px, 1.15): service names in the index.
+- **Title Index** (700, `title-index` clamp 26–36px, 1.15): the smallest size of the service names, which run to 48px.
 - **Title** (700, 24px, 1.25): process stage names.
 - **Title Small** (600, 19px, 1.4): Sora at reading size: service outcomes, hero outcome lines (15px, 16px from 900px, line height 1.3), the workflow caption (20px, 1.33).
 - **Body Lede** (400, `body-lede` clamp 17–20px, 1.55, max 34em): the hero lede.
@@ -262,7 +260,7 @@ The brief's static table (Display 64px, H1 48px, H2 32px, H3 24px, Body large 18
 
 A centred container of 1240px plus gutters, with responsive gutters of 20px (mobile), 32px (from 720px) and 48px (from 1100px). The nav is 64px tall, 80px from 720px. Section padding is fluid, typically `clamp(80px, 10vw, 144px)` per block edge, with the audience and process sections tuned slightly (up to 160px).
 
-From 900px, section heads use a 12-column grid with 24px column gap, aligned to the baseline end: headline across columns 1–7, lede in 9–12 (8–12 in the software band). Service rows use the same grid: name 1–4, outcome 5–8, detail 9–12, baseline-aligned. The process strand runs as four equal columns on desktop and a vertical line with knots on mobile. The workflow strand switches from a vertical list to one column per step at 900px (`lg`). The contact block splits 1–5 (head) and 7–12 (form) at 1024px (`desk`).
+From 900px, section heads use a 12-column grid with 24px column gap, aligned to the baseline end: headline across columns 1–7, lede in 9–12 (8–12 in the software band). The services step down a strand and the prices stand as figures (see Components). The process strand runs as four equal columns on desktop and a vertical line with knots on mobile. The workflow strand switches from a vertical list to one column per step at 900px (`lg`). The contact block splits 1–5 (head) and 7–12 (form) at 1024px (`desk`).
 
 Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps where optical tuning needed them (12, 20, 28, 36px). Keep long-form text around 60–70 characters per line; most marketing text in the build is shorter (28–46ch). Prefer open layouts and typographic sections over nested cards. Cards are for genuinely grouped content, not as a default wrapper for every paragraph. Desktop and mobile layouts should feel designed, not merely compressed.
 
@@ -273,7 +271,7 @@ Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps 
 - The copy block is vertically centred in the space left of the R. Lede, actions and outcomes are held to `--copy-w` (the room left of the R minus 48px); only the headline may cross the R.
 - The headline is sized by both width and height: `clamp(2.5rem, min(0.5rem + 5.6vw, 10.5svh), 5.75rem)`.
 - Three outcome lines (More customers / Less admin / Room to grow) sit on a 1px charcoal hairline at the bottom left of the hero, one non-wrapping three-column row (max 560px wide on desktop), stacking to one column below 384px (`max-xs`).
-- Below 1024px the R sits top-right: 470px tall, 150px off the right edge, copy starting 340px down; 560px tall and 420px down from 720px; 340px tall and 240px down below 360px.
+- Below 1024px the R sits top-right so that only the first headline line meets it: 360px tall, 80px off the right edge, copy starting 340px down; 432px tall and 420px down from 720px; 252px tall and 240px down below 384px.
 - The R returns in the contact close (35rem, anchored bottom-left, cropped) from 1024px (`desk`), and is hidden below that.
 
 ### Named Rules
@@ -298,8 +296,8 @@ The R monogram is the system's one expressive silhouette: three flat-filled stro
 Solid and calm; one per view.
 - **Shape:** gently curved (6px), 56px tall, 28px side padding, 12px gap to a 18px stroked arrow.
 - **Primary:** violet fill, white label, Instrument Sans 600 at 17px. Used for "Tell us about your project" and "Send enquiry", on both light and dark grounds.
-- **Hover / Focus:** fill shifts to Violet Press over 200ms ease-out-expo and the arrow nudges 3px right; active presses down 1px; disabled drops to 60% opacity. Focus is the global 2px ring (violet on light, lavender on dark) at 3px offset.
-- **Text link (secondary action):** charcoal text, 17px/600, 2px underline at 6px offset, 44px minimum target; the underline turns violet on hover. Pairs with the primary button with a 32px gap.
+- **Hover / Focus:** Violet Press slides across from the bottom left behind an edge at the R's angle (450ms ease-out-expo) and the arrow nudges 3px right; active presses down 1px; disabled drops to 60% opacity. Focus is the global 2px ring (violet on light, lavender on dark) at 3px offset.
+- **Text link (secondary action):** charcoal text, 17px/600, 2px underline at 6px offset, 44px minimum target; on hover the underline is redrawn from the left. Pairs with the primary button with a 32px gap.
 
 ### Chips
 - **Style:** used only as the enquiry form's "What do you need?" checkboxes. Transparent on charcoal, 1px Field Stroke border, off-white 15px/500 text, 6px radius, 44px tall.
@@ -315,16 +313,31 @@ There are no cards. Grouped content is divided by rules (see Service index row, 
 - **Submit row:** primary button plus a Mist hint (max 44ch) that is also the `role="status"` region.
 
 ### Navigation
-Absolute over the hero, full width with gutter padding, 64/80px tall. Left: the nav lockup (26px R plus "ropely" in Sora 700 24px, -0.03em). From 900px three in-page links (Instrument Sans 500, 15px, 32px apart, Deep Violet on hover), then "Start a project" as an underlined 600-weight link (underline turns violet on hover). Below 900px only the lockup and "Start a project" remain. All targets are at least 44px tall. A skip link appears top-left on focus.
+In place over the page's opening, full width with gutter padding, 64/80px tall. Left: the nav lockup (26px R plus "ropely" in Sora 700 24px, -0.03em). From 900px four in-page links (Instrument Sans 500, 15px, 32px apart, a 2px strand drawn under the link from the left on hover), then "Start a project" as an underlined 600-weight link. All targets are at least 44px tall.
 
-### Service index row
-An index, not a card grid. Each service is a row opened by a Rule Light hairline (the last also closed by one): name in Title Index, outcome in Title Small (max 28ch), detail in Slate body (max 44ch). On desktop the three sit on the 12-column grid, baseline-aligned, 36px vertical padding.
+Once scrolled past, the header is off screen. Scrolling up brings it back as an off-white bar with a Rule Light hairline; scrolling down sends it away (300ms). Keyboard focus inside it always shows it.
+
+Below 900px a "Menu" button sits after "Start a project" and opens a full-screen charcoal `<dialog>`: the sections in Sora 700 30px on Rule Dark hairlines, the R cropped at the bottom right, and "Close" where "Menu" was. Escape closes it, and so does following a link.
+
+### Services strand
+The five services hang on one strand. Each starts at a 16px knot; the 2px strand runs down beside its words, then steps right along the R's diagonal (255 across, 230 down) to the next knot: 80px across from 900px, 40px from 720px, 12px on phones. Name at up to 48px, outcome in Title Small (max 34ch) and detail in Slate body (max 44ch) beside it. The strand never crosses text.
+
+### Pricing figures
+The website prices are the composition: Sora 700 at 72 to 144px, -0.055em, the package name and what it includes beside each on Rule Light hairlines. "From" is Instrument Sans in Slate, on the figure's baseline.
+
+### Seams
+A light section meets a charcoal band at a stepped edge cut at the R's angle (`seam` with `seam-left` or `seam-right`, 40 to 120px deep). The cut travels across as the band arrives. The way out of the software band stays straight.
+
+### Not-found page
+The hero's composition on the 404: the R joins once, the headline says the page isn't connected, and two links lead back.
 
 ### Process strand
 One connected strand: a 2px charcoal line with a 16px knot per stage (off-white fill, charcoal 2px stroke; the final knot filled charcoal). Vertical on mobile (line at the left, 40px indent), horizontal across four columns on desktop with knots on the line above each stage. Followed by a three-column principles list on a Rule Light hairline (600 term, Slate description).
 
 ### Workflow switch (signature)
 The page's signature interaction, on the charcoal band. A figure with a Sora caption and a Label Mono "Example workflow" note; a segmented switch ("Today" / "With your own tool"): 1px Rule Dark frame, 6px radius, 4px inset, options in Mist 15px/600 with 44px height, the pressed option filled off-white with charcoal text (`aria-pressed`). Switching redraws the strand: manual steps are hollow Mist nodes joined by a dashed Mist line; automatic steps are lavender nodes joined by a continuous lavender line. Steps enter with a 70ms stagger. A tally ("Steps done by hand", Sora 700 32px tabular value, "of n" in mono) is announced politely.
+
+The tally is the largest figure on the page after the prices (112 to 272px, Sora). From 900px wide and 608px tall, the figure stays on screen while the visitor scrolls: the manual steps are struck through and joined to the strand one by one, the tally counts from 6 to 0, then the tool's flow replaces them. The switch and the ticket change with the first step that goes, because from there on the tool is doing the work. The scroll itself is never slowed or taken over, and a press of the switch always wins and moves the page to the matching point. In the finished flow a small dot carries an order along the strand, end to end, every four seconds. On smaller screens and with reduced motion, the switch alone changes it. Screen readers hear the tally after a press, not while scrolling.
 
 ### Order ticket
 The tool's own output, set in mono because it is data. Graphite panel, 12px radius, Data Mono off-white text with tabular figures; a header row (order number left, "Sample" label right) over a 1px dashed Field Stroke divider; a definition list with 9ch mono labels in Mist. Unknown values on the paper-slip version ("Unknown. Call the guest back.", "Ask the kitchen.") are set in Lavender, not an error colour. The built version's status list uses 8px dots (done: filled Mist; current: Signal Cyan; pending: hollow Mist, "Ready: guest gets a text"). Always labelled as sample data.
@@ -333,7 +346,7 @@ The tool's own output, set in mono because it is data. Graphite panel, 12px radi
 Ropely's own products sit at the end of the software band, under a Rule Dark hairline and an h3 ("Our own products"), as a list driven by `content/products.ts`. Each product is one bordered row (1px Rule Dark, 12px radius, border lifts to Mist on hover): the product's own logo at 40px beside its name (Sora 700, 24px), a Mist pitch (max 36ch) and a text link whose `::after` covers the whole card, so the card is a single target; the link's underline turns Lavender, not violet, on dark. The right side (7 of 12 columns from 900px, below the text on smaller screens) is a Graphite panel holding a real screen capture. A product's logo keeps its own colours; it is the product's identity, not a Ropely accent.
 
 ### Screen capture
-`components/ui/ScreenCapture.tsx`: an authentic product screenshot through `next/image`, full width of its column, 12px radius, 1px hairline (Rule Light on off-white, Rule Dark on charcoal). No device chrome, no shadow, no tilt. Phone captures are held to 17.5rem wide. Every page that shows captures says once, in a caption, that they show sample data.
+`components/ui/ScreenCapture.tsx`: an authentic product screenshot through `next/image`, full width of its column, 12px radius, 1px hairline (Rule Light on off-white, Rule Dark on charcoal). No device chrome, no shadow, no tilt. Phone captures are held to 22.5rem wide, with a close-up of the same screen beside them from 720px. A desktop screen too dense to read at column width is cut to the part the step is about (`crop-*.png`): real pixels only, never retouched. Below 720px the staff board shows its first two columns at 4:5 instead of shrinking whole. Every page that shows captures says once, in a caption, that they show sample data.
 
 ### Product page
 `/products/<slug>`: the site header and footer, then an intro (product lockup, h1 at up to 76px, lede and actions on the 12-column split, a full-width capture with its sample-data caption, and a three-column roles list on a Rule Light hairline), then the flow: the process strand turned vertical at every width, one knot per step, with the step text in columns 1–4 and its captures in 5–12. A desktop capture and its phone version share a row 3:1; two desktop captures share it 1:1. The page closes on a charcoal band with one violet button. Header links point to `/#section`, so they work from any page.
@@ -345,10 +358,15 @@ Charcoal footer continuing the contact close, separated by a Rule Dark top borde
 - **The R join:** on load the hero R's three strokes start slightly apart along their own axes and join once (1100ms, ease-out-expo `cubic-bezier(0.16, 1, 0.3, 1)`; diagonal first, bowl +120ms, stem +200ms). It never repeats.
 - **Step-in:** workflow steps and the ticket enter from 25% opacity and 6px down over 600ms ease-out-expo, steps staggered by 70ms.
 - **State transitions:** 200ms ease-out-expo for colour, background, border and the button arrow.
-- **Reduced motion:** `prefers-reduced-motion: reduce` removes the R join, the step and ticket entrances and smooth scrolling. State colour changes remain.
+- **Scroll motion:** CSS scroll timelines only, no library and no scroll listener for styling. `join-in` brings a piece in from up-left along the R's diagonal (56px across and 51px down, about 20px on phones) and `join-from-below` from the other end, so a heading and its lede meet. `uncover` reveals a capture behind an edge at the R's angle. `strand`, `draw-down` and `knot` draw the strands and fill their knots. `ink-in` turns the audience statement's emphasis from slate to charcoal in reading order. Text is settled by the time it reaches the lower third of the screen.
+- **Text links:** on hover the underline leaves to the right and is drawn again from the left at twice the weight (500ms); arrows move 3px as in buttons.
+- **At rest:** the page is still, except for the order travelling along the finished workflow strand. This is a decision: the scroll and the visitor move things.
+- **Page change:** the Plate Vista capture grows from its card on the home page into the product page's opening (600ms) and back; the words it passes over appear once it has gone by (400ms after 300ms).
+- **Without scroll timelines** (an older browser), everything is simply in place, finished.
+- **Reduced motion:** `prefers-reduced-motion: reduce` removes all of the above, the R join, the step and ticket entrances, the travelling dot, the pinned workflow and smooth scrolling. State colour changes remain.
 
 ### Named Rules
-**The Join Once Rule.** The R animates exactly once, on load, as a join along its strokes. No looping, scroll-driven or cursor-driven motion on the mark.
+**The Join Once Rule.** The R joins once wherever it appears large, along its own strokes (the nav lockup joins again when its link is hovered): on load in the hero, and with the scroll as the contact section arrives. As the hero leaves the screen its strokes part again along the same lines, so scrolling back joins them. It never loops, never follows the cursor and never moves as decoration.
 
 ## Do's and Don'ts
 
@@ -547,7 +565,7 @@ Use “Connecting ideas with technology.” as the brand signature elsewhere in 
 - Prefer short, restrained transitions (roughly 160–240ms) with reduced-motion support. (Build: 200ms state transitions; see Components › Motion.)
 - Use purposeful hover/focus feedback on links, buttons and cards.
 - No autoplay video with sound.
-- No parallax or scroll effects that interfere with reading.
+- No parallax or scroll effects that interfere with reading. The scroll drives drawing and joining; it is never slowed, snapped or taken over.
 - Respect `prefers-reduced-motion`.
 - Ensure keyboard focus is visible and never remove native affordances without replacement.
 

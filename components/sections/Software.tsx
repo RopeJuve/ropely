@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { ScreenCapture } from "@/components/ui/ScreenCapture";
@@ -10,7 +11,11 @@ import { products } from "@/content/products";
 /* Positioning: software, demonstrated, then the products we run ourselves */
 export function Software() {
   return (
-    <section id="software" className="dark bg-charcoal py-section text-off-white" aria-labelledby="software-title">
+    <section
+      id="software"
+      className="dark seam bg-charcoal pb-section text-off-white seam-left"
+      aria-labelledby="software-title"
+    >
       <div className="container-page">
         <SectionHeading id="software-title" title={<>Some problems need more than a&nbsp;website.</>} tone="dark">
           Plenty of studios can make you a good-looking site. We also build the tools behind it: ordering, booking,
@@ -37,7 +42,7 @@ export function Software() {
           {products.map((product) => (
             <li
               key={product.href}
-              className="relative grid overflow-hidden rounded-md border border-rule-dark transition-colors hover:border-mist lg:grid-cols-12"
+              className="group relative grid overflow-clip rounded-md border border-rule-dark transition-colors hover:border-mist lg:grid-cols-12"
             >
               <div className="flex flex-col p-6 md:p-8 lg:col-span-5 lg:p-10">
                 <div className="flex items-center gap-3">
@@ -48,19 +53,23 @@ export function Software() {
                 {/* the link's ::after covers the whole card, so the card is one target with one accessible name */}
                 <Link
                   href={product.href}
-                  className="mt-8 text-link gap-3 self-start after:absolute after:inset-0 hover:decoration-lavender lg:mt-auto lg:pt-8"
+                  className="mt-8 text-link gap-3 self-start after:absolute after:inset-0 lg:mt-auto lg:pt-8"
                 >
                   See how {product.name} works
                   <ArrowIcon />
                 </Link>
               </div>
               <div className="border-t border-rule-dark bg-graphite p-4 md:p-6 lg:col-span-7 lg:border-t-0 lg:border-l">
-                <ScreenCapture
-                  {...product.preview}
-                  alt=""
-                  tone="dark"
-                  sizes="(min-width: 77.5rem) 44rem, (min-width: 56.25rem) 55vw, 100vw"
-                />
+                {/* pairs with the same capture on the product page, so it grows into place there */}
+                <ViewTransition name={`capture-${product.href}`} share="capture" default="none">
+                  <ScreenCapture
+                    {...product.preview}
+                    alt=""
+                    tone="dark"
+                    className="transition-[scale] duration-500 group-hover:scale-[1.02] motion-reduce:transition-none max-md:aspect-[4/5] max-md:object-cover max-md:object-left-top"
+                    sizes="(min-width: 77.5rem) 44rem, (min-width: 56.25rem) 55vw, (min-width: 45rem) 100vw, 200vw"
+                  />
+                </ViewTransition>
               </div>
             </li>
           ))}
