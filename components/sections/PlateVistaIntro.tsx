@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { ScreenCapture } from "@/components/ui/ScreenCapture";
@@ -54,13 +55,16 @@ export function PlateVistaIntro() {
         </div>
 
         <figure className="mt-[clamp(3rem,6vw,5rem)]">
-          <ScreenCapture {...plateVistaShots.boardRail} sizes="(min-width: 77.5rem) 77.5rem, 100vw" />
+          {/* pairs with the product card on the home page */}
+          <ViewTransition name="capture-/products/plate-vista" share="capture" default="none">
+            <ScreenCapture {...plateVistaShots.boardRail} sizes="(min-width: 77.5rem) 77.5rem, 100vw" />
+          </ViewTransition>
           <figcaption className="mt-3 text-[0.9375rem] text-slate">
             The staff order board. All screens on this page come from Plate Vista and show sample data.
           </figcaption>
         </figure>
 
-        <dl className="mt-[clamp(3rem,6vw,4.5rem)] grid gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
+        <dl className="mt-[clamp(3rem,6vw,4.5rem)] grid join-in gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
           {plateVistaRoles.map((role) => (
             <div key={role.term}>
               <dt>{role.term}</dt>

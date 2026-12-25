@@ -26,10 +26,20 @@ const plateVistaShot = (file: string, alt: string): Screenshot => {
   };
 };
 
+/** part of a capture, cut to what the step is about and shown close to its real size */
+const plateVistaCrop = (file: string, width: number, height: number, alt: string): Screenshot => ({
+  src: `/products/plate-vista/${file}.png`,
+  width,
+  height,
+  alt,
+});
+
 export const plateVistaShots = {
-  adminQr: plateVistaShot(
-    "desktop-admin-qr",
-    "The admin dashboard's QR Codes page: table 7 is selected and its printable card shows the Plate Vista logo, a QR code and a large table number.",
+  adminQr: plateVistaCrop(
+    "crop-admin-qr",
+    625,
+    480,
+    "The admin dashboard's QR Codes page: eight table buttons with table 7 selected, and its printable card with the Plate Vista logo, a QR code and a large table number.",
   ),
   guestMenu: plateVistaShot(
     "mobile-guest-menu",
@@ -47,14 +57,21 @@ export const plateVistaShots = {
     "mobile-board-rail",
     "The same order board on a phone: the New column with tickets for tables 7 and 5, each with an Accept button.",
   ),
-  boardFloor: plateVistaShot(
-    "desktop-board-floor",
-    "The staff floor view: eight tables, four of them seated with an open order, the time since ordering and the running check.",
+  boardFloor: plateVistaCrop(
+    "crop-board-floor",
+    712,
+    172,
+    "Tables 2 to 5 on the staff floor view: three are seated, each with one open order, the time since ordering and the running check; table 3 is free.",
   ),
-  boardTable: plateVistaShot(
-    "desktop-board-table",
-    "One table opened on the staff board: the menu on the left, and on the right the table's ticket with its ready order, two items not sent yet and a Place order button.",
+  boardTicket: plateVistaCrop(
+    "crop-board-ticket",
+    424,
+    330,
+    "Table 4's ticket on the staff board: one order marked ready, and two items added by staff that are not sent yet.",
   ),
+  guestMenuDetail: plateVistaCrop("crop-guest-menu", 748, 520, ""),
+  guestCartDetail: plateVistaCrop("crop-guest-cart", 748, 284, ""),
+  guestBillDetail: plateVistaCrop("crop-guest-bill", 720, 250, ""),
   guestBill: plateVistaShot(
     "mobile-guest-bill",
     "The guest's bill sheet: the placed order with a progress bar marked Pending, the items, buttons to edit or cancel, and the total.",
