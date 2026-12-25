@@ -3,12 +3,13 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { enquiryMessages, enquiryNeeds, enquiryPaths } from "@/content/enquiry";
+import type { EnquiryCopy } from "@/content/copy/types";
+import { enquiryNeeds, enquiryPaths } from "@/content/enquiry";
 import { cx } from "@/lib/cx";
 import { buildMailto, enquiryPathFromHash, readEnquiry, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { site } from "@/lib/site";
 
-type Status = keyof typeof enquiryMessages.status;
+type Status = keyof EnquiryCopy["status"];
 type FieldName = "name" | "email" | "company" | "message";
 
 const label = "text-[0.9375rem] font-semibold text-off-white";
@@ -28,25 +29,27 @@ function subscribeToHash(onChange: () => void) {
 const readHash = () => window.location.hash;
 const serverHash = () => "";
 
-export function EnquiryForm() {
+export function EnquiryForm({ copy }: { copy: EnquiryCopy }) {
   const id = useId();
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
-  const path = enquiryPaths[enquiryPathFromHash(useSyncExternalStore(subscribeToHash, readHash, serverHash))];
+  const path = enquiryPathFromHash(useSyncExternalStore(subscribeToHash, readHash, serverHash));
+  const { need: linkedNeed } = enquiryPaths[path];
+  const { fields } = copy;
 
   // arriving from "Request a website quote" or "Discuss your project" ticks that need; the visitor can untick it
   useEffect(() => {
-    if (!path.need) return;
+    if (!linkedNeed) return;
     const checkboxes = formRef.current?.querySelectorAll<HTMLInputElement>('input[name="needs"]') ?? [];
-    const match = Array.from(checkboxes).find((checkbox) => checkbox.value === path.need);
+    const match = Array.from(checkboxes).find((checkbox) => checkbox.value === linkedNeed);
     if (match) match.checked = true;
-  }, [path.need]);
+  }, [linkedNeed]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const enquiry = readEnquiry(new FormData(event.currentTarget));
-    const nextErrors = validateEnquiry(enquiry);
+    const nextErrors = validateEnquiry(enquiry, copy.errors);
 
     setErrors(nextErrors);
     const firstInvalid = Object.keys(nextErrors)[0];
@@ -63,7 +66,7 @@ export function EnquiryForm() {
       return;
     }
 
-    window.location.href = buildMailto(enquiry, site.contactEmail);
+    window.location.href = buildMailto(enquiry, site.contactEmail, copy);
     setStatus("opened");
   }
 
@@ -92,14 +95,14 @@ export function EnquiryForm() {
       <div className="grid gap-7 md:grid-cols-2 md:gap-6">
         <div className="grid gap-2.5">
           <label htmlFor={`${id}-name`} className={label}>
-            Your name
+            {fields.name}
           </label>
           <input {...field("name")} type="text" autoComplete="name" required className={input} />
           {fieldError("name")}
         </div>
         <div className="grid gap-2.5">
           <label htmlFor={`${id}-email`} className={label}>
-            Email
+            {fields.email}
           </label>
           <input {...field("email")} type="email" autoComplete="email" inputMode="email" required className={input} />
           {fieldError("email")}
@@ -108,13 +111,13 @@ export function EnquiryForm() {
 
       <div className="grid gap-2.5">
         <label htmlFor={`${id}-company`} className={label}>
-          Company <span className="font-normal text-mist">(optional)</span>
+          {fields.company} <span className="font-normal text-mist">{fields.optional}</span>
         </label>
         <input {...field("company")} type="text" autoComplete="organization" className={input} />
       </div>
 
       <fieldset className="grid min-w-0 gap-2.5">
-        <legend className={cx(label, "mb-2.5")}>What do you need?</legend>
+        <legend className={cx(label, "mb-2.5")}>{fields.needs}</legend>
         <div className="flex flex-wrap gap-2.5">
           {enquiryNeeds.map((need) => (
             <label key={need} className="group relative cursor-pointer">
@@ -133,7 +136,7 @@ export function EnquiryForm() {
                   "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lavender",
                 )}
               >
-                {need}
+                {copy.needs[need]}
               </span>
             </label>
           ))}
@@ -142,12 +145,12 @@ export function EnquiryForm() {
 
       <div className="grid gap-2.5">
         <label htmlFor={`${id}-message`} className={label}>
-          {path.messageLabel}
+          {copy.paths[path].messageLabel}
         </label>
         <textarea
           {...field("message")}
           rows={5}
-          placeholder={path.placeholder}
+          placeholder={copy.paths[path].placeholder}
           required
           className={cx(input, "min-h-35 resize-y")}
         />
@@ -156,11 +159,11 @@ export function EnquiryForm() {
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
         <button type="submit" className="btn" suppressHydrationWarning>
-          Send enquiry
+          {copy.submit}
           <ArrowIcon />
         </button>
         <p className="max-w-[44ch] flex-[1_1_16.25rem] text-[0.9375rem] text-mist" role="status">
-          {enquiryMessages.status[status]}
+          {copy.status[status]}
         </p>
       </div>
     </form>

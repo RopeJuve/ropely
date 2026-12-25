@@ -98,8 +98,10 @@ components/
   sections/             one file per page section (Hero, Services, …, SiteHeader, SiteFooter)
   ui/                   small shared building blocks with no business logic (Logo, Monogram, ArrowIcon, SectionHeading)
   *.tsx                 interactive features ("use client"): EnquiryForm, Workflow
-content/                typed copy and data, no JSX and no logic (services, process, workflow, enquiry, navigation)
-lib/                    pure TypeScript: logic and helpers, no React (enquiry, site, cx, cssVars)
+content/                typed facts that are the same in every language, no JSX and no logic (pricing, products, enquiry, navigation)
+  copy/types.ts         the shape every language's copy has (SiteCopy)
+  copy/<language>/      one language's copy: index, home, enquiry, workflow, plateVista
+lib/                    pure TypeScript: logic and helpers, no React (enquiry, price, fill, site, cx, cssVars)
 hooks/                  custom React hooks; created when the first one is needed
 ```
 
@@ -108,14 +110,24 @@ Where does it go?
 | You are adding… | Put it in |
 | --- | --- |
 | A new page section | `components/sections/<Name>.tsx`, then add it to `app/page.tsx` |
-| A list the page loops over, or messages that logic returns | `content/<topic>.ts` |
-| A one-off heading, paragraph or label | Inline in the section's JSX, until we add translations |
+| Any text a visitor sees, hears or finds in search: headings, labels, messages, image descriptions, titles | `content/copy/types.ts`, then every language's folder in `content/copy/` |
+| A fact that is the same in every language: a price, an image file and its size, an anchor, a stable key | `content/<topic>.ts` |
 | Logic that doesn't need React (validation, formatting, building URLs) | `lib/<topic>.ts` with `lib/<topic>.test.ts` |
 | A piece of UI used in two or more places | `components/ui/` |
 | Something interactive with its own state | `components/<Name>.tsx`, with `"use client"` |
-| A fact about the business (name, location, inbox, SEO text) | [lib/site.ts](lib/site.ts) |
+| A fact about the business that isn't translated (name, inbox) | [lib/site.ts](lib/site.ts) |
 
 Dependencies point one way: `app` → `components/sections` → `components/*` and `components/ui` → `hooks` → `lib` → `content`. `content/` imports nothing except other `content/` files, `lib/` imports at most types from React, and `components/ui/` never imports sections or content. **(enforced)**
+
+### Translated copy
+
+- `SiteCopy` in [content/copy/types.ts](content/copy/types.ts) describes one language's complete copy. Each language is one folder that exports one `SiteCopy`, so a missing entry fails the type check and translators never edit the same file.
+- **Only `app/` picks a language.** A page takes a set from `siteCopy` and hands each section its part (`<Hero copy={copy.home.hero} />`). Components import only types from `content/copy/`. **(enforced)** A section that formats prices also takes `language`.
+- Client components receive only the part they show (`<EnquiryForm copy={copy.form} />`), because their props are sent to the browser. Copy is therefore plain data: strings, lists and objects, never functions or JSX.
+- **Store copy exactly as it is shown.** Code never changes its case, joins fragments into a sentence or builds a label from another label. Where a value belongs inside a sentence, write a `{placeholder}`, type it as `Template<"placeholder">` and fill it with `fill()` from [lib/fill.ts](lib/fill.ts).
+- Never use a label as an identifier. Give the entry a stable key in `content/` (`enquiryNeeds`) and look its label up by that key.
+- Prices are stored once, as amounts, in [content/pricing.ts](content/pricing.ts). `formatPrice` in [lib/price.ts](lib/price.ts) writes them for the language.
+- Write a non-breaking space as `\u00a0`, so it can be seen in the file.
 
 ## Components and files
 
@@ -124,7 +136,7 @@ Dependencies point one way: `app` → `components/sections` → `components/*` a
 - One component per file, with a PascalCase file name that matches the component (`EnquiryForm.tsx`).
 - Use named exports (`export function Workflow`). The exceptions are what Next requires: `page.tsx`, `layout.tsx` and config files use default exports.
 - Props get a `type` named `<Component>Props` when there is more than one prop. Prefer a small set of meaningful variants (`tone="dark"`, `size="small"`) over passing class names through.
-- Content files export typed, read-only data (`readonly Service[]`, `as const`). Their types describe the content, not the markup: `{ allergy: { text, flagged } }`, not `{ allergyClassName }`.
+- Content files export typed, read-only data (`readonly Service[]`, `as const`). Their types describe the content, not the markup: `{ need: "website" }`, not `{ checkboxClassName }`.
 - Never name a module-level variable after a global (`process`, `window`, `document`, `name`, `location`).
 - Small pure helpers go in `lib/`, with a camelCase file name that matches the main export (`lib/cx.ts`, `lib/cssVars.ts`).
 - Next.js 16 differs from older versions. Check `node_modules/next/dist/docs/` before using an API you remember from Next 13–15 (see [AGENTS.md](AGENTS.md)).

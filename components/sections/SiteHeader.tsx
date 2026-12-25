@@ -3,17 +3,21 @@ import Link from "next/link";
 import { HeaderFrame } from "@/components/HeaderFrame";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Logo } from "@/components/ui/Logo";
-import { mainNavigation, primaryAction } from "@/content/navigation";
+import type { HeaderCopy } from "@/content/copy/types";
+import { mainNavigationKeys, navigationHrefs, type NavItem, type NavKey } from "@/content/navigation";
 
-export function SiteHeader() {
+export function SiteHeader({ copy }: { copy: HeaderCopy }) {
+  const toItem = (key: NavKey): NavItem => ({ href: navigationHrefs[key], label: copy.links[key] });
+  const mainItems = mainNavigationKeys.map(toItem);
+  const primaryAction = toItem("contact");
   return (
     <HeaderFrame>
       <div className="container-page flex h-[var(--nav-h)] items-center gap-5 md:gap-10">
-        <Link href="/#top" className="group inline-flex min-h-11 items-center no-underline" aria-label="Ropely, home">
+        <Link href="/#top" className="group inline-flex min-h-11 items-center no-underline" aria-label={copy.home}>
           <Logo />
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden gap-8 lg:flex">
-          {mainNavigation.map((item) => (
+        <nav aria-label={copy.navigation} className="ml-auto hidden gap-8 lg:flex">
+          {mainItems.map((item) => (
             <Link key={item.href} href={item.href} className="nav-link">
               {item.label}
             </Link>
@@ -22,7 +26,7 @@ export function SiteHeader() {
         <Link href={primaryAction.href} className="ml-auto text-link text-[0.9375rem] lg:ml-4">
           {primaryAction.label}
         </Link>
-        <MobileMenu />
+        <MobileMenu copy={copy.menu} navigationLabel={copy.navigation} items={[...mainItems, primaryAction]} />
       </div>
     </HeaderFrame>
   );

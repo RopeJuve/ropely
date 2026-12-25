@@ -8,8 +8,13 @@ import { Services } from "@/components/sections/Services";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Software } from "@/components/sections/Software";
+import { siteCopy } from "@/content/copy";
 
-/* The home page only composes sections; each section owns its layout, and its lists and messages live in content/. */
+const language = "en";
+const copy = siteCopy[language];
+const { home } = copy;
+
+/* The home page only composes sections; each section owns its layout and is given its part of the copy. */
 export default function Home() {
   return (
     <div className="overflow-x-clip">
@@ -17,20 +22,20 @@ export default function Home() {
         className="absolute -top-25 left-[var(--gutter)] z-100 rounded-sm bg-charcoal px-4 py-3 font-semibold text-off-white focus:top-3"
         href="#main"
       >
-        Skip to content
+        {copy.skipLink}
       </a>
-      <SiteHeader />
+      <SiteHeader copy={copy.header} />
       <main id="main">
-        <Hero />
-        <Services />
-        <Software />
-        <Audience />
-        <Process />
-        <Pricing />
-        <Faq />
-        <Contact />
+        <Hero copy={home.hero} />
+        <Services copy={home.services} />
+        <Software copy={home.software} />
+        <Audience copy={home.audience} />
+        <Process copy={home.process} />
+        <Pricing copy={home.pricing} language={language} />
+        <Faq copy={home.faq} language={language} />
+        <Contact copy={home.contact} />
       </main>
-      <SiteFooter />
+      <SiteFooter copy={copy.footer} />
     </div>
   );
 }

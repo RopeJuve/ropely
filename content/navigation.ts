@@ -1,11 +1,15 @@
-export type NavItem = { href: `/#${string}`; label: string };
+export const mainNavigationKeys = ["services", "software", "process", "pricing"] as const;
 
-/** links in the header; each points to a section on the home page, so they also work from other pages */
-export const mainNavigation: readonly NavItem[] = [
-  { href: "/#services", label: "Services" },
-  { href: "/#software", label: "Software" },
-  { href: "/#process", label: "How we work" },
-  { href: "/#pricing", label: "Pricing" },
-];
+export type NavKey = (typeof mainNavigationKeys)[number] | "contact";
 
-export const primaryAction: NavItem = { href: "/#contact", label: "Start a project" };
+/** each points to a section on the home page, so they also work from other pages */
+export const navigationHrefs: Record<NavKey, `/#${string}`> = {
+  services: "/#services",
+  software: "/#software",
+  process: "/#process",
+  pricing: "/#pricing",
+  contact: "/#contact",
+};
+
+/** a link with its label in the visitor's language */
+export type NavItem = { href: string; label: string };

@@ -80,6 +80,26 @@ export default defineConfig([
     },
   },
   {
+    // Components are given their part of the copy, in one language; only app/ chooses the language.
+    files: ["components/**/*.tsx"],
+    ignores: ["**/*.test.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            ...baseImportPatterns,
+            {
+              group: ["@/content/copy", "@/content/copy/*"],
+              allowTypeImports: true,
+              message: "Take the copy as a prop; only app/ imports a language's copy.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["components/ui/**/*.tsx"],
     rules: {
       "no-restricted-imports": [

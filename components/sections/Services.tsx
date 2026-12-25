@@ -1,18 +1,17 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { services } from "@/content/services";
+import type { SiteCopy } from "@/content/copy/types";
 import { cssVars } from "@/lib/cssVars";
 
 /* Five services on one strand. After each one the strand steps right along the R's diagonal (255 across, 230 down). */
-export function Services() {
+export function Services({ copy }: { copy: SiteCopy["home"]["services"] }) {
   return (
     <section id="services" className="py-section" aria-labelledby="services-title">
       <div className="container-page">
-        <SectionHeading id="services-title" title="One studio for the whole build.">
-          Start with one, or combine them. A shop needs a site people trust, and a busy site often needs a tool behind
-          it.
+        <SectionHeading id="services-title" title={copy.title}>
+          {copy.intro}
         </SectionHeading>
         <ul className="[--step:0.75rem] md:[--step:2.5rem] lg:[--step:5rem]">
-          {services.map((service, i) => (
+          {copy.services.map((service, i) => (
             <li
               key={service.name}
               className="group relative ml-[calc(var(--i)*var(--step))] pb-[calc(var(--step)*0.902+2rem)] pl-8 last:pb-0 md:pl-12"

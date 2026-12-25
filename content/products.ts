@@ -1,95 +1,60 @@
-/** a capture of a real product screen, served from public/ */
+/** a capture of a real product screen, served from public/; its description is in content/copy */
 export type Screenshot = {
   src: `/products/${string}.png`;
   width: number;
   height: number;
-  alt: string;
 };
 
+export type ProductKey = "plateVista";
+
 export type Product = {
+  key: ProductKey;
+  /** a brand name, the same in every language */
   name: string;
-  /** one line on the card: what the product does for its user */
-  pitch: string;
   href: `/products/${string}`;
   logo: `/products/${string}.svg`;
   /** the capture shown on the card */
   preview: Screenshot;
 };
 
-const plateVistaShot = (file: string, alt: string): Screenshot => {
-  const mobile = file.startsWith("mobile-");
-  return {
-    src: `/products/plate-vista/${file}.png`,
-    width: mobile ? 780 : 1440,
-    height: mobile ? 1688 : 900,
-    alt,
-  };
-};
-
-/** part of a capture, cut to what the step is about and shown close to its real size */
-const plateVistaCrop = (file: string, width: number, height: number, alt: string): Screenshot => ({
+const capture = (file: string, width: number, height: number): Screenshot => ({
   src: `/products/plate-vista/${file}.png`,
   width,
   height,
-  alt,
 });
 
-export const plateVistaShots = {
-  adminQr: plateVistaCrop(
-    "crop-admin-qr",
-    625,
-    480,
-    "The admin dashboard's QR Codes page: eight table buttons with table 7 selected, and its printable card with the Plate Vista logo, a QR code and a large table number.",
-  ),
-  guestMenu: plateVistaShot(
-    "mobile-guest-menu",
-    "The guest menu on a phone at table 5: a search field, category chips, beers with prices and quantity steppers, one item marked sold out, and a View order bar with 2 items for 9,70 €.",
-  ),
-  guestCart: plateVistaCrop(
-    "crop-guest-cart-sheet",
-    780,
-    876,
-    "The guest's cart sheet: a lager and a pale ale with quantity controls and notes, a total of 9,70 € and an Order now button.",
-  ),
-  boardRail: plateVistaShot(
-    "desktop-board-rail",
-    "The staff order board as a rail of tickets in four columns: New, On the line, At the pass and Served. Each ticket shows the table, the time since ordering, the items and one action such as Accept, Start or Served.",
-  ),
-  boardRailMobile: plateVistaShot(
-    "mobile-board-rail",
-    "The same order board on a phone: the New column with tickets for tables 7 and 5, each with an Accept button.",
-  ),
-  boardFloor: plateVistaCrop(
-    "crop-board-floor",
-    712,
-    172,
-    "Tables 2 to 5 on the staff floor view: three are seated, each with one open order, the time since ordering and the running check; table 3 is free.",
-  ),
-  boardTicket: plateVistaCrop(
-    "crop-board-ticket",
-    408,
-    320,
-    "Table 4's ticket on the staff board: one order marked ready, and two items added by staff that are not sent yet.",
-  ),
-  guestMenuDetail: plateVistaCrop("crop-guest-menu", 748, 520, ""),
-  guestCartDetail: plateVistaCrop("crop-guest-cart", 748, 284, ""),
-  guestBillDetail: plateVistaCrop("crop-guest-bill", 720, 250, ""),
-  guestBill: plateVistaCrop(
-    "crop-guest-bill-sheet",
-    780,
-    688,
-    "The guest's bill sheet: the placed order with a progress bar marked Pending, the items, buttons to edit or cancel, and the total.",
-  ),
+const desktopScreen = (file: string) => capture(file, 1440, 900);
+const phoneScreen = (file: string) => capture(file, 780, 1688);
+
+export type PlateVistaShot =
+  "adminQr" | "guestMenu" | "guestCart" | "guestBill" | "boardRail" | "boardRailMobile" | "boardFloor" | "boardTicket";
+
+/** whole screens, and parts of a screen cut to what the step is about and shown close to their real size */
+export const plateVistaShots: Record<PlateVistaShot, Screenshot> = {
+  adminQr: capture("crop-admin-qr", 625, 480),
+  guestMenu: phoneScreen("mobile-guest-menu"),
+  guestCart: capture("crop-guest-cart-sheet", 780, 876),
+  guestBill: capture("crop-guest-bill-sheet", 780, 688),
+  boardRail: desktopScreen("desktop-board-rail"),
+  boardRailMobile: phoneScreen("mobile-board-rail"),
+  boardFloor: capture("crop-board-floor", 712, 172),
+  boardTicket: capture("crop-board-ticket", 408, 320),
+};
+
+/** close-ups of a phone screen; decorative, because the screen beside them is already described */
+export const plateVistaDetails = {
+  guestMenu: capture("crop-guest-menu", 748, 520),
+  guestCart: capture("crop-guest-cart", 748, 284),
+  guestBill: capture("crop-guest-bill", 720, 250),
 } as const;
 
+export const plateVista: Product = {
+  key: "plateVista",
+  name: "Plate Vista",
+  href: "/products/plate-vista",
+  logo: "/products/plate-vista/logo.svg",
+  preview: plateVistaShots.boardRail,
+};
+
 /** Ropely's own products, listed in the software section; each one has its own page */
-export const products: readonly Product[] = [
-  {
-    name: "Plate Vista",
-    pitch:
-      "Restaurant ordering that connects the guest's phone, the kitchen and bar, and the owner's dashboard in real time.",
-    href: "/products/plate-vista",
-    logo: "/products/plate-vista/logo.svg",
-    preview: plateVistaShots.boardRail,
-  },
-];
+export const products: readonly Product[] = [plateVista];

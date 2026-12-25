@@ -5,13 +5,14 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Monogram } from "@/components/ui/Monogram";
+import { siteCopy } from "@/content/copy";
+import { plateVista } from "@/content/products";
 import { cx } from "@/lib/cx";
-import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: `Page not found | ${site.name}`,
-  description: "This address doesn't lead to a page on the Ropely site. Go back to the home page or see our products.",
-};
+const copy = siteCopy.en;
+const { notFound } = copy;
+
+export const metadata: Metadata = notFound.meta;
 
 /* The 404: the hero's composition, with the ways back */
 export default function NotFound() {
@@ -21,9 +22,9 @@ export default function NotFound() {
         className="absolute -top-25 left-[var(--gutter)] z-100 rounded-sm bg-charcoal px-4 py-3 font-semibold text-off-white focus:top-3"
         href="#main"
       >
-        Skip to content
+        {copy.skipLink}
       </a>
-      <SiteHeader />
+      <SiteHeader copy={copy.header} />
       <main id="main">
         <section
           className="relative z-1 flex min-h-[var(--hero-h)] flex-col pt-[var(--nav-h)] hero-geometry"
@@ -42,26 +43,26 @@ export default function NotFound() {
               id="not-found-title"
               className="max-w-[13ch] text-[clamp(2.5rem,min(0.5rem+5.6vw,10.5svh),5.75rem)] leading-[1.03] tracking-[-0.035em]"
             >
-              This page isn&rsquo;t connected to&nbsp;anything.
+              {notFound.title}
             </h1>
             <div className="desk:max-w-[var(--copy-w)]">
               <p className="mt-6 max-w-[34em] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
-                The address may have changed, or it has a typo. These two lead somewhere.
+                {notFound.intro}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <Link href="/" className="btn">
-                  Go to the home page
+                  {notFound.homeAction}
                   <ArrowIcon />
                 </Link>
-                <Link href="/products/plate-vista" className="text-link">
-                  See Plate Vista
+                <Link href={plateVista.href} className="text-link">
+                  {notFound.productAction}
                 </Link>
               </div>
             </div>
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter copy={copy.footer} />
     </div>
   );
 }

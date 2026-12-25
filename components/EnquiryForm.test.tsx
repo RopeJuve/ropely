@@ -3,10 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { en } from "@/content/copy/en";
 
 // a mutable stand-in for the read-only site config, so each test can choose whether an inbox is set
 const mockSite = vi.hoisted(() => ({ contactEmail: "" }));
 vi.mock("@/lib/site", () => ({ site: mockSite }));
+
+const copy = en.home.contact.form;
 
 const originalLocation = window.location;
 
@@ -33,7 +36,7 @@ async function fillValid(user: ReturnType<typeof userEvent.setup>) {
 describe("EnquiryForm", () => {
   it("shows every missing field and focuses the first one", async () => {
     const user = userEvent.setup();
-    render(<EnquiryForm />);
+    render(<EnquiryForm copy={copy} />);
 
     await user.click(screen.getByRole("button", { name: /send enquiry/i }));
 
@@ -47,7 +50,7 @@ describe("EnquiryForm", () => {
 
   it("explains an incomplete email address", async () => {
     const user = userEvent.setup();
-    render(<EnquiryForm />);
+    render(<EnquiryForm copy={copy} />);
 
     await user.type(screen.getByLabelText("Email"), "ana@example");
     await user.click(screen.getByRole("button", { name: /send enquiry/i }));
@@ -57,7 +60,7 @@ describe("EnquiryForm", () => {
 
   it("says the inbox isn't connected when no contact email is configured", async () => {
     const user = userEvent.setup();
-    render(<EnquiryForm />);
+    render(<EnquiryForm copy={copy} />);
 
     await fillValid(user);
     await user.click(screen.getByRole("button", { name: /send enquiry/i }));
@@ -69,7 +72,7 @@ describe("EnquiryForm", () => {
   it("opens a pre-filled email to the studio", async () => {
     mockSite.contactEmail = "hello@ropely.test";
     const user = userEvent.setup();
-    render(<EnquiryForm />);
+    render(<EnquiryForm copy={copy} />);
 
     await fillValid(user);
     await user.click(screen.getByRole("button", { name: /send enquiry/i }));
@@ -85,10 +88,18 @@ describe("EnquiryForm", () => {
 
   it("ticks the website need and asks about the site when opened from a website quote link", () => {
     Object.defineProperty(window, "location", { configurable: true, value: { href: "", hash: "#website-quote" } });
-    render(<EnquiryForm />);
+    render(<EnquiryForm copy={copy} />);
 
     expect(screen.getByLabelText("Website or landing page")).toBeChecked();
     expect(screen.getByLabelText("Custom software")).not.toBeChecked();
     expect(screen.getByLabelText("Tell us about your business and the site you need.")).toBeInTheDocument();
+  });
+
+  it("ticks the matching need whatever its label says", () => {
+    Object.defineProperty(window, "location", { configurable: true, value: { href: "", hash: "#software-project" } });
+    render(<EnquiryForm copy={{ ...copy, needs: { ...copy.needs, software: "Individuelle Software" } }} />);
+
+    expect(screen.getByLabelText("Individuelle Software")).toBeChecked();
+    expect(screen.getByLabelText("Website or landing page")).not.toBeChecked();
   });
 });

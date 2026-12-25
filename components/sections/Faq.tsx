@@ -1,7 +1,14 @@
-import { questions } from "@/content/faq";
+import type { SiteCopy } from "@/content/copy/types";
+import type { SiteLanguage } from "@/content/languages";
+import { fill } from "@/lib/fill";
+import { formatWebsitePrices } from "@/lib/price";
+
+type FaqProps = { copy: SiteCopy["home"]["faq"]; language: SiteLanguage };
 
 /* Plain questions, answered once: native disclosure, divided by hairlines */
-export function Faq() {
+export function Faq({ copy, language }: FaqProps) {
+  const { question, answer } = copy.cost;
+  const questions = [{ question, answer: fill(answer, formatWebsitePrices(language)) }, ...copy.questions];
   return (
     <section id="faq" className="pb-section" aria-labelledby="faq-title">
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-x-6">
@@ -9,7 +16,7 @@ export function Faq() {
           id="faq-title"
           className="max-w-[12ch] join-in text-[clamp(2rem,1.3rem+2.2vw,3.25rem)] leading-[1.1] tracking-[-0.03em] lg:col-span-4"
         >
-          Questions before you start.
+          {copy.title}
         </h2>
         <div className="lg:col-start-6 lg:col-end-[-1]">
           {questions.map((item) => (

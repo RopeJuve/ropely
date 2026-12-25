@@ -3,10 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { Workflow } from "@/components/Workflow";
+import { en } from "@/content/copy/en";
+
+const copy = en.home.software.workflow;
 
 describe("Workflow", () => {
   it("starts on today's manual workflow", () => {
-    render(<Workflow />);
+    render(<Workflow copy={copy} />);
 
     expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("status")).toHaveTextContent("6 of 6");
@@ -16,7 +19,7 @@ describe("Workflow", () => {
 
   it("switches to the built tool and back", async () => {
     const user = userEvent.setup();
-    render(<Workflow />);
+    render(<Workflow copy={copy} />);
 
     await user.click(screen.getByRole("button", { name: "With your own tool" }));
 

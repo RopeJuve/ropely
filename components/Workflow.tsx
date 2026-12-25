@@ -2,10 +2,12 @@
 
 import { useId, useRef, useState } from "react";
 
-import { flowOrder, flows, type FlowKey, type TicketEvent } from "@/content/workflow";
+import type { WorkflowCopy } from "@/content/copy/types";
+import { flowOrder, ticketEventStates, type FlowKey, type TicketEventState } from "@/content/workflow";
 import { trackRange, useTrackProgress } from "@/hooks/useTrackProgress";
 import { cssVars } from "@/lib/cssVars";
 import { cx } from "@/lib/cx";
+import { fill } from "@/lib/fill";
 import { stepsRemoved } from "@/lib/workflowProgress";
 
 /* The strand: steps hang off one line. Broken when work is passed by hand, continuous when the tool carries it. */
@@ -28,22 +30,22 @@ const connector = {
 const label = "font-mono text-xs font-medium uppercase tracking-[0.08em] text-mist";
 const statusDot =
   "relative pl-4.5 before:absolute before:left-0 before:top-[0.5em] before:size-2 before:rounded-full before:border-[1.5px]";
-const statusDotState: Record<TicketEvent["state"], string> = {
+const statusDotState: Record<TicketEventState, string> = {
   done: "text-off-white before:border-mist before:bg-mist",
   active: "text-off-white before:border-cyan before:bg-cyan",
   next: "text-mist before:border-mist",
 };
 
-const manualSteps = flows.today.steps.length;
-const toRemoved = (progress: number) => stepsRemoved(progress, manualSteps);
-
 /*
  * One order, before and after. The switch changes it at any time. On large screens the demo also stays in place
  * while the visitor scrolls, and the manual steps leave one by one until the tool carries the order.
  */
-export function Workflow() {
+export function Workflow({ copy }: { copy: WorkflowCopy }) {
+  const { flows } = copy;
+  // today every step is done by hand; with the tool none is
+  const manualSteps = flows.today.steps.length;
   const trackRef = useRef<HTMLDivElement>(null);
-  const removed = useTrackProgress(trackRef, toRemoved);
+  const removed = useTrackProgress(trackRef, (progress) => stepsRemoved(progress, manualSteps));
   const [choice, setChoice] = useState<FlowKey>("today");
   // a press of the switch wins until the scroll it started has arrived
   const [pressed, setPressed] = useState(false);
@@ -79,14 +81,14 @@ export function Workflow() {
               id={`${groupId}-caption`}
               className="flex flex-wrap items-baseline gap-x-4 gap-y-2 font-display text-xl/[1.33] font-semibold"
             >
-              One phone order at a restaurant
-              <span className={cx(label, "leading-[1.3]")}>Example workflow</span>
+              {copy.caption}
+              <span className={cx(label, "leading-[1.3]")}>{copy.tag}</span>
             </figcaption>
 
             <div
               className="inline-flex rounded-sm border border-rule-dark bg-charcoal p-1"
               role="group"
-              aria-label="Compare workflows"
+              aria-label={copy.compare}
             >
               {flowOrder.map((key) => (
                 <button
@@ -109,7 +111,7 @@ export function Workflow() {
           >
             {flow.steps.map((step, i) => (
               <li
-                key={step.text}
+                key={step}
                 className={cx(
                   "relative grid animate-step-in grid-cols-[1.25rem_1fr] content-start gap-4 pb-7 [animation-delay:calc(var(--i)*70ms)] motion-reduce:animate-none lg:grid-cols-1 lg:gap-5 lg:pb-0",
                   connector.base,
@@ -120,7 +122,7 @@ export function Workflow() {
                 <span
                   className={cx(
                     "relative z-1 mx-[3px] mt-1 size-3.5 rounded-full transition-colors lg:m-0",
-                    step.manual && i >= gone ? "border-2 border-mist bg-charcoal" : "bg-lavender",
+                    !built && i >= gone ? "border-2 border-mist bg-charcoal" : "bg-lavender",
                   )}
                   aria-hidden="true"
                 />
@@ -130,7 +132,7 @@ export function Workflow() {
                     i < gone ? "text-mist line-through decoration-1" : "text-off-white",
                   )}
                 >
-                  {step.text}
+                  {step}
                 </span>
                 {/* the order moves along the finished strand by itself */}
                 {built && i < flow.steps.length - 1 && (
@@ -140,14 +142,14 @@ export function Workflow() {
                     </span>
                   </span>
                 )}
-                <span className="sr-only">{step.manual ? "(done by hand)" : "(automatic)"}</span>
+                <span className="sr-only">{built ? copy.automatic : copy.byHand}</span>
               </li>
             ))}
           </ol>
 
           <div className="mt-10 grid gap-8 border-t border-rule-dark pt-6 lg:mt-12 lg:grid-cols-[1fr_minmax(0,36rem)] lg:items-end">
             <div>
-              <p className={cx(label, "leading-[1.3]")}>Steps done by hand</p>
+              <p className={cx(label, "leading-[1.3]")}>{copy.counter.label}</p>
               <p className="mt-4 flex items-baseline gap-4 font-display font-bold text-off-white tabular-nums">
                 <span
                   key={manualCount}
@@ -156,12 +158,14 @@ export function Workflow() {
                   {manualCount}
                 </span>
                 <span className="font-mono text-base leading-none font-medium tracking-normal text-mist">
-                  of {flow.steps.length}
+                  {fill(copy.counter.total, { total: flow.steps.length })}
                 </span>
               </p>
               {/* announced after a press of the switch, not while scrolling */}
               <p className="sr-only" role="status">
-                {pressed || removed === null ? `${manualCount} of ${flow.steps.length} steps are done by hand` : ""}
+                {pressed || removed === null
+                  ? fill(copy.counter.announcement, { count: manualCount, total: flow.steps.length })
+                  : ""}
               </p>
             </div>
 
@@ -170,34 +174,34 @@ export function Workflow() {
               key={`ticket-${active}`}
               className="animate-step-in rounded-md bg-graphite px-6 pt-5 pb-6 font-mono text-sm/normal font-medium text-off-white tabular-nums motion-reduce:animate-none lg:min-h-56 lg:px-8 lg:pt-7 lg:pb-8 lg:text-base/normal"
               role="group"
-              aria-label="The order as the kitchen sees it"
+              aria-label={copy.ticket.label}
             >
               <div className="mb-3.5 flex justify-between gap-4 border-b border-dashed border-rule-input pb-3.5">
                 <span>{ticket.heading}</span>
-                <span className="text-xs tracking-[0.08em] text-mist uppercase">Sample</span>
+                <span className="text-xs tracking-[0.08em] text-mist uppercase">{copy.ticket.sample}</span>
               </div>
               <dl className="grid gap-3 [&_dt]:pt-0.5 [&_dt]:text-xs [&_dt]:tracking-[0.06em] [&_dt]:text-mist [&_dt]:uppercase [&>div]:grid [&>div]:grid-cols-[9ch_1fr] [&>div]:gap-3">
                 <div>
-                  <dt>Items</dt>
+                  <dt>{copy.ticket.items}</dt>
                   <dd>{ticket.items}</dd>
                 </div>
                 <div>
-                  <dt>Allergy</dt>
-                  <dd className={ticket.allergy.flagged ? "text-lavender" : undefined}>{ticket.allergy.text}</dd>
+                  <dt>{copy.ticket.allergy}</dt>
+                  <dd className={active === "today" ? "text-lavender" : undefined}>{ticket.allergy}</dd>
                 </div>
                 <div>
-                  <dt>Status</dt>
+                  <dt>{copy.ticket.status}</dt>
                   <dd>
-                    {ticket.status.kind === "timeline" ? (
+                    {active === "built" ? (
                       <ol className="grid gap-1.5">
-                        {ticket.status.events.map((event) => (
-                          <li key={event.text} className={cx(statusDot, statusDotState[event.state])}>
-                            {event.text}
+                        {ticketEventStates.map((state, i) => (
+                          <li key={state} className={cx(statusDot, statusDotState[state])}>
+                            {flows.built.ticket.status[i]}
                           </li>
                         ))}
                       </ol>
                     ) : (
-                      <span className="text-lavender">{ticket.status.text}</span>
+                      <span className="text-lavender">{flows.today.ticket.status}</span>
                     )}
                   </dd>
                 </div>
