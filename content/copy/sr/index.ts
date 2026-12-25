@@ -14,7 +14,7 @@ export const sr: SiteCopy = {
       pricing: "Cene",
       contact: "Započnite projekat",
     },
-    menu: { title: "Meni", close: "Zatvori" },
+    menu: { title: "Meni", close: "Zatvorite" },
     languages: "Jezik",
   },
   footer: {

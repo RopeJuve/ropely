@@ -128,7 +128,7 @@ export const home: SiteCopy["home"] = {
       title: "Sajtovi i landing stranice",
       everyWebsite: [
         { emphasis: "Svaki sajt obuhvata" },
-        " prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga izmena.",
+        " prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga primedbi i izmena.",
       ],
       from: "Od",
       packages: {
@@ -193,7 +193,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Šta je uključeno u paket za sajt?",
         answer:
-          "Dizajn i izrada, prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga izmena. Tekstove i slike dostavljate Vi, osim ako u ponudi piše drugačije. Za dodatne stranice ili funkcije van dogovorenog obima dobijate posebnu ponudu.",
+          "Dizajn i izrada, prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga primedbi i izmena. Tekstove i slike dostavljate Vi, osim ako u ponudi piše drugačije. Za dodatne stranice ili funkcije van dogovorenog obima dobijate posebnu ponudu.",
       },
       {
         question: "Ko plaća hosting i domen?",
