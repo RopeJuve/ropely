@@ -1,0 +1,140 @@
+{
+  "url": "http://127.0.0.1:4400/",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "softwareGpu": true,
+  "errors": [],
+  "failed": [],
+  "desktop": {
+    "loadMs": 244,
+    "loaderMs": null,
+    "settledMs": 2488,
+    "vitals": {
+      "lcpMs": 208,
+      "lcpElement": "h1#hero-title.max-w-[13ch]",
+      "cls": 0
+    },
+    "height": 8992,
+    "overflowX": false,
+    "offenders": [],
+    "h1": ["Websites, shops and the software behind them."],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "Ropely: websites, shops and custom software from Wiesbaden",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    },
+    "nav": {
+      "href": "/products/plate-vista",
+      "scrollYAfter": 0,
+      "title": "Plate Vista: restaurant ordering by Ropely"
+    },
+    "idleMotion": false,
+    "idleAt": null
+  },
+  "mobile": {
+    "throttled": true,
+    "loadMs": 1988,
+    "loaderMs": null,
+    "settledMs": 4105,
+    "vitals": {
+      "lcpMs": 1144,
+      "lcpElement": "p.mt-6",
+      "cls": 0
+    },
+    "height": 11634,
+    "overflowX": false,
+    "offenders": [],
+    "h1": ["Websites, shops and the software behind them."],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "Ropely: websites, shops and custom software from Wiesbaden",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 61,
+      "worstFrameMs": 17
+    }
+  },
+  "files": [
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-00-firstpaint.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-01-hero.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-02-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-03-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-04-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-05-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-06-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-07-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-90-transition-a.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-90-transition-b.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-90-transition-c.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-91-after-nav.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/d-92-back.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/k-01-focus.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/k-02-focus.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/k-03-focus.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/k-04-focus.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/h-01-rest.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/h-01-hover.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/m-01-hero.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/m-02-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/m-03-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/m-04-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/m-05-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/m-06-scroll.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/r-01-hero.png",
+    "/home/user/ropely/.jury/127.0.0.1-4400/shots/home/r-02-mid.png"
+  ],
+  "notes": [
+    "WebGL ran on a software GPU (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)), so FPS and WebGL effects understate a real device: treat FPS as a floor",
+    "mobile runs at 4x CPU slowdown on slow 4G: mobile.vitals and mobile.scrollFps are the numbers that count",
+    "loadMs: ms from navigation to the load event, null if it had not fired after 30 s (desktop) or 60 s (phone); a heavy page takes long, while visitors see content at vitals.lcpMs. loaderMs: ms until the #loader ended, null when the page has none",
+    "settledMs: ms from navigation by which the first screen stopped changing, never before the fixed wait. null: still changing at the cap, either a long intro or continuous motion (a live shader, video); d-01-hero / m-01-hero tell which. reduced.moving: the screen was still changing 1.5 s after load with reduced motion on"
+  ],
+  "keyboard": {
+    "stops": [
+      "a \"Skip to content\"",
+      "a \"ropely\"",
+      "a \"Services\"",
+      "a \"Software\"",
+      "a \"How we work\"",
+      "a \"Pricing\"",
+      "a \"Start a project\"",
+      "a \"Start a project\"",
+      "a \"Explore services\"",
+      "button \"Today\"",
+      "button \"With your own tool\"",
+      "a \"See how Plate Vista works\""
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": [],
+    "invisibleFocus": ["button \"Today\""],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "a \"Explore services\"",
+        "interactive": true,
+        "primary": true,
+        "react": "none",
+        "changed": []
+      }
+    ],
+    "noHoverChange": ["h-01 a \"Explore services\""],
+    "colorOnly": [],
+    "covered": [],
+    "skipped": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 0,
+    "moving": false
+  },
+  "a11y": {
+    "violations": [],
+    "serious": 0,
+    "contrastNeedsReview": 6
+  }
+}

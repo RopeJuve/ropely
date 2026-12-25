@@ -1,0 +1,13 @@
+WARN  /                             meta description is 172 chars (aim 50-160)
+WARN  /                             no canonical link
+WARN  /                             missing og:image
+WARN  /                             sentence repeated 2x: "Domain renewals, paid tools and exceptional usage may be billed separa"
+WARN  /products/plate-vista         no canonical link
+WARN  /products/plate-vista         missing og:image
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+WARN  site                          no valid JSON-LD on any page (Person, Organization or WebSite)
+
+2 pages crawled from http://127.0.0.1:4400/
+heaviest page /products/plate-vista: ~551 KB | html 9 | JS 179 (gz) | CSS 10 (gz) | fonts 105 | images 248
+0 FAIL, 9 WARN
