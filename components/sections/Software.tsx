@@ -66,8 +66,8 @@ export function Software() {
                     {...product.preview}
                     alt=""
                     tone="dark"
-                    className="transition-[scale] duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
-                    sizes="(min-width: 77.5rem) 44rem, (min-width: 56.25rem) 55vw, 100vw"
+                    className="transition-[scale] duration-500 group-hover:scale-[1.02] motion-reduce:transition-none max-md:aspect-[4/5] max-md:object-cover max-md:object-left-top"
+                    sizes="(min-width: 77.5rem) 44rem, (min-width: 56.25rem) 55vw, (min-width: 45rem) 100vw, 200vw"
                   />
                 </ViewTransition>
               </div>

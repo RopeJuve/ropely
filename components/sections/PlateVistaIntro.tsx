@@ -55,9 +55,13 @@ export function PlateVistaIntro() {
         </div>
 
         <figure className="mt-[clamp(3rem,6vw,5rem)]">
-          {/* pairs with the product card on the home page */}
+          {/* phones show the board's first two columns, large enough to read; pairs with the product card on the home page */}
           <ViewTransition name="capture-/products/plate-vista" share="capture" default="none">
-            <ScreenCapture {...plateVistaShots.boardRail} sizes="(min-width: 77.5rem) 77.5rem, 100vw" />
+            <ScreenCapture
+              {...plateVistaShots.boardRail}
+              className="max-md:aspect-[4/5] max-md:object-cover max-md:object-left-top"
+              sizes="(min-width: 77.5rem) 77.5rem, (min-width: 45rem) 100vw, 200vw"
+            />
           </ViewTransition>
           <figcaption className="mt-3 text-[0.9375rem] text-slate">
             The staff order board. All screens on this page come from Plate Vista and show sample data.
