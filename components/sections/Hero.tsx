@@ -14,8 +14,8 @@ export function Hero() {
       <Monogram
         animated
         className={cx(
-          "absolute top-[calc(var(--nav-h)+1rem)] -right-37.5 z-0 h-117.5 w-auto",
-          "max-xs:-right-27.5 max-xs:h-85 md:-right-42.5 md:h-140",
+          "absolute top-[calc(var(--nav-h)+1rem)] -right-20 z-0 h-90 w-auto",
+          "max-xs:-right-14 max-xs:h-63 md:-right-18 md:h-108",
           "desk:top-auto desk:right-[-3vw] desk:bottom-8 desk:h-[var(--r-h)]",
         )}
       />
