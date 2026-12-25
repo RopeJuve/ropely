@@ -2,10 +2,14 @@ import Link from "next/link";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import type { SiteCopy } from "@/content/copy/types";
+import type { SiteLanguage } from "@/content/languages";
 import { navigationHrefs } from "@/content/navigation";
+import { addressIn } from "@/lib/address";
+
+type PlateVistaCloseProps = { copy: SiteCopy["plateVista"]["close"]; language: SiteLanguage };
 
 /* The close: one action, on the same charcoal band as the home page's contact section */
-export function PlateVistaClose({ copy }: { copy: SiteCopy["plateVista"]["close"] }) {
+export function PlateVistaClose({ copy, language }: PlateVistaCloseProps) {
   return (
     <section className="dark seam bg-charcoal pb-section text-off-white seam-right" aria-labelledby="close-title">
       <div className="container-page lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-6">
@@ -17,7 +21,7 @@ export function PlateVistaClose({ copy }: { copy: SiteCopy["plateVista"]["close"
         </h2>
         <div className="mt-6 join-in join-from-below lg:col-start-8 lg:col-end-[-1] lg:mt-0">
           <p className="max-w-[40ch] text-lg/[1.55] text-mist">{copy.intro}</p>
-          <Link href={navigationHrefs.contact} className="mt-8 btn">
+          <Link href={addressIn(language, navigationHrefs.contact)} className="mt-8 btn">
             {copy.action}
             <ArrowIcon />
           </Link>

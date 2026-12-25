@@ -7,10 +7,14 @@ import { ScreenCapture } from "@/components/ui/ScreenCapture";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Workflow } from "@/components/Workflow";
 import type { SiteCopy } from "@/content/copy/types";
+import type { SiteLanguage } from "@/content/languages";
 import { products } from "@/content/products";
+import { addressIn } from "@/lib/address";
+
+type SoftwareProps = { copy: SiteCopy["home"]["software"]; language: SiteLanguage };
 
 /* Positioning: software, demonstrated, then the products we run ourselves */
-export function Software({ copy }: { copy: SiteCopy["home"]["software"] }) {
+export function Software({ copy, language }: SoftwareProps) {
   return (
     <section
       id="software"
@@ -51,7 +55,7 @@ export function Software({ copy }: { copy: SiteCopy["home"]["software"] }) {
                 <p className="mt-4 max-w-[36ch] text-mist">{copy.products.items[product.key].pitch}</p>
                 {/* the link's ::after covers the whole card, so the card is one target with one accessible name */}
                 <Link
-                  href={product.href}
+                  href={addressIn(language, product.href)}
                   className="mt-8 text-link gap-3 self-start after:absolute after:inset-0 lg:mt-auto lg:pt-8"
                 >
                   {copy.products.items[product.key].action}

@@ -5,16 +5,19 @@ import { ViewTransition } from "react";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { ScreenCapture } from "@/components/ui/ScreenCapture";
 import type { SiteCopy } from "@/content/copy/types";
+import type { SiteLanguage } from "@/content/languages";
 import { navigationHrefs } from "@/content/navigation";
 import { plateVista } from "@/content/products";
+import { addressIn } from "@/lib/address";
 
 type PlateVistaIntroProps = {
   copy: SiteCopy["plateVista"]["intro"];
   screens: SiteCopy["plateVista"]["screens"];
+  language: SiteLanguage;
 };
 
 /* The product's opening: what it is, who it connects, and the board it is built around */
-export function PlateVistaIntro({ copy, screens }: PlateVistaIntroProps) {
+export function PlateVistaIntro({ copy, screens, language }: PlateVistaIntroProps) {
   return (
     <section
       id="top"
@@ -40,7 +43,7 @@ export function PlateVistaIntro({ copy, screens }: PlateVistaIntroProps) {
               {copy.intro}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href={navigationHrefs.contact} className="btn">
+              <Link href={addressIn(language, navigationHrefs.contact)} className="btn">
                 {copy.primaryAction}
                 <ArrowIcon />
               </Link>

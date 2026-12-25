@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { layoutLanguage } from "@/app/pageLanguage";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Monogram } from "@/components/ui/Monogram";
 import { siteCopy } from "@/content/copy";
 import { plateVista } from "@/content/products";
+import { addressIn } from "@/lib/address";
 import { cx } from "@/lib/cx";
 
-const copy = siteCopy.en;
-const { notFound } = copy;
-
-export const metadata: Metadata = notFound.meta;
+export async function generateMetadata(): Promise<Metadata> {
+  return siteCopy[await layoutLanguage()].notFound.meta;
+}
 
 /* The 404: the hero's composition, with the ways back */
-export default function NotFound() {
+export default async function NotFound() {
+  const language = await layoutLanguage();
+  const copy = siteCopy[language];
+  const { notFound } = copy;
   return (
     <div className="overflow-x-clip">
       <a
@@ -24,7 +28,7 @@ export default function NotFound() {
       >
         {copy.skipLink}
       </a>
-      <SiteHeader copy={copy.header} />
+      <SiteHeader copy={copy.header} language={language} />
       <main id="main">
         <section
           className="relative z-1 flex min-h-[var(--hero-h)] flex-col pt-[var(--nav-h)] hero-geometry"
@@ -50,11 +54,11 @@ export default function NotFound() {
                 {notFound.intro}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <Link href="/" className="btn">
+                <Link href={addressIn(language, "/")} className="btn">
                   {notFound.homeAction}
                   <ArrowIcon />
                 </Link>
-                <Link href={plateVista.href} className="text-link">
+                <Link href={addressIn(language, plateVista.href)} className="text-link">
                   {notFound.productAction}
                 </Link>
               </div>

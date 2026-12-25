@@ -1,3 +1,4 @@
+import { pageLanguage } from "@/app/pageLanguage";
 import { Audience } from "@/components/sections/Audience";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
@@ -10,12 +11,11 @@ import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Software } from "@/components/sections/Software";
 import { siteCopy } from "@/content/copy";
 
-const language = "en";
-const copy = siteCopy[language];
-const { home } = copy;
-
 /* The home page only composes sections; each section owns its layout and is given its part of the copy. */
-export default function Home() {
+export default async function Home() {
+  const language = await pageLanguage();
+  const copy = siteCopy[language];
+  const { home } = copy;
   return (
     <div className="overflow-x-clip">
       <a
@@ -24,11 +24,11 @@ export default function Home() {
       >
         {copy.skipLink}
       </a>
-      <SiteHeader copy={copy.header} />
+      <SiteHeader copy={copy.header} language={language} />
       <main id="main">
         <Hero copy={home.hero} />
         <Services copy={home.services} />
-        <Software copy={home.software} />
+        <Software copy={home.software} language={language} />
         <Audience copy={home.audience} />
         <Process copy={home.process} />
         <Pricing copy={home.pricing} language={language} />

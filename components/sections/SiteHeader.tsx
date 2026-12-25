@@ -4,16 +4,27 @@ import { HeaderFrame } from "@/components/HeaderFrame";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Logo } from "@/components/ui/Logo";
 import type { HeaderCopy } from "@/content/copy/types";
+import type { SiteLanguage } from "@/content/languages";
 import { mainNavigationKeys, navigationHrefs, type NavItem, type NavKey } from "@/content/navigation";
+import { addressIn } from "@/lib/address";
 
-export function SiteHeader({ copy }: { copy: HeaderCopy }) {
-  const toItem = (key: NavKey): NavItem => ({ href: navigationHrefs[key], label: copy.links[key] });
+type SiteHeaderProps = { copy: HeaderCopy; language: SiteLanguage };
+
+export function SiteHeader({ copy, language }: SiteHeaderProps) {
+  const toItem = (key: NavKey): NavItem => ({
+    href: addressIn(language, navigationHrefs[key]),
+    label: copy.links[key],
+  });
   const mainItems = mainNavigationKeys.map(toItem);
   const primaryAction = toItem("contact");
   return (
     <HeaderFrame>
       <div className="container-page flex h-[var(--nav-h)] items-center gap-5 md:gap-10">
-        <Link href="/#top" className="group inline-flex min-h-11 items-center no-underline" aria-label={copy.home}>
+        <Link
+          href={addressIn(language, "/#top")}
+          className="group inline-flex min-h-11 items-center no-underline"
+          aria-label={copy.home}
+        >
           <Logo />
         </Link>
         <nav aria-label={copy.navigation} className="ml-auto hidden gap-8 lg:flex">

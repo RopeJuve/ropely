@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, JetBrains_Mono, Sora } from "next/font/google";
 
+import { layoutLanguage } from "@/app/pageLanguage";
 import { siteCopy } from "@/content/copy";
-import { shareLocales, type SiteLanguage } from "@/content/languages";
+import { shareLocales } from "@/content/languages";
 import { cx } from "@/lib/cx";
+import { isApproved, publishedLanguages } from "@/lib/languages";
 import { site } from "@/lib/site";
 
-import "./globals.css";
+import "@/app/globals.css";
 
 const sora = Sora({
   subsets: ["latin", "latin-ext"],
@@ -29,25 +31,34 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const language: SiteLanguage = "en";
-const { meta } = siteCopy[language].home;
+/** every published language's pages are made while building; next.config.ts gives German its address */
+export function generateStaticParams() {
+  return publishedLanguages.map((language) => ({ language }));
+}
 
-export const metadata: Metadata = {
-  title: meta.title,
-  description: meta.description,
-  openGraph: {
-    title: meta.shareTitle,
-    description: meta.shareDescription,
-    type: "website",
-    locale: shareLocales[language],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const language = await layoutLanguage();
+  const { meta } = siteCopy[language].home;
+  return {
+    title: meta.title,
+    description: meta.description,
+    openGraph: {
+      title: meta.shareTitle,
+      description: meta.shareDescription,
+      type: "website",
+      locale: shareLocales[language],
+    },
+    // a draft can be read by whoever has its address, but it isn't offered to search engines
+    robots: isApproved(language) ? undefined : { index: false },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: site.themeColor,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: LayoutProps<"/[language]">) {
+  const language = await layoutLanguage();
   return (
     <html
       lang={language}
