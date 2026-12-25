@@ -1,5 +1,16 @@
-/** the languages the site is published in; see GLOSSARY.md, "Site language" */
-export type SiteLanguage = "de" | "en" | "mk" | "sr";
+/** the languages the site is published in, in the order they are listed; see GLOSSARY.md, "Site language" */
+export const siteLanguages = ["de", "en", "mk", "sr"] as const;
+
+export type SiteLanguage = (typeof siteLanguages)[number];
+
+/** served at addresses without a language prefix, and always published (docs/adr/0001) */
+export const defaultLanguage = "de" satisfies SiteLanguage;
+
+/**
+ * The languages whose translation a fluent person has read and accepted; see GLOSSARY.md, "Approved translation".
+ * Approving a language is adding it here, in a change of its own.
+ */
+export const approvedLanguages: readonly SiteLanguage[] = ["en"];
 
 /** the locale named in link previews, where Open Graph expects language and region */
 export const shareLocales: Record<SiteLanguage, string> = {
