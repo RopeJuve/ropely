@@ -52,7 +52,7 @@ export function Hero({ copy }: { copy: SiteCopy["home"]["hero"] }) {
           aria-label={copy.outcomesLabel}
           className={cx(
             "grid grid-cols-[repeat(3,auto)] justify-start gap-x-4 gap-y-2 border-t border-charcoal pt-4",
-            "font-display text-[0.9375rem]/[1.3] font-semibold tracking-[-0.01em] whitespace-nowrap",
+            "font-display text-[0.9375rem]/[1.3] font-semibold tracking-[-0.01em]",
             "max-xs:grid-cols-1 desk:max-w-[min(var(--copy-w),35rem)] desk:justify-between desk:text-base",
           )}
         >
