@@ -135,7 +135,7 @@ export function Workflow() {
                 {/* the order moves along the finished strand by itself */}
                 {built && i < flow.steps.length - 1 && (
                   <span className="absolute top-0 left-3.5 hidden h-3.5 w-full lg:block" aria-hidden="true">
-                    <span className="absolute inset-0 animate-carry motion-reduce:hidden">
+                    <span className="absolute inset-0 carry motion-reduce:hidden">
                       <span className="absolute top-0.75 left-0 size-2 rounded-full bg-off-white" />
                     </span>
                   </span>
@@ -151,7 +151,7 @@ export function Workflow() {
               <p className="mt-4 flex items-baseline gap-4 font-display font-bold text-off-white tabular-nums">
                 <span
                   key={manualCount}
-                  className="animate-tick text-[clamp(7rem,4rem+13vw,14rem)] leading-[0.78] tracking-[-0.06em] motion-reduce:animate-none"
+                  className="animate-tick text-[clamp(7rem,min(4rem+13vw,30svh),17rem)] leading-[0.78] tracking-[-0.06em] motion-reduce:animate-none"
                 >
                   {manualCount}
                 </span>

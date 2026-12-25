@@ -12,7 +12,7 @@ type LogoProps = {
 export function Logo({ size = "default", className }: LogoProps) {
   return (
     <span className={cx("inline-flex items-center gap-2.5", className)} role="img" aria-label={site.name}>
-      <Monogram className={cx("w-auto", size === "small" ? "h-6" : "h-7")} />
+      <Monogram className={cx("w-auto rejoin", size === "small" ? "h-6" : "h-7")} />
       <span className="font-display text-2xl leading-none font-bold tracking-[-0.03em]" aria-hidden="true">
         ropely
       </span>

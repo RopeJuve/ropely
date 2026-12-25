@@ -33,7 +33,7 @@ export function Services() {
                 </svg>
               </span>
               <span
-                className="absolute top-1.5 left-0 z-1 size-4 knot rounded-full border-2 border-charcoal bg-off-white md:top-3 lg:top-4"
+                className="absolute top-1.5 left-0 z-1 size-4 knot rounded-full border-2 border-charcoal bg-charcoal md:top-3 lg:top-4"
                 aria-hidden="true"
               />
               <div className="grid join-in gap-x-10 gap-y-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">

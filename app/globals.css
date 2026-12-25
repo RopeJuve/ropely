@@ -40,7 +40,8 @@
   --animate-join-stem: join-stem 1100ms var(--ease-out-expo) 200ms both;
 
   --animate-tick: tick 420ms var(--ease-out-expo) both;
-  --animate-carry: carry 2600ms var(--ease-out-expo) calc(var(--i) * 650ms) infinite;
+  /* words that wait until the travelling capture has passed them */
+  --animate-after-capture: after-capture 400ms var(--ease-out-expo) 300ms both;
 
   /* a figure settles down the R's diagonal when its value changes */
   @keyframes tick {
@@ -49,21 +50,8 @@
       translate: -0.18em -0.16em;
     }
   }
-  /* an order travelling along the finished strand */
-  @keyframes carry {
-    0%,
-    60% {
-      translate: 0;
-      opacity: 0;
-    }
-    65% {
-      opacity: 1;
-    }
-    95% {
-      opacity: 1;
-    }
-    100% {
-      translate: 100%;
+  @keyframes after-capture {
+    from {
       opacity: 0;
     }
   }
@@ -325,7 +313,8 @@
 @keyframes join-in {
   from {
     opacity: 0;
-    translate: calc(var(--join, -1) * 3.5rem) calc(var(--join, -1) * 3.16rem);
+    /* shorter on phones, where the pieces are stacked and would cross */
+    translate: calc(var(--join, -1) * clamp(1rem, 5vw, 3.5rem)) calc(var(--join, -1) * clamp(0.9rem, 4.5vw, 3.16rem));
   }
 }
 
@@ -521,6 +510,58 @@
   }
 }
 
+/* the lockup's strokes join again while its link is hovered */
+@utility rejoin {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(.group):hover & path:nth-child(1) {
+      animation: join-bowl-small 500ms var(--ease-out-expo);
+    }
+    :where(.group):hover & path:nth-child(2) {
+      animation: join-diagonal-small 500ms var(--ease-out-expo);
+    }
+    :where(.group):hover & path:nth-child(3) {
+      animation: join-stem-small 500ms var(--ease-out-expo);
+    }
+  }
+}
+@keyframes join-bowl-small {
+  from {
+    translate: 14% -12%;
+  }
+}
+@keyframes join-diagonal-small {
+  from {
+    translate: 4% 4%;
+  }
+}
+@keyframes join-stem-small {
+  from {
+    translate: -40% 20%;
+  }
+}
+
+/* an order travelling along the finished strand, one stretch after the other; a utility because it reads --i */
+@utility carry {
+  animation: carry 3900ms linear calc(var(--i) * 1300ms) infinite both;
+}
+@keyframes carry {
+  from {
+    translate: 0;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  33%,
+  to {
+    translate: 100%;
+    opacity: 0;
+  }
+}
+
 /* The workflow demo stays on screen while the visitor scrolls the six manual steps away (large screens only) */
 @utility workflow-track {
   @media (min-width: 56.25rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
@@ -542,14 +583,6 @@
 ::view-transition-group(.capture) {
   animation-duration: 600ms;
   animation-timing-function: var(--ease-out-expo);
-}
-/* the new page's words wait until the capture has passed them */
-::view-transition-old(root) {
-  animation-duration: 160ms;
-}
-::view-transition-new(root) {
-  animation-duration: 300ms;
-  animation-delay: 200ms;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

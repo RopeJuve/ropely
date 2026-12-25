@@ -25,7 +25,7 @@ export function Process() {
           {processSteps.map((step, i) => (
             <li key={step.name} className="group relative" style={cssVars({ "--i": i })}>
               <span
-                className="absolute top-1 -left-10 size-4 knot rounded-full border-2 border-charcoal bg-off-white group-last:bg-charcoal lg:-top-12 lg:left-0 lg:[animation-range:cover_calc(20%+var(--i)*10%)_cover_calc(23%+var(--i)*10%)] lg:[animation-timeline:--strand]"
+                className="absolute top-1 -left-10 size-4 knot rounded-full border-2 border-charcoal bg-charcoal lg:-top-12 lg:left-0 lg:[animation-range:cover_calc(20%+var(--i)*10%)_cover_calc(23%+var(--i)*10%)] lg:[animation-timeline:--strand]"
                 aria-hidden="true"
               />
               <h3 className="mb-2.5 text-2xl/[1.25] tracking-[-0.02em]">{step.name}</h3>
