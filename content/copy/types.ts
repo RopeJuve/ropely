@@ -49,6 +49,8 @@ export type HeaderCopy = {
   navigation: string;
   links: Record<NavKey, string>;
   menu: MenuCopy;
+  /** what the language switcher is for: its accessible name in the header and the menu */
+  languages: string;
 };
 
 export type EnquiryCopy = {

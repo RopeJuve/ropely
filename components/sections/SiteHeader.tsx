@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 import { HeaderFrame } from "@/components/HeaderFrame";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Logo } from "@/components/ui/Logo";
 import type { HeaderCopy } from "@/content/copy/types";
 import type { SiteLanguage } from "@/content/languages";
 import { mainNavigationKeys, navigationHrefs, type NavItem, type NavKey } from "@/content/navigation";
 import { addressIn } from "@/lib/address";
+import { publishedLanguages } from "@/lib/languages";
 
 type SiteHeaderProps = { copy: HeaderCopy; language: SiteLanguage };
 
@@ -37,7 +39,15 @@ export function SiteHeader({ copy, language }: SiteHeaderProps) {
         <Link href={primaryAction.href} className="ml-auto text-link text-[0.9375rem] lg:ml-4">
           {primaryAction.label}
         </Link>
-        <MobileMenu copy={copy.menu} navigationLabel={copy.navigation} items={[...mainItems, primaryAction]} />
+        <LanguageSwitcher label={copy.languages} language={language} languages={publishedLanguages} />
+        <MobileMenu
+          copy={copy.menu}
+          navigationLabel={copy.navigation}
+          items={[...mainItems, primaryAction]}
+          languageLabel={copy.languages}
+          language={language}
+          languages={publishedLanguages}
+        />
       </div>
     </HeaderFrame>
   );

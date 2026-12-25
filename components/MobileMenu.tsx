@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useId, useRef } from "react";
 
+import { LanguageList } from "@/components/LanguageList";
 import { Monogram } from "@/components/ui/Monogram";
 import type { MenuCopy } from "@/content/copy/types";
+import type { SiteLanguage } from "@/content/languages";
 import type { NavItem } from "@/content/navigation";
+import { useSection } from "@/hooks/useSection";
 import { cssVars } from "@/lib/cssVars";
 
 type MobileMenuProps = {
@@ -13,12 +16,23 @@ type MobileMenuProps = {
   /** the accessible name of the list of links */
   navigationLabel: string;
   items: readonly NavItem[];
+  /** the accessible name of the list of languages */
+  languageLabel: string;
+  /** the language of this page */
+  language: SiteLanguage;
+  /** the languages to list */
+  languages: readonly SiteLanguage[];
 };
 
 /** the sections as a full-screen menu below lg; a native dialog, so focus, Escape and the page behind are handled */
-export function MobileMenu({ copy, navigationLabel, items }: MobileMenuProps) {
+export function MobileMenu({ copy, navigationLabel, items, languageLabel, language, languages }: MobileMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const { section, readSection } = useSection();
+  const open = () => {
+    readSection();
+    dialogRef.current?.showModal();
+  };
   const close = () => dialogRef.current?.close();
 
   return (
@@ -27,7 +41,7 @@ export function MobileMenu({ copy, navigationLabel, items }: MobileMenuProps) {
         type="button"
         className="-mr-3 inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-semibold lg:hidden"
         aria-haspopup="dialog"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={open}
       >
         {copy.title}
       </button>
@@ -67,6 +81,9 @@ export function MobileMenu({ copy, navigationLabel, items }: MobileMenuProps) {
                 </li>
               ))}
             </ul>
+          </nav>
+          <nav aria-label={languageLabel} className="relative z-1 mt-6">
+            <LanguageList current={language} languages={languages} section={section} layout="row" onPick={close} />
           </nav>
           <Monogram className="absolute -right-24 -bottom-16 h-72 w-auto" />
         </div>

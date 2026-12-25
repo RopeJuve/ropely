@@ -19,3 +19,11 @@ export const shareLocales: Record<SiteLanguage, string> = {
   mk: "mk_MK",
   sr: "sr_RS",
 };
+
+/** each language's name in that language, which is how the switcher lists it on every page */
+export const languageNames: Record<SiteLanguage, string> = {
+  de: "Deutsch",
+  en: "English",
+  mk: "Македонски",
+  sr: "Srpski",
+};
