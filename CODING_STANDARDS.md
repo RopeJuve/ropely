@@ -107,7 +107,7 @@ content/                typed facts that are the same in every language, no JSX 
   copy/types.ts         the shape every language's copy has (SiteCopy)
   copy/<language>/      one language's copy: index, home, enquiry, workflow, plateVista
 lib/                    pure TypeScript: logic and helpers, no React (enquiry, price, fill, address, searchLinks, site, cx, cssVars)
-hooks/                  custom React hooks (useSection)
+hooks/                  custom React hooks (useSection, useTrackProgress)
 site-check/             checks of the built site, run by `npm run check:site`
 ```
 
