@@ -12,6 +12,14 @@ export const defaultLanguage = "de" satisfies SiteLanguage;
  */
 export const approvedLanguages: readonly SiteLanguage[] = ["en"];
 
+/** how a language is named to browsers and search engines, in `lang` and `hreflang`; Serbian names its script */
+export const languageTags = {
+  de: "de",
+  en: "en",
+  mk: "mk",
+  sr: "sr-Latn",
+} as const satisfies Record<SiteLanguage, string>;
+
 /** the locale named in link previews, where Open Graph expects language and region */
 export const shareLocales: Record<SiteLanguage, string> = {
   de: "de_DE",

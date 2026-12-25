@@ -3,7 +3,7 @@ import { Instrument_Sans, JetBrains_Mono, Sora } from "next/font/google";
 
 import { layoutLanguage } from "@/app/pageLanguage";
 import { siteCopy } from "@/content/copy";
-import { shareLocales } from "@/content/languages";
+import { languageTags, shareLocales } from "@/content/languages";
 import { cx } from "@/lib/cx";
 import { isApproved, publishedLanguages } from "@/lib/languages";
 import { site } from "@/lib/site";
@@ -39,7 +39,9 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const language = await layoutLanguage();
   const { meta } = siteCopy[language].home;
+  // the addresses of a page and its versions are the page's own (lib/searchLinks.ts): the 404 inherits what is set here
   return {
+    metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
     openGraph: {
@@ -61,7 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[language]"
   const language = await layoutLanguage();
   return (
     <html
-      lang={language}
+      lang={languageTags[language]}
       className={cx(sora.variable, instrument.variable, jetbrains.variable)}
       // page changes start at the top at once; smooth scrolling stays for links within a page
       data-scroll-behavior="smooth"

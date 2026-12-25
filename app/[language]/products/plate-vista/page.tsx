@@ -8,6 +8,8 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { siteCopy } from "@/content/copy";
 import { shareLocales } from "@/content/languages";
+import { plateVista as product } from "@/content/products";
+import { searchLinks } from "@/lib/searchLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const language = await pageLanguage();
@@ -15,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
+    alternates: searchLinks(language, product.href),
     openGraph: { title, description, type: "website", locale: shareLocales[language] },
   };
 }
