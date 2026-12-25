@@ -27,6 +27,6 @@ export const questions: readonly Question[] = [
   {
     question: "What happens after launch?",
     answer:
-      "Ongoing care is optional and separate from building the site. A care plan can cover monitoring, maintenance, backups where supported, small defined content updates and support, and is quoted to match your site. Domain renewals, paid tools and exceptional usage may be billed separately.",
+      "Ongoing care is optional and separate from building the site. A care plan can cover monitoring, maintenance, backups where supported, small defined content updates and support, and is quoted to match your site.",
   },
 ];
