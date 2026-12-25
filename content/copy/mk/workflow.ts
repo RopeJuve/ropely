@@ -39,8 +39,8 @@ export const workflow: WorkflowCopy = {
       },
     },
   },
-  byHand: "(рачно)",
-  automatic: "(автоматски)",
+  byHand: ", рачно",
+  automatic: ", автоматски",
   counter: {
     label: "Рачни чекори",
     total: "од {total}",
