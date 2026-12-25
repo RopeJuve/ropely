@@ -10,7 +10,7 @@ export const defaultLanguage = "de" satisfies SiteLanguage;
  * The languages whose translation a fluent person has read and accepted; see GLOSSARY.md, "Approved translation".
  * Approving a language is adding it here, in a change of its own.
  */
-export const approvedLanguages: readonly SiteLanguage[] = ["en"];
+export const approvedLanguages: readonly SiteLanguage[] = ["de", "en", "mk", "sr"];
 
 /** how a language is named to browsers and search engines, in `lang` and `hreflang`; Serbian names its script */
 export const languageTags = {
