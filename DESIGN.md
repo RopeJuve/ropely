@@ -297,7 +297,7 @@ The R monogram is the system's one expressive silhouette: three flat-filled stro
 
 ### Buttons
 Solid and calm; one per view.
-- **Shape:** gently curved (6px), 56px tall, 28px side padding, 12px gap to a 18px stroked arrow.
+- **Shape:** gently curved (6px), 56px tall, 28px side padding, 12px gap to a 18px stroked arrow. A label wider than its place wraps to a second line and the button grows; it is never cut off.
 - **Primary:** violet fill, white label, Instrument Sans 600 at 17px. Used for "Tell us about your project" and "Send enquiry", on both light and dark grounds.
 - **Hover / Focus:** Violet Press slides across from the bottom left behind an edge at the R's angle (450ms ease-out-expo) and the arrow nudges 3px right; active presses down 1px; disabled drops to 60% opacity. Focus is the global 2px ring (violet on light, lavender on dark) at 3px offset.
 - **Text link (secondary action):** charcoal text, 17px/600, 2px underline at 6px offset, 44px minimum target; on hover the underline is redrawn from the left. Pairs with the primary button with a 32px gap.

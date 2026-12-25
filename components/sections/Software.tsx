@@ -10,6 +10,13 @@ import type { SiteCopy } from "@/content/copy/types";
 import type { SiteLanguage } from "@/content/languages";
 import { plateVistaShots, products } from "@/content/products";
 import { addressIn } from "@/lib/address";
+import { cx } from "@/lib/cx";
+
+/* on the smallest phones a long label wraps, with its underline below the last line */
+const wrappingLink = cx(
+  "max-xs:-mr-3 max-xs:py-[calc((2.75rem-1lh)/2)] max-xs:whitespace-normal",
+  "max-xs:bg-[position:0_calc(100%+0.05em+1px)]",
+);
 
 type SoftwareProps = { copy: SiteCopy["home"]["software"]; language: SiteLanguage };
 
@@ -45,7 +52,7 @@ export function Software({ copy, language }: SoftwareProps) {
           {products.map((product) => (
             <li
               key={product.href}
-              className="group relative grid overflow-clip rounded-md border border-rule-dark transition-colors hover:border-mist lg:grid-cols-12"
+              className="group relative grid overflow-clip rounded-md border border-rule-dark transition-colors hover:border-mist max-lg:grid-cols-1 lg:grid-cols-12"
             >
               <div className="flex flex-col p-6 md:p-8 lg:col-span-5 lg:p-10">
                 <div className="flex items-center gap-3">
@@ -56,7 +63,10 @@ export function Software({ copy, language }: SoftwareProps) {
                 {/* the link's ::after covers the whole card, so the card is one target with one accessible name */}
                 <Link
                   href={addressIn(language, product.href)}
-                  className="mt-8 text-link gap-3 self-start after:absolute after:inset-0 lg:mt-auto lg:pt-8"
+                  className={cx(
+                    "mt-8 text-link gap-3 self-start after:absolute after:inset-0 lg:mt-auto lg:pt-8",
+                    wrappingLink,
+                  )}
                 >
                   {copy.products.items[product.key].action}
                   <ArrowIcon />

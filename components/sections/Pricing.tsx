@@ -63,10 +63,13 @@ export function Pricing({ copy, language }: PricingProps) {
               </p>
             ))}
           </div>
-          <a href={enquiryPaths.website.hash} className="btn justify-self-start lg:col-start-9 lg:col-end-[-1]">
-            {websites.action}
-            <ArrowIcon />
-          </a>
+          {/* starts at the ninth column like the lists above; a longer label takes room from the eighth */}
+          <div className="lg:col-start-8 lg:col-end-[-1] lg:min-w-[calc(80%-0.3rem)] lg:justify-self-end">
+            <a href={enquiryPaths.website.hash} className="btn px-[min(1.75rem,8.4vw)]">
+              {websites.action}
+              <ArrowIcon />
+            </a>
+          </div>
         </div>
 
         <div className="mt-[clamp(4rem,8vw,6.5rem)] grid gap-8 border-t border-charcoal pt-8 lg:grid-cols-12 lg:gap-x-6">

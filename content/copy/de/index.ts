@@ -30,7 +30,7 @@ export const de: SiteCopy = {
       description:
         "Unter dieser Adresse gibt es auf der Website von Ropely keine Seite. Gehen Sie zur Startseite oder sehen Sie sich unsere Produkte an.",
     },
-    title: "Diese Seite ist mit nichts\u00a0verbunden.",
+    title: "Diese Seite ist mit nichts verbunden.",
     intro:
       "Vielleicht hat sich die Adresse geändert oder sie enthält einen Tippfehler. Diese beiden Links führen weiter.",
     homeAction: "Zur Startseite",
