@@ -1,12 +1,28 @@
 {
   "version": 2,
   "skills": {
+    "animate": {
+      "source": "cth9191/animate",
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "sourceType": "github",
+      "skillPath": "plugins/animate/skills/animate/SKILL.md",
+      "installMode": "copy",
+      "computedHash": "e7202e825e71ff830ae37daaafda62ea561ce7f080938284b9ceec0ab401ba55"
+    },
     "ask-matt": {
       "source": "mattpocock/skills",
       "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "sourceType": "github",
       "skillPath": "skills/engineering/ask-matt/SKILL.md",
       "computedHash": "7ff2383b40fe9d8f3e753d267d964fb2b44d120a948fd2a57c3b26ddfc318370"
+    },
+    "awwwards": {
+      "source": "juliobsz/skills",
+      "commit": "f8ffba28b94a5ca20c5c75821af1c5fce5557a27",
+      "sourceType": "github",
+      "skillPath": "awwwards/SKILL.md",
+      "installMode": "copy",
+      "computedHash": "1041f249599c27a9252c469ce043d9ba8069989e1907ad6e53d5f7b69b1cf8db"
     },
     "chief-of-staff": {
       "source": "mattpocock/skills",
@@ -105,6 +121,14 @@
       "sourceType": "github",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "computedHash": "f0820b18426a7d9a6c823a890988ba0ac70bf0fd596d30d7ef07c88558728c23"
+    },
+    "jury": {
+      "source": "juliobsz/skills",
+      "commit": "f8ffba28b94a5ca20c5c75821af1c5fce5557a27",
+      "sourceType": "github",
+      "skillPath": "jury/SKILL.md",
+      "installMode": "copy",
+      "computedHash": "dacb821ca415141c92c392e37c3447fad3e541e8c8717c1abc94266c7feb1df8"
     },
     "loop-me": {
       "source": "mattpocock/skills",
