@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import { approvedLanguages, siteLanguages } from "@/content/languages";
-import { internalLinks, modes, open, openMissing, pageAddress, pagePaths, prefixes, request } from "@/site-check/site";
+import {
+  declaredLanguages,
+  internalLinks,
+  modes,
+  open,
+  openMissing,
+  pageAddress,
+  pagePaths,
+  prefixes,
+  request,
+} from "@/site-check/site";
 
 describe.each(modes)("$name", ({ build, served, missing }) => {
   const pages = served.flatMap((language) =>
@@ -13,7 +23,7 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
       const { status, headers, language: declared } = await open(build, address);
 
       expect(status).toBe(200);
-      expect(declared).toBe(language);
+      expect(declared).toBe(declaredLanguages[language]);
       expect(headers.get("x-nextjs-prerender")).toContain("1");
     });
 
@@ -33,7 +43,7 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
         const linked = await open(build, target.pathname);
 
         expect(linked.status, href).toBe(200);
-        expect(linked.language, href).toBe(language);
+        expect(linked.language, href).toBe(declaredLanguages[language]);
         if (target.hash) expect(linked.page.getElementById(target.hash.slice(1)), href).not.toBeNull();
       }
     });
@@ -61,7 +71,7 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
       const { status, headers, language: declared } = await open(build, address, visitor);
 
       expect(status).toBe(200);
-      expect(declared).toBe(language);
+      expect(declared).toBe(declaredLanguages[language]);
       expect(headers.get("set-cookie")).toBeNull();
       expect(headers.get("vary") ?? "").not.toMatch(/accept-language|cookie/i);
     });
@@ -89,7 +99,11 @@ describe.each(modes)("$name", ({ build, served, missing }) => {
   )("answers %s with the 404 page in %s", async (address, language) => {
     const missingPage = await openMissing(build, address);
 
-    expect(missingPage).toMatchObject({ status: 404, language, hiddenFromSearch: true });
+    expect(missingPage).toMatchObject({
+      status: 404,
+      language: declaredLanguages[language],
+      hiddenFromSearch: true,
+    });
     // the ways back stay in that language
     expect(missingPage.links).toEqual(expect.arrayContaining(pagePaths.map((path) => pageAddress(language, path))));
   });
