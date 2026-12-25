@@ -1,0 +1,4 @@
+# Pull request previews also serve the languages that aren't approved yet (content/languages.ts), so they can be read
+# before they are approved. Never set this for the production context: the public site serves approved languages only.
+[context.deploy-preview.environment]
+  SHOW_UNAPPROVED_LANGUAGES = "true"
