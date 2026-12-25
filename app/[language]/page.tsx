@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { pageLanguage } from "@/app/pageLanguage";
 import { Audience } from "@/components/sections/Audience";
 import { Contact } from "@/components/sections/Contact";
@@ -10,6 +12,12 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Software } from "@/components/sections/Software";
 import { siteCopy } from "@/content/copy";
+import { searchLinks } from "@/lib/searchLinks";
+
+/* The layout gives the home page its title, description and share text. */
+export async function generateMetadata(): Promise<Metadata> {
+  return { alternates: searchLinks(await pageLanguage(), "/") };
+}
 
 /* The home page only composes sections; each section owns its layout and is given its part of the copy. */
 export default async function Home() {
