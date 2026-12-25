@@ -316,11 +316,19 @@ There are no cards. Grouped content is divided by rules (see Service index row, 
 - **Submit row:** primary button plus a Mist hint (max 44ch) that is also the `role="status"` region.
 
 ### Navigation
-In place over the page's opening, full width with gutter padding, 64/80px tall. Left: the nav lockup (26px R plus "ropely" in Sora 700 24px, -0.03em). From 900px four in-page links (Instrument Sans 500, 15px, 32px apart, a 2px strand drawn under the link from the left on hover), then "Start a project" as an underlined 600-weight link. All targets are at least 44px tall.
+In place over the page's opening, full width with gutter padding, 64/80px tall. Left: the nav lockup (26px R plus "ropely" in Sora 700 24px, -0.03em). From 900px four in-page links (Instrument Sans 500, 15px, 32px apart, a 2px strand drawn under the link from the left on hover), then "Start a project" as an underlined 600-weight link, then the language switcher. All targets are at least 44px tall.
 
 Once scrolled past, the header is off screen. Scrolling up brings it back as an off-white bar with a Rule Light hairline; scrolling down sends it away (300ms). Keyboard focus inside it always shows it.
 
-Below 900px a "Menu" button sits after "Start a project" and opens a full-screen charcoal `<dialog>`: the sections in Sora 700 30px on Rule Dark hairlines, the R cropped at the bottom right, and "Close" where "Menu" was. Escape closes it, and so does following a link.
+Below 900px a "Menu" button sits after "Start a project" (below 360px that link is only in the menu) and opens a full-screen charcoal `<dialog>`: the sections in Sora 700 30px on Rule Dark hairlines, the R cropped at the bottom right, and "Close" where "Menu" was. Escape closes it, and so does following a link.
+
+### Language switcher
+Moves the visitor to the same page and section in another site language. It lists only the published languages, each under its own name in the order Deutsch, English, Македонски, Srpski, as real links marked with their language. No flags, ever, and no detection.
+- **Header, from 900px:** the current code ("DE") in Instrument Sans 500 at 15px with a 10px chevron, last in the row. It opens a panel under it: Off-white with a 1px Rule Light border and dividers, 6px radius, no shadow, one language per 44px line.
+- **Phone menu, below 900px:** the same links side by side on Charcoal under the sections, 16px, 20px apart, wrapping when they need to. The menu scrolls rather than let the R run under them.
+- **Current language:** weight 600 and a 2px underline, plus `aria-current`; never colour alone. Hover draws the same underline on the others.
+- **Keyboard:** Enter or Space opens and closes the panel and Tab moves through it. Escape closes it and returns focus to the code. It also closes when focus or a click goes elsewhere. The chevron turns in 200ms, or at once with reduced motion.
+- The code and names are never in mono or violet. "Македонски" uses the system font on pages without the Cyrillic fonts.
 
 ### Services strand
 The five services hang on one strand. Each starts at a 16px knot; the 2px strand runs down beside its words, then steps right along the R's diagonal (255 across, 230 down) to the next knot: 80px across from 900px, 40px from 720px, 12px on phones. Name at up to 48px, outcome in Title Small (max 34ch) and detail in Slate body (max 44ch) beside it. The strand never crosses text.

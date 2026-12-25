@@ -15,6 +15,7 @@ export const en: SiteCopy = {
       contact: "Start a project",
     },
     menu: { title: "Menu", close: "Close" },
+    languages: "Language",
   },
   footer: {
     tagline: "Connecting ideas with technology.",

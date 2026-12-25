@@ -18,6 +18,7 @@
   --color-error: #ffb4a6;
   --color-error-border: #ff9b8a;
 
+  --breakpoint-2xs: 22.5rem; /* 360px: narrower screens keep the project link in the menu only */
   --breakpoint-xs: 24rem; /* 384px: the smallest phones get a smaller hero R and stacked outcomes */
   --breakpoint-md: 45rem; /* 720px */
   --breakpoint-lg: 56.25rem; /* 900px */

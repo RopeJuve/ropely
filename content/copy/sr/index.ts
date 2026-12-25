@@ -15,6 +15,7 @@ export const sr: SiteCopy = {
       contact: "Započnite projekat",
     },
     menu: { title: "Meni", close: "Zatvori" },
+    languages: "Jezik",
   },
   footer: {
     tagline: "Povezujemo ideje sa tehnologijom.",
