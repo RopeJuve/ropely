@@ -39,7 +39,7 @@ export function MobileMenu({ copy, navigationLabel, items, languageLabel, langua
     <>
       <button
         type="button"
-        className="-mr-3 inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-semibold lg:hidden"
+        className="-mr-3 inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-semibold max-2xs:ml-auto lg:hidden"
         aria-haspopup="dialog"
         onClick={open}
       >
@@ -50,7 +50,7 @@ export function MobileMenu({ copy, navigationLabel, items, languageLabel, langua
         className="dark m-0 h-dvh max-h-none w-full max-w-none overflow-x-clip overflow-y-auto bg-charcoal text-off-white backdrop:bg-charcoal"
         aria-labelledby={titleId}
       >
-        <div className="relative container-page flex min-h-full flex-col pb-10">
+        <div className="relative container-page flex min-h-full flex-col pb-60">
           <div className="flex h-[var(--nav-h)] items-center justify-between">
             <h2 id={titleId} className="text-lg tracking-[-0.02em]">
               {copy.title}

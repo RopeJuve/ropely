@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-import { languageNames, type SiteLanguage } from "@/content/languages";
+import { languageNames, languageTags, type SiteLanguage } from "@/content/languages";
 import { addressIn, pathOf } from "@/lib/address";
 import { cx } from "@/lib/cx";
 
@@ -10,7 +10,7 @@ const lists = {
   /** the header's panel: one language per line, on light */
   panel: { list: "divide-y divide-rule-light", link: "px-5 text-[0.9375rem]" },
   /** the phone menu: side by side, on dark */
-  row: { list: "flex flex-wrap gap-x-6", link: "min-w-11 text-[1.0625rem]" },
+  row: { list: "flex flex-wrap gap-x-5", link: "min-w-11 text-base" },
 };
 
 type LanguageListProps = {
@@ -38,8 +38,8 @@ export function LanguageList({ current, languages, section, layout, onPick }: La
         <li key={language}>
           <a
             href={addressIn(language, `${path}${section}`)}
-            hrefLang={language}
-            lang={language}
+            hrefLang={languageTags[language]}
+            lang={languageTags[language]}
             aria-current={language === current || undefined}
             className={cx(
               "flex min-h-11 items-center decoration-2 underline-offset-[0.375em] hover:underline",

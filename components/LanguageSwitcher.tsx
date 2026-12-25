@@ -75,7 +75,7 @@ export function LanguageSwitcher({ label, language, languages }: LanguageSwitche
       <div
         id={listId}
         hidden={!isOpen}
-        className="absolute top-full -right-3 min-w-40 rounded-sm border border-rule-light bg-off-white"
+        className="absolute top-full right-0 mt-1 min-w-40 rounded-sm border border-rule-light bg-off-white"
       >
         <LanguageList
           current={language}

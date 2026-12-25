@@ -17,7 +17,7 @@ beforeEach(() => visit("/"));
 describe("LanguageSwitcher", () => {
   it("opens by keyboard on the published languages, each a link in its own language", async () => {
     const user = userEvent.setup();
-    render(<LanguageSwitcher label="Language" language="en" languages={["de", "en"]} />);
+    render(<LanguageSwitcher label="Language" language="en" languages={["en", "sr"]} />);
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
 
     await user.tab();
@@ -27,8 +27,8 @@ describe("LanguageSwitcher", () => {
     expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "true");
     const links = screen.getAllByRole("link");
     expect(links.map((link) => [link.textContent, link.lang, link.getAttribute("hreflang")])).toEqual([
-      ["Deutsch", "de", "de"],
       ["English", "en", "en"],
+      ["Srpski", "sr-Latn", "sr-Latn"],
     ]);
     await user.tab();
     expect(links[0]).toHaveFocus();
