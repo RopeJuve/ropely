@@ -8,11 +8,14 @@ export const websitePackageKeys = ["landing", "business", "businessPlus"] as con
 
 export type WebsitePackageKey = (typeof websitePackageKeys)[number];
 
-/** whole euros; lib/price.ts writes them the way each language does */
+/**
+ * whole euros; lib/price.ts writes them the way each language does. The owner wants the digits of every price to add up
+ * to 8, adding again while there are two digits: 1790 is 17, and 17 is 8.
+ */
 export const websitePrices: Record<WebsitePackageKey, { build: number; careMonthly: number }> = {
-  landing: { build: 390, careMonthly: 29 },
-  business: { build: 1190, careMonthly: 49 },
-  businessPlus: { build: 1790, careMonthly: 79 },
+  landing: { build: 350, careMonthly: 53 },
+  business: { build: 1250, careMonthly: 71 },
+  businessPlus: { build: 1790, careMonthly: 89 },
 };
 
 /** how long care is part of every website; after that it can be cancelled every month */

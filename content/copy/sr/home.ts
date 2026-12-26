@@ -138,7 +138,7 @@ export const home: SiteCopy["home"] = {
         landing: {
           name: "Landing stranica",
           includes: ["Jedna stranica", "Jasan poziv na sledeći korak", "Kontakt forma ili linkovi za kontakt"],
-          care: ["Statistika poseta uz doplatu"],
+          care: ["Statistika poseta"],
         },
         business: {
           name: "Poslovni veb-sajt",
@@ -218,7 +218,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Šta se dešava posle puštanja u rad?",
         answer:
-          "Održavanje počinje puštanjem u rad. Obuhvata hosting, ažuriranja, rezervne kopije, tehnički nadzor i podršku, a poslovni paketi uključuju i manje izmene sadržaja i statistiku poseta. Posle prvih 12 meseci možete da ga otkažete svakog meseca. Veb-sajt i domen ostaju Vaši.",
+          "Održavanje počinje puštanjem u rad. Obuhvata hosting, ažuriranja, rezervne kopije, tehnički nadzor, statistiku poseta i podršku, a poslovni paketi uključuju i manje izmene sadržaja. Posle prvih 12 meseci možete da ga otkažete svakog meseca. Veb-sajt i domen ostaju Vaši.",
       },
     ],
   },
