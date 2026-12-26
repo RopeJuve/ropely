@@ -20,7 +20,7 @@ const steps: Record<WebsitePackageKey, { block: string; quiet: string; rule: str
 type PricingProps = { copy: SiteCopy["home"]["pricing"]; language: SiteLanguage };
 
 /* One block cut into three steps at the R's angle: the more a website does, the higher it stands */
-export function PricingSteps({ copy, language }: PricingProps) {
+export function Pricing({ copy, language }: PricingProps) {
   const { websites, software, care } = copy;
   const prices = formatWebsitePrices(language);
   return (

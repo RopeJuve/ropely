@@ -135,13 +135,13 @@ export const home: SiteCopy["home"] = {
         },
         business: {
           name: "Business website",
-          includes: ["Up to 4 pages", "Services and business information", "Contact or quote-request form"],
+          includes: ["Up to 6 pages", "Services and business information", "Contact or quote-request form"],
           care: ["30 minutes of small content changes a month", "Visitor statistics"],
         },
         businessPlus: {
           name: "Business website Plus",
           includes: [
-            "Up to 5 pages with a tailored structure",
+            "Up to 10 pages with a tailored structure",
             "Contact and enquiry flow",
             "One agreed extra feature, such as booking integration, a filterable gallery or a second language",
           ],
@@ -176,9 +176,7 @@ export const home: SiteCopy["home"] = {
       ],
     },
     care: {
-      title: "Website care",
       term: "{months} months of care",
-      afterTerm: "Then cancel any month",
       includes: [
         { emphasis: "Care for every website includes" },
         " hosting, updates, backups, monitoring and support.",

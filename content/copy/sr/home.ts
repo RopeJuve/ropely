@@ -142,13 +142,13 @@ export const home: SiteCopy["home"] = {
         },
         business: {
           name: "Poslovni veb-sajt",
-          includes: ["Do 4 stranice", "Informacije o uslugama i firmi", "Kontakt forma ili forma za traženje ponude"],
+          includes: ["Do 6 stranica", "Informacije o uslugama i firmi", "Kontakt forma ili forma za traženje ponude"],
           care: ["30 minuta manjih izmena sadržaja mesečno", "Statistika poseta"],
         },
         businessPlus: {
           name: "Poslovni veb-sajt Plus",
           includes: [
-            "Do 5 stranica sa strukturom po meri",
+            "Do 10 stranica sa strukturom po meri",
             "Osmišljen put posetioca do kontakta i upita",
             "Jedna dogovorena dodatna funkcija, na primer integracija sa sistemom za rezervacije, galerija sa filterima ili drugi jezik",
           ],
@@ -183,9 +183,7 @@ export const home: SiteCopy["home"] = {
       ],
     },
     care: {
-      title: "Održavanje veb-sajta",
       term: "{months} meseci održavanja",
-      afterTerm: "Zatim otkaz svakog meseca",
       includes: [
         { emphasis: "Održavanje svakog veb-sajta obuhvata" },
         " hosting, ažuriranja, rezervne kopije, tehnički nadzor i podršku.",

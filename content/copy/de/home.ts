@@ -147,7 +147,7 @@ export const home: SiteCopy["home"] = {
         business: {
           name: "Firmenwebsite",
           includes: [
-            "Bis zu 4 Seiten",
+            "Bis zu 6 Seiten",
             "Leistungen und Informationen zum Unternehmen",
             "Kontakt- oder Angebotsformular",
           ],
@@ -156,7 +156,7 @@ export const home: SiteCopy["home"] = {
         businessPlus: {
           name: "Firmenwebsite Plus",
           includes: [
-            "Bis zu 5 Seiten mit individueller Struktur",
+            "Bis zu 10 Seiten mit individueller Struktur",
             "Klarer Weg vom ersten Kontakt zur Anfrage",
             "Eine vereinbarte Zusatzfunktion, zum Beispiel die Anbindung einer Terminbuchung, eine filterbare Galerie oder eine zweite Sprache",
           ],
@@ -191,9 +191,7 @@ export const home: SiteCopy["home"] = {
       ],
     },
     care: {
-      title: "Website-Betreuung",
       term: "{months} Monate Betreuung",
-      afterTerm: "Danach monatlich kündbar",
       includes: [
         { emphasis: "In jeder Betreuung enthalten:" },
         " Hosting, Updates, Backups, technische Überwachung und Support.",

@@ -148,9 +148,7 @@ export type SiteCopy = {
       };
       /** the monthly care that is part of every website */
       care: {
-        title: string;
         term: Template<"months">;
-        afterTerm: string;
         includes: EmphasisedText;
         terms: Template<"months">;
       };
