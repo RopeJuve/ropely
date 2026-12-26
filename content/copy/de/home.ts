@@ -135,30 +135,40 @@ export const home: SiteCopy["home"] = {
         " passende Darstellung auf allen Bildschirmgrößen, Grundeinrichtung für Suchmaschinen (SEO), Bereitstellung und Livegang, zwei Feedbackrunden.",
       ],
       from: "ab",
+      build: "einmalig für die Erstellung",
+      monthly: "+ {price} pro Monat",
+      firstYear: "Ab {price} im ersten Jahr, Betreuung inklusive",
       packages: {
         landing: {
           name: "Landingpage",
           includes: ["Eine Seite", "Eine klare Handlungsaufforderung", "Kontaktformular oder Kontaktlinks"],
+          care: ["Besucherstatistik gegen Aufpreis"],
         },
         business: {
           name: "Firmenwebsite",
           includes: [
-            "Bis zu 4 Seiten",
+            "Bis zu 6 Seiten",
             "Leistungen und Informationen zum Unternehmen",
             "Kontakt- oder Angebotsformular",
           ],
+          care: ["30 Minuten kleine Inhaltsänderungen pro Monat", "Besucherstatistik"],
         },
         businessPlus: {
           name: "Firmenwebsite Plus",
           includes: [
-            "Bis zu 5 Seiten mit individueller Struktur",
+            "Bis zu 10 Seiten mit individueller Struktur",
             "Klarer Weg vom ersten Kontakt zur Anfrage",
             "Eine vereinbarte Zusatzfunktion, zum Beispiel die Anbindung einer Terminbuchung, eine filterbare Galerie oder eine zweite Sprache",
+          ],
+          care: [
+            "60 Minuten kleine Inhaltsänderungen pro Monat",
+            "Besucherstatistik mit Auswertung der Anfragen",
+            "Ein kurzer Monatsbericht",
           ],
         },
       },
       notes: [
-        "Der endgültige Preis richtet sich nach Umfang, Inhalten und gewünschten Funktionen. Hosting, Domainverlängerungen und laufende Betreuung werden gesondert angeboten, sofern sie nicht ausdrücklich enthalten sind.",
+        "Der Preis für die Erstellung ist ein Startpreis: Der endgültige Preis richtet sich nach Umfang, Inhalten und gewünschten Funktionen. Domainverlängerungen, kostenpflichtige Tools und außergewöhnlich hohe Nutzung können gesondert berechnet werden. Nicht genutzte Minuten verfallen am Monatsende. Zusätzliche Arbeiten rechnen wir nach Ihrer Zustimmung pro Stunde ab.",
         "Alle Preise sind Endpreise. Als Kleinunternehmer gemäß §\u00a019 UStG berechnet Ropely keine Umsatzsteuer.",
       ],
       action: "Website-Angebot anfordern",
@@ -181,13 +191,13 @@ export const home: SiteCopy["home"] = {
       ],
     },
     care: {
-      title: "Website-Betreuung",
-      optional: "(optional)",
-      intro:
-        "Mit laufender technischer Betreuung bleibt Ihre Website sicher, aktuell und funktionsfähig. Sie erhalten dafür ein gesondertes Angebot, das zu Ihrer Website passt.",
-      includes:
-        "Je nach Vereinbarung: Abstimmung mit dem Hosting-Anbieter, technische Überwachung, Wartung, Backups (soweit technisch möglich), fest vereinbarte kleine Inhaltsänderungen, Support.",
-      note: "Domainverlängerungen, kostenpflichtige Tools und außergewöhnlich hohe Nutzung können gesondert berechnet werden.",
+      term: "{months} Monate Betreuung",
+      includes: [
+        { emphasis: "In jeder Betreuung enthalten:" },
+        " Hosting, Updates, Backups, technische Überwachung und Support.",
+      ],
+      terms:
+        "In den ersten {months} Monaten gehört die Betreuung zu jeder Website. Danach können Sie monatlich kündigen. Website und Domain bleiben Ihre, und wir übergeben Ihnen alles.",
     },
   },
   faq: {
@@ -195,7 +205,7 @@ export const home: SiteCopy["home"] = {
     cost: {
       question: "Was kostet eine Website?",
       answer:
-        "Unsere Einstiegspreise: Landingpage ab {landing}, Firmenwebsite ab {business}, Firmenwebsite Plus ab {businessPlus}. Der endgültige Preis hängt von Umfang, Inhalten und Funktionen ab. Bevor die Arbeit beginnt, erhalten Sie ein schriftliches Angebot mit dem Preis.",
+        "Eine Website hat zwei Preise: einmalig für die Erstellung und monatlich für die Betreuung. Eine Landingpage beginnt bei {landing} plus {landingCare} pro Monat, eine Firmenwebsite bei {business} plus {businessCare} pro Monat und eine Firmenwebsite Plus bei {businessPlus} plus {businessPlusCare} pro Monat. In den ersten {months} Monaten gehört die Betreuung zu jeder Website. Der endgültige Preis für die Erstellung hängt von Umfang, Inhalten und Funktionen ab. Bevor die Arbeit beginnt, erhalten Sie ein schriftliches Angebot mit dem Preis.",
     },
     questions: [
       {
@@ -206,7 +216,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Wer bezahlt Hosting und Domain?",
         answer:
-          "Domain und Hosting-Konto gehören Ihnen, und damit bleibt auch die Website immer Ihre. Wir helfen Ihnen beim Einrichten, stellen die Website online und übergeben Ihnen die Zugangsdaten. Hosting und Domainverlängerungen zahlen Sie direkt an den Anbieter. Im Preis der Website sind sie nicht enthalten, sofern sie im Angebot nicht ausdrücklich aufgeführt sind.",
+          "Das Hosting ist in der monatlichen Betreuung enthalten. Die Domain wird auf Ihren Namen registriert, und die Verlängerung zahlen Sie direkt an den Anbieter. Wenn Sie die Betreuung nach den ersten 12 Monaten kündigen, übergeben wir Ihnen die Website, und Sie zahlen Ihren neuen Hosting-Anbieter direkt.",
       },
       {
         question: "Wie entsteht der Preis für individuelle Software?",
@@ -216,7 +226,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Wie geht es nach dem Livegang weiter?",
         answer:
-          "Die laufende Betreuung ist optional und unabhängig von der Erstellung der Website. Sie kann Überwachung, Wartung, Backups (soweit technisch möglich), kleine, fest vereinbarte Inhaltsänderungen und Support umfassen. Das Angebot richtet sich nach Ihrer Website.",
+          "Mit dem Livegang beginnt Ihre Betreuung. Sie umfasst Hosting, Updates, Backups, technische Überwachung und Support. Bei den beiden Firmenwebsite-Paketen kommen kleine Inhaltsänderungen und eine Besucherstatistik dazu. Nach den ersten 12 Monaten können Sie monatlich kündigen. Website und Domain bleiben Ihre.",
       },
     ],
   },

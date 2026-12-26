@@ -42,7 +42,8 @@ Ropely builds real software, not just websites. Alongside marketing sites and sh
 - A language is published only once its translation is approved. German, as the default language, is always served, so it must be approved before it goes live.
 - Market: Germany first. Wider Europe and the Balkan region may be served.
 - German legal pages (Impressum, Datenschutz) are required. Their content depends on real business details and the tracking setup.
-- Undecided: pricing, the contact/enquiry mechanism (form backend, booking tool), analytics/tracking.
+- Pricing: websites have a one-time starting price plus monthly care, which is part of every website for the first 12 months and can then be cancelled monthly (content/pricing.ts). Care covers hosting. Software is quoted per project.
+- Undecided: the contact/enquiry mechanism (form backend, booking tool), analytics/tracking.
 
 ## Brand Commitments
 

@@ -131,26 +131,36 @@ export const home: SiteCopy["home"] = {
         " prikaz prilagođen svim uređajima, osnovno SEO podešavanje, postavljanje na server i objavljivanje, kao i dva kruga primedbi i izmena.",
       ],
       from: "Od",
+      build: "jednokratno, za izradu",
+      monthly: "+ {price} mesečno",
+      firstYear: "Od {price} u prvoj godini, sa uključenim održavanjem",
       packages: {
         landing: {
           name: "Landing stranica",
           includes: ["Jedna stranica", "Jasan poziv na sledeći korak", "Kontakt forma ili linkovi za kontakt"],
+          care: ["Statistika poseta uz doplatu"],
         },
         business: {
           name: "Poslovni veb-sajt",
-          includes: ["Do 4 stranice", "Informacije o uslugama i firmi", "Kontakt forma ili forma za traženje ponude"],
+          includes: ["Do 6 stranica", "Informacije o uslugama i firmi", "Kontakt forma ili forma za traženje ponude"],
+          care: ["30 minuta manjih izmena sadržaja mesečno", "Statistika poseta"],
         },
         businessPlus: {
           name: "Poslovni veb-sajt Plus",
           includes: [
-            "Do 5 stranica sa strukturom po meri",
+            "Do 10 stranica sa strukturom po meri",
             "Osmišljen put posetioca do kontakta i upita",
             "Jedna dogovorena dodatna funkcija, na primer integracija sa sistemom za rezervacije, galerija sa filterima ili drugi jezik",
+          ],
+          care: [
+            "60 minuta manjih izmena sadržaja mesečno",
+            "Statistika poseta i poslatih upita",
+            "Kratak mesečni izveštaj",
           ],
         },
       },
       notes: [
-        "Konačna cena zavisi od obima projekta, sadržaja i potrebnih funkcija. Za hosting, produženje domena i redovno održavanje dobijate posebnu ponudu, osim ako su izričito uključeni.",
+        "Cena izrade je početna: konačna cena zavisi od obima projekta, sadržaja i potrebnih funkcija. Produženje domena, plaćeni alati i neuobičajeno veliki obim korišćenja mogu se posebno naplatiti. Neiskorišćeni minuti se ne prenose u naredni mesec, a dodatni rad se naplaćuje po satu, kada ga odobrite.",
         "Cene su konačne. Kao mali preduzetnik prema § 19 nemačkog Zakona o porezu na dodatu vrednost (UStG), Ropely ne obračunava PDV.",
       ],
       action: "Zatražite ponudu za veb-sajt",
@@ -173,13 +183,13 @@ export const home: SiteCopy["home"] = {
       ],
     },
     care: {
-      title: "Održavanje veb-sajta",
-      optional: "Po izboru",
-      intro:
-        "Uz redovno tehničko održavanje Vaš veb-sajt ostaje bezbedan i ažuran i radi bez smetnji. Za održavanje dobijate posebnu ponudu, prema Vašem veb-sajtu.",
-      includes:
-        "U zavisnosti od plana: koordinacija hostinga, tehnički nadzor, održavanje, rezervne kopije gde je to podržano, unapred dogovorene manje izmene sadržaja i podrška.",
-      note: "Produženje domena, plaćeni alati i neuobičajeno veliki obim korišćenja mogu se posebno naplatiti.",
+      term: "{months} meseci održavanja",
+      includes: [
+        { emphasis: "Održavanje svakog veb-sajta obuhvata" },
+        " hosting, ažuriranja, rezervne kopije, tehnički nadzor i podršku.",
+      ],
+      terms:
+        "Prvih {months} meseci održavanje je deo svakog veb-sajta. Posle toga možete da ga otkažete svakog meseca. Veb-sajt i domen ostaju Vaši, a mi Vam sve predajemo.",
     },
   },
   faq: {
@@ -187,7 +197,7 @@ export const home: SiteCopy["home"] = {
     cost: {
       question: "Koliko košta veb-sajt?",
       answer:
-        "Naše uvodne cene su: landing stranica od {landing}, poslovni veb-sajt od {business} i poslovni veb-sajt Plus od {businessPlus}. Konačna cena zavisi od obima, sadržaja i funkcija. Pre početka rada dobijate pisanu ponudu sa cenom.",
+        "Veb-sajt ima dve cene: jednokratnu za izradu i mesečnu za održavanje. Landing stranica košta od {landing} plus {landingCare} mesečno, poslovni veb-sajt od {business} plus {businessCare} mesečno, a poslovni veb-sajt Plus od {businessPlus} plus {businessPlusCare} mesečno. Prvih {months} meseci održavanje je deo svakog veb-sajta. Konačna cena izrade zavisi od obima, sadržaja i funkcija. Pre početka rada dobijate pisanu ponudu sa cenom.",
     },
     questions: [
       {
@@ -198,7 +208,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Ko plaća hosting i domen?",
         answer:
-          "Domen i nalog za hosting su Vaše vlasništvo, pa veb-sajt uvek ostaje Vaš. Pomažemo Vam da ih podesite, postavljamo veb-sajt i predajemo Vam pristup. Produženje domena i hosting plaćaju se pružaocu usluge i nisu deo cene veb-sajta.",
+          "Hosting je uključen u mesečno održavanje. Domen se registruje na Vaše ime, a njegovo produženje plaćate direktno pružaocu usluge. Ako otkažete održavanje posle prvih 12 meseci, predajemo Vam veb-sajt, a novi hosting plaćate direktno.",
       },
       {
         question: "Kako određujete cenu softvera po meri?",
@@ -208,7 +218,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Šta se dešava posle puštanja u rad?",
         answer:
-          "Redovno održavanje je po izboru i odvojeno od izrade veb-sajta. Plan održavanja može da obuhvati tehnički nadzor, održavanje, rezervne kopije gde je to podržano, unapred dogovorene manje izmene sadržaja i podršku, a ponudu pravimo prema Vašem veb-sajtu.",
+          "Održavanje počinje puštanjem u rad. Obuhvata hosting, ažuriranja, rezervne kopije, tehnički nadzor i podršku, a poslovni paketi uključuju i manje izmene sadržaja i statistiku poseta. Posle prvih 12 meseci možete da ga otkažete svakog meseca. Veb-sajt i domen ostaju Vaši.",
       },
     ],
   },

@@ -182,7 +182,7 @@ Use: strong typographic hierarchy and deliberate line breaks; generous negative 
 
 **Key Characteristics:**
 - One violet: the R and the primary action. Nothing else on the page is violet.
-- Rules, not cards. Lists are indexes divided by 1px hairlines; the only filled container is the order ticket, because it depicts a real object.
+- Rules, not cards. Lists are indexes divided by 1px hairlines; the only filled containers are the order ticket, because it depicts a real object, and the pricing steps.
 - Sora display set big and tight (negative tracking, 1.03–1.15 line height), Instrument Sans for everything you read and press.
 - Mono is for data only: the workflow demo's labels, tally and ticket.
 - Light ground with two charcoal bands (software demo, contact close plus footer).
@@ -209,7 +209,7 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 - **Graphite** (`graphite`): dark cards and panels. Used for the order ticket and form fields on charcoal, and as the hero lede colour on off-white.
 - **Mist** (`mist`): secondary text on dark: ledes, hints, ticket labels, manual workflow nodes.
 - **Slate** (`slate`): secondary text on light: section ledes, service detail, principle descriptions, the muted part of the audience statement.
-- **Rule Light** (`rule-light`): the hairline on off-white. Pricing rows, FAQ and the principles row.
+- **Rule Light** (`rule-light`): the hairline on off-white (FAQ and the principles row), and the fill of the first pricing step.
 - **Rule Dark** (`rule-dark`): the hairline on charcoal. Workflow top and result rules, switch outline, footer top border.
 - **Field Stroke** (`field-stroke`): 1px stroke on dark inputs and chips, and the dashed ticket divider. Lighter than Rule Dark so controls read as controls.
 - **White** (`white`): label text on the violet button only (and selection text on dark).
@@ -263,7 +263,7 @@ The brief's static table (Display 64px, H1 48px, H2 32px, H3 24px, Body large 18
 
 A centred container of 1240px plus gutters, with responsive gutters of 20px (mobile), 32px (from 720px) and 48px (from 1100px). The nav is 64px tall, 80px from 720px. Section padding is fluid, typically `clamp(80px, 10vw, 144px)` per block edge, with the audience and process sections tuned slightly (up to 160px).
 
-From 900px, section heads use a 12-column grid with 24px column gap, aligned to the baseline end: headline across columns 1–7, lede in 9–12 (8–12 in the software band). The services step down a strand and the prices stand as figures (see Components). The process strand runs as four equal columns on desktop and a vertical line with knots on mobile. The workflow strand switches from a vertical list to one column per step at 900px (`lg`). The contact block splits 1–5 (head) and 7–12 (form) at 1024px (`desk`).
+From 900px, section heads use a 12-column grid with 24px column gap, aligned to the baseline end: headline across columns 1–7, lede in 9–12 (8–12 in the software band). The services step down a strand and the prices stand on three rising steps (see Components). The process strand runs as four equal columns on desktop and a vertical line with knots on mobile. The workflow strand switches from a vertical list to one column per step at 900px (`lg`). The contact block splits 1–5 (head) and 7–12 (form) at 1024px (`desk`).
 
 Spacing runs on an 8px rhythm (8, 16, 24, 32, 48, 64, 96px) with 4px half-steps where optical tuning needed them (12, 20, 28, 36px). Keep long-form text around 60–70 characters per line; most marketing text in the build is shorter (28–46ch). Prefer open layouts and typographic sections over nested cards. Cards are for genuinely grouped content, not as a default wrapper for every paragraph. Desktop and mobile layouts should feel designed, not merely compressed.
 
@@ -289,7 +289,7 @@ Flat. There are no shadows anywhere in the build. Depth comes from tonal bands (
 
 ## Shapes
 
-Restrained corners: 6px on buttons, inputs, chips, the switch frame and the skip link; 12px on the order ticket (the one filled panel); 4px on the switch's inner options so they nest inside the 6px frame. Knots and nodes are full circles (16px process knots with a 2px stroke, 14px workflow nodes, 8px status dots). The brief's 16px radius has not been needed. Structure is drawn with 1px hairlines; the process strand and workflow connectors are 2px lines, dashed (5px on, 6px off) when work is passed by hand and continuous when the tool carries it.
+Restrained corners: 6px on buttons, inputs, chips, the switch frame and the skip link; 12px on the order ticket; none on the pricing steps; 4px on the switch's inner options so they nest inside the 6px frame. Knots and nodes are full circles (16px process knots with a 2px stroke, 14px workflow nodes, 8px status dots). The brief's 16px radius has not been needed. Structure is drawn with 1px hairlines; the process strand and workflow connectors are 2px lines, dashed (5px on, 6px off) when work is passed by hand and continuous when the tool carries it.
 
 The R monogram is the system's one expressive silhouette: three flat-filled strokes (bowl, diagonal, stem) in a 268×290 viewBox. Never add an arbitrary slash or cut that changes the approved silhouette.
 
@@ -307,7 +307,7 @@ Solid and calm; one per view.
 - **State:** hover lifts the border to Mist; checked fills off-white with charcoal text; keyboard focus draws a 2px lavender ring at 2px offset. The native checkbox stays in place, invisible, over the chip.
 
 ### Cards / Containers
-There are no cards. Grouped content is divided by rules (see Service index row, Principles). The single filled container is the order ticket (below).
+There are no cards. Grouped content is divided by rules (see Service index row, Principles). The filled containers are the order ticket and the pricing steps (both below).
 
 ### Inputs / Fields
 - **Style:** graphite fill, 1px Field Stroke border, 6px radius, 52px minimum height (textarea 140px, vertical resize), 14px 16px padding, off-white 16px text, lavender caret. Labels sit above, always visible, off-white 15px/600; "(optional)" in Mist at 400.
@@ -333,8 +333,12 @@ Moves the visitor to the same page and section in another site language. It list
 ### Services strand
 The five services hang on one strand. Each starts at a 16px knot; the 2px strand runs down beside its words, then steps right along the R's diagonal (255 across, 230 down) to the next knot: 80px across from 900px, 40px from 720px, 12px on phones. Name at up to 48px, outcome in Title Small (max 34ch) and detail in Slate body (max 44ch) beside it. The strand never crosses text.
 
-### Pricing figures
-The website prices are the composition: Sora 700 at 72 to 144px, -0.055em, the package name and what it includes beside each on Rule Light hairlines. "From" is Instrument Sans in Slate, on the figure's baseline.
+### Pricing steps
+The three website packages are one block cut into three steps: the more a website does, the higher it stands. From 900px each step is 96px taller than the one before, and its top left corner is cut at the R's angle, so the cuts read as one rising edge. The fills darken with the height: Rule Light, Graphite, Charcoal. On phones the steps stack, each with a smaller cut.
+- **In each step:** the name (Title), the one-time build price in Sora 700 at 56 to 84px, -0.05em, and what it includes; then, under a hairline, the monthly care price in Sora 700 at 28px, the term, what care adds and the first-year total. The care prices stand on one line across the steps.
+- **Secondary text:** Graphite on Rule Light, where Slate would be too faint; Mist on the dark steps.
+- **Filled on purpose:** this is the one place on the light ground where packages are filled panels rather than ruled rows, because the visitor compares three complete offers. Square corners, no gaps, no shadow and no "most popular" badge.
+- **Around it:** one violet button for all three packages, below the block. Custom software follows under a Charcoal hairline with a text link, because it has no price list.
 
 ### Seams
 A light section meets a charcoal band at a stepped edge cut at the R's angle (`seam` with `seam-left` or `seam-right`, 40 to 120px deep). The cut travels across as the band arrives. The way out of the software band stays straight.
@@ -348,7 +352,7 @@ One connected strand: a 2px charcoal line with a 16px knot per stage (off-white 
 ### Workflow switch (signature)
 The page's signature interaction, on the charcoal band. A figure with a Sora caption and a Label Mono "Example workflow" note; a segmented switch ("Today" / "With your own tool"): 1px Rule Dark frame, 6px radius, 4px inset, options in Mist 15px/600 with 44px height, the pressed option filled off-white with charcoal text (`aria-pressed`). Switching redraws the strand: manual steps are hollow Mist nodes joined by a dashed Mist line; automatic steps are lavender nodes joined by a continuous lavender line. Steps enter with a 70ms stagger. A tally ("Steps done by hand", Sora 700 32px tabular value, "of n" in mono) is announced politely.
 
-The tally is the largest figure on the page after the prices (112 to 272px, Sora). From 900px wide and 608px tall, the figure stays on screen while the visitor scrolls: the manual steps are struck through and joined to the strand one by one, the tally counts from 6 to 0, then the tool's flow replaces them. The switch and the ticket change with the first step that goes, because from there on the tool is doing the work. The scroll itself is never slowed or taken over, and a press of the switch always wins and moves the page to the matching point. In the finished flow a small dot carries an order along the strand, end to end, every four seconds. On smaller screens and with reduced motion, the switch alone changes it. Screen readers hear the tally after a press, not while scrolling.
+The tally is the largest figure on the page (112 to 272px, Sora). From 900px wide and 608px tall, the figure stays on screen while the visitor scrolls: the manual steps are struck through and joined to the strand one by one, the tally counts from 6 to 0, then the tool's flow replaces them. The switch and the ticket change with the first step that goes, because from there on the tool is doing the work. The scroll itself is never slowed or taken over, and a press of the switch always wins and moves the page to the matching point. In the finished flow a small dot carries an order along the strand, end to end, every four seconds. On smaller screens and with reduced motion, the switch alone changes it. Screen readers hear the tally after a press, not while scrolling.
 
 ### Order ticket
 The tool's own output, set in mono because it is data. Graphite panel, 12px radius, Data Mono off-white text with tabular figures; a header row (order number left, "Sample" label right) over a 1px dashed Field Stroke divider; a definition list with 9ch mono labels in Mist. Unknown values on the paper-slip version ("Unknown. Call the guest back.", "Ask the kitchen.") are set in Lavender, not an error colour. The built version's status list uses 8px dots (done: filled Mist; current: Signal Cyan; pending: hollow Mist, "Ready: guest gets a text"). Always labelled as sample data.

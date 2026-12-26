@@ -127,7 +127,13 @@ export type SiteCopy = {
         everyWebsite: EmphasisedText;
         /** the word before a starting price */
         from: string;
-        packages: Record<WebsitePackageKey, { name: string; includes: ListOf<string, 3> }>;
+        /** what the starting price pays for, after the price */
+        build: string;
+        /** care's monthly price, as the second of the two prices */
+        monthly: Template<"price">;
+        firstYear: Template<"price">;
+        /** `care` is what this package's care adds to what every website's care covers */
+        packages: Record<WebsitePackageKey, { name: string; includes: ListOf<string, 3>; care: readonly string[] }>;
         notes: ListOf<string, 2>;
         action: string;
       };
@@ -140,12 +146,17 @@ export type SiteCopy = {
         examplesLabel: string;
         examples: ListOf<string, 5>;
       };
-      care: { title: string; optional: string; intro: string; includes: string; note: string };
+      /** the monthly care that is part of every website */
+      care: {
+        term: Template<"months">;
+        includes: EmphasisedText;
+        terms: Template<"months">;
+      };
     };
     faq: {
       title: string;
-      /** the first question; its answer names every website package's price */
-      cost: { question: string; answer: Template<WebsitePackageKey> };
+      /** the first question; its answer names both prices of every website package */
+      cost: { question: string; answer: Template<WebsitePackageKey | `${WebsitePackageKey}Care` | "months"> };
       questions: ListOf<Question, 4>;
     };
     contact: Heading & { form: EnquiryCopy };
