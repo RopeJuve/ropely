@@ -1,5 +1,6 @@
 import type { SiteCopy } from "@/content/copy/types";
 import type { SiteLanguage } from "@/content/languages";
+import { careTermMonths } from "@/content/pricing";
 import { fill } from "@/lib/fill";
 import { formatWebsitePrices } from "@/lib/price";
 
@@ -8,7 +9,17 @@ type FaqProps = { copy: SiteCopy["home"]["faq"]; language: SiteLanguage };
 /* Plain questions, answered once: native disclosure, divided by hairlines */
 export function Faq({ copy, language }: FaqProps) {
   const { question, answer } = copy.cost;
-  const questions = [{ question, answer: fill(answer, formatWebsitePrices(language)) }, ...copy.questions];
+  const { landing, business, businessPlus } = formatWebsitePrices(language);
+  const prices = {
+    landing: landing.build,
+    landingCare: landing.careMonthly,
+    business: business.build,
+    businessCare: business.careMonthly,
+    businessPlus: businessPlus.build,
+    businessPlusCare: businessPlus.careMonthly,
+    months: careTermMonths,
+  };
+  const questions = [{ question, answer: fill(answer, prices) }, ...copy.questions];
   return (
     <section id="faq" className="pb-section" aria-labelledby="faq-title">
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-x-6">

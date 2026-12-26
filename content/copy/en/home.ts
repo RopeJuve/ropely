@@ -124,14 +124,19 @@ export const home: SiteCopy["home"] = {
         " responsive design, basic SEO setup, deployment and launch, two feedback rounds.",
       ],
       from: "From",
+      build: "to build, paid once",
+      monthly: "+ {price} a month",
+      firstYear: "From {price} in the first year, care included",
       packages: {
         landing: {
           name: "Landing page",
           includes: ["One page", "A clear call to action", "Contact form or contact links"],
+          care: ["Visitor statistics as a paid extra"],
         },
         business: {
           name: "Business website",
           includes: ["Up to 4 pages", "Services and business information", "Contact or quote-request form"],
+          care: ["30 minutes of small content changes a month", "Visitor statistics"],
         },
         businessPlus: {
           name: "Business website Plus",
@@ -140,10 +145,15 @@ export const home: SiteCopy["home"] = {
             "Contact and enquiry flow",
             "One agreed extra feature, such as booking integration, a filterable gallery or a second language",
           ],
+          care: [
+            "60 minutes of small content changes a month",
+            "Visitor statistics with enquiry tracking",
+            "A short monthly report",
+          ],
         },
       },
       notes: [
-        "Final pricing depends on project scope, content and required functionality. Hosting, domain renewals and ongoing care are quoted separately unless explicitly included.",
+        "The build price is a starting price: the final price depends on project scope, content and required functionality. Domain renewals, paid tools and exceptional usage may be billed separately. Unused minutes expire at the end of the month, and extra work is billed by the hour once you agree to it.",
         "Prices are final. As a small business under §19 UStG, Ropely does not charge VAT.",
       ],
       action: "Request a website quote",
@@ -167,12 +177,14 @@ export const home: SiteCopy["home"] = {
     },
     care: {
       title: "Website care",
-      optional: "Optional",
-      intro:
-        "Keep your website secure, updated and working smoothly with ongoing technical care. Quoted separately to match your site.",
-      includes:
-        "Depending on the plan: hosting coordination, technical monitoring, maintenance, backups where supported, defined small content updates, support.",
-      note: "Domain renewals, paid tools and exceptional usage may be billed separately.",
+      term: "{months} months of care",
+      afterTerm: "Then cancel any month",
+      includes: [
+        { emphasis: "Care for every website includes" },
+        " hosting, updates, backups, monitoring and support.",
+      ],
+      terms:
+        "Care is part of every website for the first {months} months. After that you can cancel any month. The website and domain stay yours, and we hand everything over.",
     },
   },
   faq: {
@@ -180,7 +192,7 @@ export const home: SiteCopy["home"] = {
     cost: {
       question: "What does a website cost?",
       answer:
-        "Our introductory starting prices are: Landing page from {landing}, Business website from {business}, Business website Plus from {businessPlus}. The final price depends on your scope, content and functionality. You get a written proposal with the price before any work starts.",
+        "A website has two prices: building it once, and monthly care. A Landing page starts at {landing} plus {landingCare} a month, a Business website at {business} plus {businessCare} a month, and a Business website Plus at {businessPlus} plus {businessPlusCare} a month. Care is part of every website for the first {months} months. The final build price depends on your scope, content and functionality. You get a written proposal with the price before any work starts.",
     },
     questions: [
       {
@@ -191,7 +203,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Who pays for hosting and the domain?",
         answer:
-          "You own your domain and hosting account, so the site always stays yours. We help you set them up, deploy the site and hand over access. Domain renewals and hosting fees are paid to the provider and are not part of the website price.",
+          "Hosting is covered by the monthly care fee. The domain is registered in your name, and you pay its renewal to the provider. If you cancel care after the first 12 months, we hand over the website, and you pay your new host directly.",
       },
       {
         question: "How do you price custom software?",
@@ -201,7 +213,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "What happens after launch?",
         answer:
-          "Ongoing care is optional and separate from building the site. A care plan can cover monitoring, maintenance, backups where supported, small defined content updates and support, and is quoted to match your site.",
+          "Your care plan starts at launch. It covers hosting, updates, backups, monitoring and support, and the Business packages add small content changes and visitor statistics. After the first 12 months you can cancel any month. The website and domain stay yours.",
       },
     ],
   },

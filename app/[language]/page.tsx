@@ -5,7 +5,7 @@ import { Audience } from "@/components/sections/Audience";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
-import { Pricing } from "@/components/sections/Pricing";
+import { PricingStrand } from "@/components/sections/PricingStrand";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { SiteFooter } from "@/components/sections/SiteFooter";
@@ -35,7 +35,7 @@ export default async function Home() {
         <Software copy={home.software} language={language} />
         <Audience copy={home.audience} />
         <Process copy={home.process} />
-        <Pricing copy={home.pricing} language={language} />
+        <PricingStrand copy={home.pricing} language={language} />
         <Faq copy={home.faq} language={language} />
         <Contact copy={home.contact} />
       </main>
