@@ -142,7 +142,7 @@ export const home: SiteCopy["home"] = {
         landing: {
           name: "Landingpage",
           includes: ["Eine Seite", "Eine klare Handlungsaufforderung", "Kontaktformular oder Kontaktlinks"],
-          care: ["Besucherstatistik gegen Aufpreis"],
+          care: ["Besucherstatistik"],
         },
         business: {
           name: "Firmenwebsite",
@@ -226,7 +226,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Wie geht es nach dem Livegang weiter?",
         answer:
-          "Mit dem Livegang beginnt Ihre Betreuung. Sie umfasst Hosting, Updates, Backups, technische Überwachung und Support. Bei den beiden Firmenwebsite-Paketen kommen kleine Inhaltsänderungen und eine Besucherstatistik dazu. Nach den ersten 12 Monaten können Sie monatlich kündigen. Website und Domain bleiben Ihre.",
+          "Mit dem Livegang beginnt Ihre Betreuung. Sie umfasst Hosting, Updates, Backups, technische Überwachung, eine Besucherstatistik und Support. Bei den beiden Firmenwebsite-Paketen kommen kleine Inhaltsänderungen dazu. Nach den ersten 12 Monaten können Sie monatlich kündigen. Website und Domain bleiben Ihre.",
       },
     ],
   },

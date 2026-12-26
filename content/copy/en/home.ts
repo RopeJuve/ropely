@@ -131,7 +131,7 @@ export const home: SiteCopy["home"] = {
         landing: {
           name: "Landing page",
           includes: ["One page", "A clear call to action", "Contact form or contact links"],
-          care: ["Visitor statistics as a paid extra"],
+          care: ["Visitor statistics"],
         },
         business: {
           name: "Business website",
@@ -211,7 +211,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "What happens after launch?",
         answer:
-          "Your care plan starts at launch. It covers hosting, updates, backups, monitoring and support, and the Business packages add small content changes and visitor statistics. After the first 12 months you can cancel any month. The website and domain stay yours.",
+          "Your care plan starts at launch. It covers hosting, updates, backups, monitoring, visitor statistics and support, and the Business packages add small content changes. After the first 12 months you can cancel any month. The website and domain stay yours.",
       },
     ],
   },
