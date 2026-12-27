@@ -86,7 +86,7 @@ export function Workflow({ copy }: { copy: WorkflowCopy }) {
             </figcaption>
 
             <div
-              className="inline-flex rounded-sm border border-rule-dark bg-charcoal p-1"
+              className="inline-flex rounded-sm border border-rule-dark bg-band p-1"
               role="group"
               aria-label={copy.compare}
             >
@@ -122,7 +122,7 @@ export function Workflow({ copy }: { copy: WorkflowCopy }) {
                 <span
                   className={cx(
                     "relative z-1 mx-[3px] mt-1 size-3.5 rounded-full transition-colors lg:m-0",
-                    !built && i >= gone ? "border-2 border-mist bg-charcoal" : "bg-lavender",
+                    !built && i >= gone ? "border-2 border-mist bg-band" : "bg-lavender",
                   )}
                   aria-hidden="true"
                 />

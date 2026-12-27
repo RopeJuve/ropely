@@ -10,6 +10,7 @@
   --color-deep-violet: #3a2a8f;
   --color-cyan: #22d3ee;
   --color-graphite: #26262d;
+  --color-anthracite: #1c1c22;
   --color-mist: #a1a1aa;
   --color-slate: #6b6b76;
   --color-rule-light: #d9d5cb;
@@ -17,6 +18,18 @@
   --color-rule-input: #4a4a55;
   --color-error: #ffb4a6;
   --color-error-border: #ff9b8a;
+
+  /*
+   * What a colour does on the page. These change with the visitor's theme (see :root below); the brand colours above
+   * never do. Use these on the page's own ground, and the brand colours inside .dark bands, which are dark in both.
+   */
+  --color-ground: var(--color-off-white);
+  --color-ink: var(--color-charcoal);
+  --color-ink-soft: var(--color-graphite);
+  --color-quiet: var(--color-slate);
+  --color-rule: var(--color-rule-light);
+  --color-focus: var(--color-violet);
+  --color-band: var(--color-charcoal);
 
   --breakpoint-2xs: 22.5rem; /* 360px: narrower screens keep the project link in the menu only */
   --breakpoint-xs: 24rem; /* 384px: the smallest phones get a smaller hero R and stacked outcomes */
@@ -93,7 +106,17 @@
   --gutter: 1.25rem;
   --container: 77.5rem;
   --nav-h: 4rem;
-  color-scheme: light;
+  color-scheme: light dark;
+  /* the dark theme (DESIGN.md, "Dark theme") follows the visitor's device */
+  @media (prefers-color-scheme: dark) {
+    --color-ground: var(--color-charcoal);
+    --color-ink: var(--color-off-white);
+    --color-ink-soft: var(--color-rule-light);
+    --color-quiet: var(--color-mist);
+    --color-rule: var(--color-rule-dark);
+    --color-focus: var(--color-lavender);
+    --color-band: var(--color-anthracite);
+  }
   @variant md {
     --gutter: 2rem;
     --nav-h: 5rem;
@@ -104,11 +127,30 @@
 }
 
 @layer base {
+  /* a section that keeps the light theme's colours in both themes (pricing) */
+  .light {
+    --color-ground: var(--color-off-white);
+    --color-ink: var(--color-charcoal);
+    --color-ink-soft: var(--color-graphite);
+    --color-quiet: var(--color-slate);
+    --color-rule: var(--color-rule-light);
+    --color-focus: var(--color-violet);
+    color-scheme: light;
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  /* in the dark theme its lower edge shows, so the next section needs its own space above */
+  @media (prefers-color-scheme: dark) {
+    .light + section {
+      padding-top: var(--spacing-section);
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: var(--nav-h);
-    scrollbar-color: var(--color-slate) var(--color-off-white);
+    scrollbar-color: var(--color-quiet) var(--color-ground);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -117,13 +159,13 @@
   }
 
   body {
-    background: var(--color-off-white);
-    color: var(--color-charcoal);
+    background: var(--color-ground);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.5;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    caret-color: var(--color-violet);
+    caret-color: var(--color-focus);
   }
 
   h1,
@@ -151,7 +193,7 @@
     color: var(--color-charcoal);
   }
   :focus-visible {
-    outline: 2px solid var(--color-violet);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -387,14 +429,14 @@
 }
 @keyframes knot {
   from {
-    background-color: var(--color-off-white);
+    background-color: var(--color-ground);
   }
   to {
-    background-color: var(--color-charcoal);
+    background-color: var(--color-ink);
   }
 }
 
-/* the audience statement: each <em> turns from slate to charcoal in reading order */
+/* the audience statement: each <em> turns from quiet to ink in reading order */
 @utility ink-in {
   view-timeline: --statement block;
   & em {
@@ -416,12 +458,12 @@
 }
 @keyframes ink-in {
   from {
-    color: var(--color-slate);
+    color: var(--color-quiet);
   }
 }
 
 /*
- * The top edge of a charcoal band, cut at the R's angle. The cut travels across as the band arrives.
+ * The top edge of a dark band, cut at the R's angle. The cut travels across as the band arrives.
  * seam-left leaves the high side on the left, seam-right on the right.
  */
 @utility seam {

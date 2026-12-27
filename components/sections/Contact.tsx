@@ -9,7 +9,7 @@ export function Contact({ copy }: { copy: SiteCopy["home"]["contact"] }) {
   return (
     <section
       id="contact"
-      className="dark relative seam overflow-clip bg-charcoal pb-section text-off-white join-on-arrival seam-right"
+      className="dark relative seam overflow-clip bg-band pb-section text-off-white join-on-arrival seam-right"
       aria-labelledby="contact-title"
     >
       {/* targets for the pricing links; the enquiry form reads the hash and adapts */}

@@ -59,6 +59,7 @@ npm run check   # typecheck + lint + format check + tests; must pass
 ## Styling (Tailwind CSS v4)
 
 - **Tokens first.** Brand colours, fonts, radii, easing, breakpoints and animations are defined in `@theme` in [app/globals.css](app/globals.css). Use the token utilities: `bg-violet`, `text-mist`, `border-rule-dark`, `font-display`, `rounded-sm`, `animate-step-in`.
+- **Colours by role on the page's own ground.** Use `bg-ground`, `text-ink`, `text-ink-soft`, `text-quiet`, `border-rule`, which change with the visitor's light or dark theme. Inside a `.dark` band, use the brand colours (`text-off-white`, `text-mist`). Don't use Tailwind's `dark:` variant. See DESIGN.md, "Dark theme".
 - **No raw hex values in classes.** If a colour is missing, add it to `@theme` and to DESIGN.md first.
 - **Arbitrary values are a last resort.** Use them for fluid `clamp()` sizes and one-off geometry such as `text-[clamp(...)]` or `max-w-[34em]`. If the same arbitrary value appears in three places, make it a token (as `py-section` became `--spacing-section`).
 

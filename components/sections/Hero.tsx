@@ -34,7 +34,7 @@ export function Hero({ copy }: { copy: SiteCopy["home"]["hero"] }) {
             {copy.title}
           </h1>
           <div className="desk:max-w-[var(--copy-w)]">
-            <p className="mt-6 max-w-[34em] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
+            <p className="mt-6 max-w-[34em] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-ink-soft">
               {copy.intro}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -52,7 +52,7 @@ export function Hero({ copy }: { copy: SiteCopy["home"]["hero"] }) {
         <ul
           aria-label={copy.outcomesLabel}
           className={cx(
-            "flex flex-wrap gap-x-4 gap-y-2 border-t border-charcoal pt-4",
+            "flex flex-wrap gap-x-4 gap-y-2 border-t border-ink pt-4",
             "font-display text-[0.9375rem]/[1.3] font-semibold tracking-[-0.01em] whitespace-nowrap",
             "max-desk:-mr-1 max-xs:flex-col desk:max-w-[min(var(--copy-w),35rem)] desk:justify-between desk:text-base",
           )}

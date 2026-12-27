@@ -46,7 +46,7 @@ export default async function NotFound() {
               {notFound.title}
             </h1>
             <div className="desk:max-w-[var(--copy-w)]">
-              <p className="mt-6 max-w-[34em] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
+              <p className="mt-6 max-w-[34em] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-ink-soft">
                 {notFound.intro}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

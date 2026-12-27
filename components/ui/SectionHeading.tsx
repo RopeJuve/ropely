@@ -29,7 +29,7 @@ export function SectionHeading({ id, title, children, tone = "light" }: SectionH
       <p
         className={cx(
           "join-in text-lg/[1.55] join-from-below lg:col-end-[-1]",
-          dark ? "max-w-[46ch] text-mist lg:col-start-8" : "max-w-[38ch] text-slate lg:col-start-9",
+          dark ? "max-w-[46ch] text-mist lg:col-start-8" : "max-w-[38ch] text-quiet lg:col-start-9",
         )}
       >
         {children}

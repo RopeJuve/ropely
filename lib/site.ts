@@ -13,8 +13,8 @@
  */
 export const site = {
   name: "Ropely",
-  // the browser UI colour; matches --color-off-white in app/globals.css
-  themeColor: "#f5f3ee",
+  // the browser UI colour in each theme; matches --color-ground in app/globals.css
+  themeColor: { light: "#f5f3ee", dark: "#111114" },
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ropely.netlify.app").replace(/\/$/, ""),
 } as const;

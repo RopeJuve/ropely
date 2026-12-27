@@ -22,7 +22,7 @@ export function Services({ copy }: { copy: SiteCopy["home"]["services"] }) {
                 className="absolute top-3.5 -bottom-3.5 left-1.75 w-[calc(var(--step)+0.25rem)] draw-down group-last:hidden"
                 aria-hidden="true"
               >
-                <span className="absolute top-0 bottom-[calc(var(--step)*0.902-1px)] left-0 w-0.5 bg-charcoal" />
+                <span className="absolute top-0 bottom-[calc(var(--step)*0.902-1px)] left-0 w-0.5 bg-ink" />
                 <svg
                   className="absolute bottom-0 left-px h-[calc(var(--step)*0.902)] w-[var(--step)] overflow-visible"
                   viewBox="0 0 255 230"
@@ -32,7 +32,7 @@ export function Services({ copy }: { copy: SiteCopy["home"]["services"] }) {
                 </svg>
               </span>
               <span
-                className="absolute top-1.5 left-0 z-1 size-4 knot rounded-full border-2 border-charcoal bg-charcoal md:top-3 lg:top-4"
+                className="absolute top-1.5 left-0 z-1 size-4 knot rounded-full border-2 border-ink bg-ink md:top-3 lg:top-4"
                 aria-hidden="true"
               />
               <div className="grid join-in gap-x-10 gap-y-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -42,7 +42,7 @@ export function Services({ copy }: { copy: SiteCopy["home"]["services"] }) {
                 <p className="max-w-[34ch] font-display text-[1.1875rem]/[1.4] font-semibold tracking-[-0.01em]">
                   {service.outcome}
                 </p>
-                <p className="max-w-[44ch] text-slate">{service.detail}</p>
+                <p className="max-w-[44ch] text-quiet">{service.detail}</p>
               </div>
             </li>
           ))}

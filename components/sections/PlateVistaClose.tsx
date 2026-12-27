@@ -11,7 +11,7 @@ type PlateVistaCloseProps = { copy: SiteCopy["plateVista"]["close"]; language: S
 /* The close: one action, on the same charcoal band as the home page's contact section */
 export function PlateVistaClose({ copy, language }: PlateVistaCloseProps) {
   return (
-    <section className="dark seam bg-charcoal pb-section text-off-white seam-right" aria-labelledby="close-title">
+    <section className="dark seam bg-band pb-section text-off-white seam-right" aria-labelledby="close-title">
       <div className="container-page lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-6">
         <h2
           id="close-title"
