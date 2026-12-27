@@ -23,11 +23,7 @@ export function ScreenCapture({ src, width, height, alt, sizes, tone = "light", 
       height={height}
       alt={alt}
       sizes={sizes}
-      className={cx(
-        "h-auto w-full rounded-md border",
-        tone === "dark" ? "border-rule-dark" : "border-rule-light",
-        className,
-      )}
+      className={cx("h-auto w-full rounded-md border", tone === "dark" ? "border-rule-dark" : "border-rule", className)}
     />
   );
 }

@@ -10,11 +10,11 @@ import { cx } from "@/lib/cx";
 import { fill } from "@/lib/fill";
 import { formatWebsitePrices } from "@/lib/price";
 
-/* each step rises higher and gets darker than the one before */
+/* each step rises higher and stands out further from the page than the one before */
 const steps: Record<WebsitePackageKey, { block: string; quiet: string; rule: string }> = {
-  landing: { block: "bg-rule-light lg:mt-48", quiet: "text-graphite", rule: "border-charcoal/25" },
+  landing: { block: "bg-step-low lg:mt-48", quiet: "text-ink-soft", rule: "border-ink/25" },
   business: { block: "dark bg-graphite text-off-white lg:mt-24", quiet: "text-mist", rule: "border-rule-input" },
-  businessPlus: { block: "dark bg-charcoal text-off-white", quiet: "text-mist", rule: "border-rule-dark" },
+  businessPlus: { block: "dark bg-step-high text-off-white", quiet: "text-mist", rule: "border-step-high-rule" },
 };
 
 type PricingProps = { copy: SiteCopy["home"]["pricing"]; language: SiteLanguage };
@@ -89,7 +89,7 @@ export function Pricing({ copy, language }: PricingProps) {
               {websites.action}
               <ArrowIcon />
             </a>
-            <div className="mt-6 grid gap-2 text-[0.9375rem] text-slate">
+            <div className="mt-6 grid gap-2 text-[0.9375rem] text-quiet">
               {websites.notes.map((text) => (
                 <p key={text}>{text}</p>
               ))}

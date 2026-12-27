@@ -7,8 +7,8 @@ import { addressIn, pathOf } from "@/lib/address";
 import { cx } from "@/lib/cx";
 
 const lists = {
-  /** the header's panel: one language per line, on light */
-  panel: { list: "divide-y divide-rule-light", link: "px-5 text-[0.9375rem]" },
+  /** the header's panel: one language per line, on the page's own ground */
+  panel: { list: "divide-y divide-rule", link: "px-5 text-[0.9375rem]" },
   /** the phone menu: side by side, on dark */
   row: { list: "flex flex-wrap gap-x-5", link: "min-w-11 text-base" },
 };

@@ -31,7 +31,7 @@ export function Faq({ copy, language }: FaqProps) {
         </h2>
         <div className="lg:col-start-6 lg:col-end-[-1]">
           {questions.map((item) => (
-            <details key={item.question} className="group border-t border-rule-light last:border-b">
+            <details key={item.question} className="group border-t border-rule last:border-b">
               <summary
                 className={
                   "group/row flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1.1875rem]/[1.4] font-semibold tracking-[-0.01em] [&::-webkit-details-marker]:hidden"
@@ -42,10 +42,10 @@ export function Faq({ copy, language }: FaqProps) {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="relative size-4 shrink-0 transition-transform duration-300 group-hover/row:rotate-90 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-charcoal after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-charcoal after:transition-transform group-open:after:scale-y-0 motion-reduce:transition-none motion-reduce:after:transition-none"
+                  className="relative size-4 shrink-0 transition-transform duration-300 group-hover/row:rotate-90 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-ink after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-ink after:transition-transform group-open:after:scale-y-0 motion-reduce:transition-none motion-reduce:after:transition-none"
                 />
               </summary>
-              <p className="max-w-[60ch] pb-6 text-slate">{item.answer}</p>
+              <p className="max-w-[60ch] pb-6 text-quiet">{item.answer}</p>
             </details>
           ))}
         </div>

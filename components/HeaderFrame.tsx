@@ -8,10 +8,9 @@ import { nextHeaderState, type HeaderState } from "@/lib/headerState";
 const frame: Record<HeaderState, string> = {
   top: "absolute",
   parked: "fixed -translate-y-full",
-  shown:
-    "fixed border-b border-rule-light bg-off-white transition-transform duration-300 motion-reduce:transition-none",
+  shown: "fixed border-b border-rule bg-ground transition-transform duration-300 motion-reduce:transition-none",
   hidden:
-    "fixed -translate-y-full border-b border-rule-light bg-off-white transition-transform duration-300 motion-reduce:transition-none",
+    "fixed -translate-y-full border-b border-rule bg-ground transition-transform duration-300 motion-reduce:transition-none",
 };
 
 /** keeps the header in place over the page's opening, and brings it back whenever the visitor scrolls up */
@@ -37,7 +36,7 @@ export function HeaderFrame({ children }: { children: ReactNode }) {
       ref={headerRef}
       className={cx(
         "inset-x-0 top-0 z-20 focus-within:translate-y-0",
-        state !== "top" && "focus-within:bg-off-white",
+        state !== "top" && "focus-within:bg-ground",
         frame[state],
       )}
     >

@@ -25,7 +25,7 @@ export function Software({ copy, language }: SoftwareProps) {
   return (
     <section
       id="software"
-      className="dark seam bg-charcoal pb-section text-off-white seam-left"
+      className="dark seam bg-band pb-section text-off-white seam-left"
       aria-labelledby="software-title"
     >
       <div className="container-page">
