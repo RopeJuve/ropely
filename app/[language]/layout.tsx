@@ -83,10 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: site.themeColor.light },
-    { media: "(prefers-color-scheme: dark)", color: site.themeColor.dark },
-  ],
+  themeColor: site.themeColor,
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[language]">) {

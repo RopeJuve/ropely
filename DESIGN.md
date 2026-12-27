@@ -8,7 +8,6 @@ colors:
   lavender: "#c9bdff"
   charcoal: "#111114"
   graphite: "#26262d"
-  anthracite: "#1c1c22"
   off-white: "#f5f3ee"
   white: "#ffffff"
   mist: "#a1a1aa"
@@ -208,7 +207,6 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 - **Off-white** (`off-white`): light foundation, text on dark. Page background, text in charcoal bands, the selected switch option and selected chip.
 - **Charcoal** (`charcoal`): dark foundation, text on light. Body text, the software band, contact and footer, the hero outcomes rule and the process strand.
 - **Graphite** (`graphite`): dark cards and panels. Used for the order ticket and form fields on charcoal, and as the hero lede colour on off-white.
-- **Anthracite** (`anthracite`): dark theme only. The bands, one tone up from the Charcoal page. Light enough to show the seams, dark enough to carry the violet R, which never sits on Graphite.
 - **Mist** (`mist`): secondary text on dark: ledes, hints, ticket labels, manual workflow nodes.
 - **Slate** (`slate`): secondary text on light: section ledes, service detail, principle descriptions, the muted part of the audience statement.
 - **Rule Light** (`rule-light`): the hairline on off-white (FAQ and the principles row), and the fill of the first pricing step.
@@ -216,23 +214,6 @@ Two neutral foundations, one signature violet used sparingly, and a lavender tha
 - **Field Stroke** (`field-stroke`): 1px stroke on dark inputs and chips, and the dashed ticket divider. Lighter than Rule Dark so controls read as controls.
 - **White** (`white`): label text on the violet button only (and selection text on dark).
 - **Error on Dark** (`error-on-dark`): enquiry form error messages on charcoal, and nothing else. Invalid inputs take a slightly stronger stroke (#ff9b8a). Functional, not a brand colour; never used for content or demo states.
-
-### Dark theme
-The site follows the visitor's device setting (`prefers-color-scheme`); there is no switch, script or stored choice. The rest of this file describes the light theme. In the dark theme only the roles below change, and layout, type, motion and violet stay the same.
-
-| Role (token) | Used for | Light | Dark |
-| --- | --- | --- | --- |
-| `ground` | page, header bar, language panel | Off-white | Charcoal |
-| `ink` | text, strands, knots, strong rules | Charcoal | Off-white |
-| `ink-soft` | hero lede, stage bodies | Graphite | Rule Light |
-| `quiet` | secondary text | Slate | Mist |
-| `rule` | hairlines | Rule Light | Rule Dark |
-| `focus` | focus ring, caret | Violet | Lavender |
-| `band` | software, contact, footer | Charcoal | Anthracite |
-
-- On the page's own ground, use the roles. Inside a `.dark` band, use the brand colours: bands are dark in both themes, and only their ground (`band`) changes.
-- The pricing section stays light in both themes (the `light` class): the three packages are told apart by their fills, and dark fills on a dark page are too close to compare.
-- All text holds at least 4.5:1 in both themes; the lowest is Slate on Off-white, 4.75:1.
 
 ### Named Rules
 **The One Violet Rule.** Violet is the R and the primary action. If a third thing on a screen is violet, one of them is wrong. Violet should be visually rare: logo, main action and a few meaningful emphasis points.
@@ -353,7 +334,7 @@ Moves the visitor to the same page and section in another site language. It list
 The five services hang on one strand. Each starts at a 16px knot; the 2px strand runs down beside its words, then steps right along the R's diagonal (255 across, 230 down) to the next knot: 80px across from 900px, 40px from 720px, 12px on phones. Name at up to 48px, outcome in Title Small (max 34ch) and detail in Slate body (max 44ch) beside it. The strand never crosses text.
 
 ### Pricing steps
-The three website packages are one block cut into three steps: the more a website does, the higher it stands. From 900px each step is 96px taller than the one before, and its top left corner is cut at the R's angle, so the cuts read as one rising edge. The fills darken with the height: Rule Light, Graphite, Charcoal, in both themes. On phones the steps stack, each with a smaller cut.
+The three website packages are one block cut into three steps: the more a website does, the higher it stands. From 900px each step is 96px taller than the one before, and its top left corner is cut at the R's angle, so the cuts read as one rising edge. The fills darken with the height: Rule Light, Graphite, Charcoal. On phones the steps stack, each with a smaller cut.
 - **In each step:** the name (Title), the one-time build price in Sora 700 at 56 to 84px, -0.05em, and what it includes; then, under a hairline, the monthly care price in Sora 700 at 28px, the term, what care adds and the first-year total. The care prices stand on one line across the steps.
 - **Secondary text:** Graphite on Rule Light, where Slate would be too faint; Mist on the dark steps.
 - **Filled on purpose:** this is the one place on the light ground where packages are filled panels rather than ruled rows, because the visitor compares three complete offers. Square corners, no gaps, no shadow and no "most popular" badge.
