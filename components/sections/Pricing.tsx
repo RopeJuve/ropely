@@ -12,19 +12,19 @@ import { formatWebsitePrices } from "@/lib/price";
 
 /* each step rises higher and gets darker than the one before */
 const steps: Record<WebsitePackageKey, { block: string; quiet: string; rule: string }> = {
-  landing: { block: "bg-rule-light lg:mt-48", quiet: "text-ink-soft", rule: "border-ink/25" },
+  landing: { block: "bg-rule-light lg:mt-48", quiet: "text-graphite", rule: "border-charcoal/25" },
   business: { block: "dark bg-graphite text-off-white lg:mt-24", quiet: "text-mist", rule: "border-rule-input" },
   businessPlus: { block: "dark bg-charcoal text-off-white", quiet: "text-mist", rule: "border-rule-dark" },
 };
 
 type PricingProps = { copy: SiteCopy["home"]["pricing"]; language: SiteLanguage };
 
-/* One block cut into three steps at the R's angle: the more a website does, the higher it stands. Light in both themes, so the steps keep their contrast */
+/* One block cut into three steps at the R's angle: the more a website does, the higher it stands */
 export function Pricing({ copy, language }: PricingProps) {
   const { websites, software, care } = copy;
   const prices = formatWebsitePrices(language);
   return (
-    <section id="pricing" className="light pt-[clamp(5rem,9vw,8rem)] pb-section" aria-labelledby="pricing-title">
+    <section id="pricing" className="pt-[clamp(5rem,9vw,8rem)] pb-section" aria-labelledby="pricing-title">
       <div className="container-page">
         <SectionHeading id="pricing-title" title={copy.title}>
           {copy.intro}
@@ -89,7 +89,7 @@ export function Pricing({ copy, language }: PricingProps) {
               {websites.action}
               <ArrowIcon />
             </a>
-            <div className="mt-6 grid gap-2 text-[0.9375rem] text-quiet">
+            <div className="mt-6 grid gap-2 text-[0.9375rem] text-slate">
               {websites.notes.map((text) => (
                 <p key={text}>{text}</p>
               ))}

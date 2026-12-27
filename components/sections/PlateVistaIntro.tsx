@@ -39,7 +39,7 @@ export function PlateVistaIntro({ copy, screens, language }: PlateVistaIntroProp
             </h1>
           </div>
           <div className="mt-6 animate-after-capture motion-reduce:animate-none lg:col-start-8 lg:col-end-[-1] lg:mt-0">
-            <p className="max-w-[38ch] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-ink-soft">
+            <p className="max-w-[38ch] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.55] text-graphite">
               {copy.intro}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -64,10 +64,10 @@ export function PlateVistaIntro({ copy, screens, language }: PlateVistaIntroProp
               sizes="(min-width: 77.5rem) 77.5rem, (min-width: 45rem) 100vw, 200vw"
             />
           </ViewTransition>
-          <figcaption className="mt-3 text-[0.9375rem] text-quiet">{copy.caption}</figcaption>
+          <figcaption className="mt-3 text-[0.9375rem] text-slate">{copy.caption}</figcaption>
         </figure>
 
-        <dl className="mt-[clamp(3rem,6vw,4.5rem)] grid join-in gap-6 border-t border-rule pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-quiet [&_dt]:mb-1 [&_dt]:font-semibold">
+        <dl className="mt-[clamp(3rem,6vw,4.5rem)] grid join-in gap-6 border-t border-rule-light pt-6 lg:grid-cols-3 [&_dd]:max-w-[36ch] [&_dd]:text-slate [&_dt]:mb-1 [&_dt]:font-semibold">
           {copy.roles.map((role) => (
             <div key={role.term}>
               <dt>{role.term}</dt>
