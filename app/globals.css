@@ -30,9 +30,6 @@
   --color-rule: var(--color-rule-light);
   --color-focus: var(--color-violet);
   --color-band: var(--color-charcoal);
-  --color-step-low: var(--color-rule-light);
-  --color-step-high: var(--color-charcoal);
-  --color-step-high-rule: var(--color-rule-dark);
 
   --breakpoint-2xs: 22.5rem; /* 360px: narrower screens keep the project link in the menu only */
   --breakpoint-xs: 24rem; /* 384px: the smallest phones get a smaller hero R and stacked outcomes */
@@ -119,9 +116,6 @@
     --color-rule: var(--color-rule-dark);
     --color-focus: var(--color-lavender);
     --color-band: var(--color-anthracite);
-    --color-step-low: var(--color-anthracite);
-    --color-step-high: var(--color-rule-dark);
-    --color-step-high-rule: var(--color-slate);
   }
   @variant md {
     --gutter: 2rem;
@@ -133,6 +127,25 @@
 }
 
 @layer base {
+  /* a section that keeps the light theme's colours in both themes (pricing) */
+  .light {
+    --color-ground: var(--color-off-white);
+    --color-ink: var(--color-charcoal);
+    --color-ink-soft: var(--color-graphite);
+    --color-quiet: var(--color-slate);
+    --color-rule: var(--color-rule-light);
+    --color-focus: var(--color-violet);
+    color-scheme: light;
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  /* in the dark theme its lower edge shows, so the next section needs its own space above */
+  @media (prefers-color-scheme: dark) {
+    .light + section {
+      padding-top: var(--spacing-section);
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
