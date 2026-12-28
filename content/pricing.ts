@@ -1,6 +1,6 @@
 /*
  * A website has two prices: building it, once, and its care, every month. Building is a "from" price, because the final
- * price follows the agreed scope. Care is part of every website for the first months (careTermMonths).
+ * price follows the agreed scope. Care is optional: it is booked separately and can be cancelled every month.
  * Custom software has no published price until a repeatable scope and cost model exist.
  */
 
@@ -18,5 +18,5 @@ export const websitePrices: Record<WebsitePackageKey, { build: number; careMonth
   businessPlus: { build: 1790, careMonthly: 89 },
 };
 
-/** how long care is part of every website; after that it can be cancelled every month */
-export const careTermMonths = 12;
+/** the package the pricing section recommends */
+export const recommendedPackage = "business" satisfies WebsitePackageKey;

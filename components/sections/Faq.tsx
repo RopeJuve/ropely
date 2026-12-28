@@ -1,6 +1,5 @@
 import type { SiteCopy } from "@/content/copy/types";
 import type { SiteLanguage } from "@/content/languages";
-import { careTermMonths } from "@/content/pricing";
 import { fill } from "@/lib/fill";
 import { formatWebsitePrices } from "@/lib/price";
 
@@ -17,7 +16,6 @@ export function Faq({ copy, language }: FaqProps) {
     businessCare: business.careMonthly,
     businessPlus: businessPlus.build,
     businessPlusCare: businessPlus.careMonthly,
-    months: careTermMonths,
   };
   const questions = [{ question, answer: fill(answer, prices) }, ...copy.questions];
   return (

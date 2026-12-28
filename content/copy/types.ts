@@ -29,6 +29,12 @@ export type EmphasisedText = readonly (string | { emphasis: string })[];
 type Heading = { title: string; intro: string };
 type NamedText = { name: string; body: string };
 type Definition = { term: string; description: string };
+/** a website package: what building it includes, and what its optional care covers */
+type PackageCopy<Includes extends number, Care extends number> = {
+  name: string;
+  includes: ListOf<string, Includes>;
+  care: ListOf<string, Care>;
+};
 type Question = { question: string; answer: string };
 
 /** the title and description search engines show */
@@ -123,19 +129,25 @@ export type SiteCopy = {
     pricing: Heading & {
       websites: {
         title: string;
-        /** one sentence; `lead` is its opening words, which stand out */
-        everyWebsite: EmphasisedText;
         /** the word before a starting price */
         from: string;
         /** what the starting price pays for, after the price */
         build: string;
-        /** care's monthly price, as the second of the two prices */
-        monthly: Template<"price">;
-        firstYear: Template<"price">;
-        /** `care` is what this package's care adds to what every website's care covers */
-        packages: Record<WebsitePackageKey, { name: string; includes: ListOf<string, 3>; care: readonly string[] }>;
-        notes: ListOf<string, 2>;
+        /** marks the recommended package */
+        popular: string;
+        /** the button under every package */
         action: string;
+        /** the optional care offered under every package; `terms` says how it is booked and cancelled */
+        care: { title: string; monthly: Template<"price">; terms: string };
+        packages: {
+          landing: PackageCopy<5, 6>;
+          business: PackageCopy<5, 5>;
+          businessPlus: PackageCopy<4, 4>;
+        };
+        everyWebsite: { title: string; includes: ListOf<string, 4> };
+        optionalCare: { title: string; body: string };
+        ownership: { title: string; body: string };
+        notes: ListOf<string, 2>;
       };
       software: {
         title: string;
@@ -146,17 +158,11 @@ export type SiteCopy = {
         examplesLabel: string;
         examples: ListOf<string, 5>;
       };
-      /** the monthly care that is part of every website */
-      care: {
-        term: Template<"months">;
-        includes: EmphasisedText;
-        terms: Template<"months">;
-      };
     };
     faq: {
       title: string;
       /** the first question; its answer names both prices of every website package */
-      cost: { question: string; answer: Template<WebsitePackageKey | `${WebsitePackageKey}Care` | "months"> };
+      cost: { question: string; answer: Template<WebsitePackageKey | `${WebsitePackageKey}Care`> };
       questions: ListOf<Question, 4>;
     };
     contact: Heading & { form: EnquiryCopy };

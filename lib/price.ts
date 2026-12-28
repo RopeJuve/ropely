@@ -1,11 +1,9 @@
 import type { SiteLanguage } from "@/content/languages";
-import { careTermMonths, websitePrices, type WebsitePackageKey } from "@/content/pricing";
+import { websitePrices, type WebsitePackageKey } from "@/content/pricing";
 
 export type WebsitePrice = {
   build: string;
   careMonthly: string;
-  /** building the website and its care for the whole term */
-  firstYear: string;
 };
 
 /** a whole euro amount the way the language writes it: "€590" in English, "590 €" in the others */
@@ -25,7 +23,6 @@ function formatWebsitePrice(key: WebsitePackageKey, language: SiteLanguage): Web
   return {
     build: formatPrice(build, language),
     careMonthly: formatPrice(careMonthly, language),
-    firstYear: formatPrice(build + careMonthly * careTermMonths, language),
   };
 }
 
