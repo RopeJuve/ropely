@@ -127,22 +127,32 @@ export const home: SiteCopy["home"] = {
   pricing: {
     title: "Klare Startpreise für Websites. Individuelle Angebote für Software.",
     intro:
-      "Einstiegspreise für typische Website-Projekte. Bei jedem Projekt legen wir den Umfang fest und machen Ihnen ein schriftliches Angebot, bevor die Arbeit beginnt.",
+      "Die Website-Erstellung ist eine einmalige Investition. Die monatliche Betreuung können Sie optional hinzubuchen. Vor Arbeitsbeginn erhalten Sie ein schriftliches Angebot.",
     websites: {
       title: "Websites und Landingpages",
-      everyWebsite: [
-        { emphasis: "In jeder Website enthalten:" },
-        " passende Darstellung auf allen Bildschirmgrößen, Grundeinrichtung für Suchmaschinen (SEO), Bereitstellung und Livegang, zwei Feedbackrunden.",
-      ],
       from: "ab",
       build: "einmalig für die Erstellung",
-      monthly: "+ {price} pro Monat",
-      firstYear: "Ab {price} im ersten Jahr, Betreuung inklusive",
+      popular: "Beliebteste Wahl",
+      action: "Angebot anfordern",
+      care: { title: "Optionale Betreuung", monthly: "{price} pro Monat", terms: "Separat buchbar, monatlich kündbar" },
       packages: {
         landing: {
           name: "Landingpage",
-          includes: ["Eine Seite", "Eine klare Handlungsaufforderung", "Kontaktformular oder Kontaktlinks"],
-          care: ["Besucherstatistik"],
+          includes: [
+            "Eine professionelle Landingpage",
+            "Klare Handlungsaufforderung",
+            "Kontaktformular oder Kontaktlinks",
+            "Responsives Design",
+            "Technische SEO-Grundlagen",
+          ],
+          care: [
+            "Hosting",
+            "SSL-Zertifikat",
+            "Backups",
+            "Technische Überwachung",
+            "Basis-Support",
+            "Besucherstatistik",
+          ],
         },
         business: {
           name: "Firmenwebsite",
@@ -150,28 +160,54 @@ export const home: SiteCopy["home"] = {
             "Bis zu 6 Seiten",
             "Leistungen und Informationen zum Unternehmen",
             "Kontakt- oder Angebotsformular",
+            "Responsives Design",
+            "Technische SEO-Grundlagen",
           ],
-          care: ["30 Minuten kleine Inhaltsänderungen pro Monat", "Besucherstatistik"],
+          care: [
+            "Alles aus der Landingpage-Betreuung",
+            "30 Minuten kleine Inhaltsänderungen pro Monat",
+            "Prüfung des Kontaktformulars",
+            "Technische Updates",
+            "Besucherstatistik",
+          ],
         },
         businessPlus: {
           name: "Firmenwebsite Plus",
           includes: [
-            "Bis zu 10 Seiten mit individueller Struktur",
-            "Klarer Weg vom ersten Kontakt zur Anfrage",
-            "Eine vereinbarte Zusatzfunktion, zum Beispiel die Anbindung einer Terminbuchung, eine filterbare Galerie oder eine zweite Sprache",
+            "Bis zu 10 Seiten",
+            "Individuelle Seitenstruktur",
+            "Mehrsprachige Struktur",
+            "Eine vereinbarte Zusatzfunktion, zum Beispiel Terminbuchung oder filterbare Galerie",
           ],
           care: [
+            "Alles aus der Firmenwebsite-Betreuung",
             "60 Minuten kleine Inhaltsänderungen pro Monat",
             "Besucherstatistik mit Auswertung der Anfragen",
-            "Ein kurzer Monatsbericht",
+            "Kurzer Monatsbericht",
           ],
         },
       },
+      everyWebsite: {
+        title: "Bei jeder Website inklusive",
+        includes: [
+          "Responsives Design für alle Bildschirmgrößen",
+          "Technische SEO-Grundlagen",
+          "Einrichtung und Veröffentlichung",
+          "Zwei Feedbackrunden",
+        ],
+      },
+      optionalCare: {
+        title: "Optionale monatliche Betreuung",
+        body: "Hosting, Updates, Backups, technische Überwachung und Support – abhängig vom gewählten Paket. Sie buchen die Betreuung separat und können sie monatlich kündigen.",
+      },
+      ownership: {
+        title: "Ihre Website bleibt Ihre Website",
+        body: "Die Domain bleibt in Ihrem Besitz. Nach vollständiger Bezahlung erhalten Sie den vereinbarten Quellcode und die vereinbarten Nutzungsrechte. Sie können die Website auch ohne unsere monatliche Betreuung weiterbetreiben.",
+      },
       notes: [
-        "Der Preis für die Erstellung ist ein Startpreis: Der endgültige Preis richtet sich nach Umfang, Inhalten und gewünschten Funktionen. Domainverlängerungen, kostenpflichtige Tools und außergewöhnlich hohe Nutzung können gesondert berechnet werden. Nicht genutzte Minuten verfallen am Monatsende. Zusätzliche Arbeiten rechnen wir nach Ihrer Zustimmung pro Stunde ab.",
-        "Alle Preise sind Endpreise. Als Kleinunternehmer gemäß §\u00a019 UStG berechnet Ropely keine Umsatzsteuer.",
+        "Die Preise für die Erstellung sind Startpreise: Der endgültige Preis richtet sich nach Umfang, Inhalten und gewünschten Funktionen. Domainverlängerungen, kostenpflichtige Tools und außergewöhnlich hohe Nutzung können gesondert berechnet werden.",
+        "Nicht genutzte Minuten der Betreuung verfallen am Monatsende. Zusätzliche Arbeiten rechnen wir nach Ihrer Zustimmung pro Stunde ab.",
       ],
-      action: "Website-Angebot anfordern",
     },
     software: {
       title: "Individuelle Software & digitale Lösungen",
@@ -190,22 +226,13 @@ export const home: SiteCopy["home"] = {
         "Individuelle Funktionen",
       ],
     },
-    care: {
-      term: "{months} Monate Betreuung",
-      includes: [
-        { emphasis: "In jeder Betreuung enthalten:" },
-        " Hosting, Updates, Backups, technische Überwachung und Support.",
-      ],
-      terms:
-        "In den ersten {months} Monaten gehört die Betreuung zu jeder Website. Danach können Sie monatlich kündigen. Website und Domain bleiben Ihre, und wir übergeben Ihnen alles.",
-    },
   },
   faq: {
     title: "Fragen vor dem Start.",
     cost: {
       question: "Was kostet eine Website?",
       answer:
-        "Eine Website hat zwei Preise: einmalig für die Erstellung und monatlich für die Betreuung. Eine Landingpage beginnt bei {landing} plus {landingCare} pro Monat, eine Firmenwebsite bei {business} plus {businessCare} pro Monat und eine Firmenwebsite Plus bei {businessPlus} plus {businessPlusCare} pro Monat. In den ersten {months} Monaten gehört die Betreuung zu jeder Website. Der endgültige Preis für die Erstellung hängt von Umfang, Inhalten und Funktionen ab. Bevor die Arbeit beginnt, erhalten Sie ein schriftliches Angebot mit dem Preis.",
+        "Die Erstellung bezahlen Sie einmalig: Eine Landingpage beginnt bei {landing}, eine Firmenwebsite bei {business} und eine Firmenwebsite Plus bei {businessPlus}. Die monatliche Betreuung ist optional und kostet {landingCare}, {businessCare} oder {businessPlusCare} pro Monat, je nach Paket. Der endgültige Preis für die Erstellung hängt von Umfang, Inhalten und Funktionen ab. Bevor die Arbeit beginnt, erhalten Sie ein schriftliches Angebot mit dem Preis.",
     },
     questions: [
       {
@@ -216,7 +243,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Wer bezahlt Hosting und Domain?",
         answer:
-          "Das Hosting ist in der monatlichen Betreuung enthalten. Die Domain wird auf Ihren Namen registriert, und die Verlängerung zahlen Sie direkt an den Anbieter. Wenn Sie die Betreuung nach den ersten 12 Monaten kündigen, übergeben wir Ihnen die Website, und Sie zahlen Ihren neuen Hosting-Anbieter direkt.",
+          "Wenn Sie die optionale Betreuung buchen, ist das Hosting darin enthalten. Ohne Betreuung bezahlen Sie einen Hosting-Anbieter Ihrer Wahl direkt. Die Domain wird auf Ihren Namen registriert, und die Verlängerung zahlen Sie direkt an den Anbieter.",
       },
       {
         question: "Wie entsteht der Preis für individuelle Software?",
@@ -226,7 +253,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Wie geht es nach dem Livegang weiter?",
         answer:
-          "Mit dem Livegang beginnt Ihre Betreuung. Sie umfasst Hosting, Updates, Backups, technische Überwachung, eine Besucherstatistik und Support. Bei den beiden Firmenwebsite-Paketen kommen kleine Inhaltsänderungen dazu. Nach den ersten 12 Monaten können Sie monatlich kündigen. Website und Domain bleiben Ihre.",
+          "Das entscheiden Sie: Sie können die Website selbst weiterbetreiben oder unsere monatliche Betreuung hinzubuchen. Sie umfasst Hosting, SSL-Zertifikat, Backups, technische Überwachung, eine Besucherstatistik und Basis-Support. Bei den beiden Firmenwebsite-Paketen kommen technische Updates und kleine Inhaltsänderungen dazu. Die Betreuung können Sie monatlich kündigen.",
       },
     ],
   },

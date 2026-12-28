@@ -1,27 +1,46 @@
 import { PricingSoftware } from "@/components/sections/PricingSoftware";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { Emphasised } from "@/components/ui/Emphasised";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { SiteCopy } from "@/content/copy/types";
 import { enquiryPaths } from "@/content/enquiry";
 import type { SiteLanguage } from "@/content/languages";
-import { careTermMonths, websitePackageKeys, type WebsitePackageKey } from "@/content/pricing";
+import { recommendedPackage, websitePackageKeys, type WebsitePackageKey } from "@/content/pricing";
 import { cx } from "@/lib/cx";
 import { fill } from "@/lib/fill";
 import { formatWebsitePrices } from "@/lib/price";
 
-/* each step rises higher and gets darker than the one before */
-const steps: Record<WebsitePackageKey, { block: string; quiet: string; rule: string }> = {
-  landing: { block: "bg-rule-light lg:mt-48", quiet: "text-graphite", rule: "border-charcoal/25" },
-  business: { block: "dark bg-graphite text-off-white lg:mt-24", quiet: "text-mist", rule: "border-rule-input" },
-  businessPlus: { block: "dark bg-charcoal text-off-white", quiet: "text-mist", rule: "border-rule-dark" },
+/* the recommended package is the darkest and, from lg, stands higher than its neighbours */
+const cards: Record<WebsitePackageKey, { build: string; quiet: string; button: string; care: string }> = {
+  landing: {
+    build: "bg-rule-light pt-16",
+    quiet: "text-graphite",
+    button: "border border-charcoal bg-none text-charcoal hover:bg-charcoal hover:text-off-white",
+    care: "border-rule-light",
+  },
+  business: {
+    build: "dark bg-charcoal pt-14 text-off-white lg:-mt-16 lg:pt-16",
+    quiet: "text-mist",
+    button: "",
+    care: "border-charcoal",
+  },
+  businessPlus: {
+    build: "dark bg-graphite pt-16 text-off-white",
+    quiet: "text-mist",
+    button: "border border-mist bg-none text-off-white hover:bg-off-white hover:text-charcoal",
+    care: "border-rule-light",
+  },
 };
+
+/* each line starts with a short strand, so a line that wraps still reads as one entry */
+const line = "relative pl-6 before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-3 before:bg-current";
+const detailTitle = "font-display text-[1.1875rem]/[1.4] font-semibold tracking-[-0.01em]";
 
 type PricingProps = { copy: SiteCopy["home"]["pricing"]; language: SiteLanguage };
 
-/* One block cut into three steps at the R's angle: the more a website does, the higher it stands */
+/* Each package is a filled card, paid once; its optional care is a separate, unfilled panel below it */
 export function Pricing({ copy, language }: PricingProps) {
-  const { websites, software, care } = copy;
+  const { websites, software } = copy;
+  const { care, everyWebsite, optionalCare, ownership } = websites;
   const prices = formatWebsitePrices(language);
   return (
     <section id="pricing" className="pt-[clamp(5rem,9vw,8rem)] pb-section" aria-labelledby="pricing-title">
@@ -31,70 +50,98 @@ export function Pricing({ copy, language }: PricingProps) {
         </SectionHeading>
 
         <h3 className="sr-only">{websites.title}</h3>
-        <ul className="grid lg:grid-cols-3">
+        <ul className="grid gap-x-4 gap-y-12 lg:grid-cols-3 lg:grid-rows-[auto_auto] lg:gap-y-3 lg:pt-16 xl:gap-x-6">
           {websitePackageKeys.map((key) => (
             <li
               key={key}
-              className={cx(
-                "flex flex-col px-6 pt-14 pb-10 [--cut:3.5rem] md:px-10 lg:px-8 lg:pt-20 lg:[--cut:6rem] xl:px-10",
-                "[clip-path:polygon(calc(var(--cut)*1.109)_0,100%_0,100%_100%,0_100%,0_var(--cut))]",
-                steps[key].block,
-              )}
+              className="grid gap-y-3 transition-transform duration-300 motion-reduce:transition-none lg:row-span-2 lg:grid-rows-subgrid lg:hover:-translate-y-1 motion-reduce:lg:hover:translate-y-0"
             >
-              <h4 className="mt-4 font-display text-2xl/[1.25] font-bold tracking-[-0.02em] lg:min-h-15">
-                {websites.packages[key].name}
-              </h4>
-              <p className="mt-6">
-                <span className={steps[key].quiet}>{websites.from}</span>
-                <span className="mt-1 block font-display text-[clamp(3.5rem,1.2rem+4.6vw,5.25rem)] leading-none font-bold tracking-[-0.05em] whitespace-nowrap tabular-nums">
-                  {prices[key].build}
-                </span>
-                <span className={cx("mt-2 block", steps[key].quiet)}>{websites.build}</span>
-              </p>
-              <ul className="mt-6 mb-10 grid gap-1.5">
-                {websites.packages[key].includes.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              <div className={cx("mt-auto border-t pt-6", steps[key].rule)}>
-                <p className="font-display text-[1.75rem] leading-none font-bold tracking-[-0.03em] tabular-nums">
-                  {fill(websites.monthly, { price: prices[key].careMonthly })}
+              <div
+                className={cx(
+                  "flex flex-col px-6 pb-8 [--cut:3.5rem] md:px-10 lg:px-6 xl:px-9",
+                  "[clip-path:polygon(calc(var(--cut)*1.109)_0,100%_0,100%_100%,0_100%,0_var(--cut))]",
+                  cards[key].build,
+                )}
+              >
+                {key === recommendedPackage && (
+                  <p className="mb-6 self-start rounded-sm bg-lavender px-3 py-1.5 text-[0.9375rem]/[1.25] font-semibold text-charcoal lg:mb-0 lg:h-8 lg:whitespace-nowrap">
+                    {websites.popular}
+                  </p>
+                )}
+                <h4
+                  id={`package-${key}`}
+                  className={cx(
+                    "font-display text-2xl/[1.25] font-bold tracking-[-0.02em] lg:min-h-15",
+                    key === recommendedPackage && "lg:mt-8",
+                  )}
+                >
+                  {websites.packages[key].name}
+                </h4>
+                <p className="mt-6 lg:mt-4">
+                  <span className={cards[key].quiet}>{websites.from}</span>
+                  <span className="mt-1 block font-display text-[clamp(3.5rem,1.2rem+4vw,4.75rem)] leading-none font-bold tracking-[-0.05em] whitespace-nowrap tabular-nums">
+                    {prices[key].build}
+                  </span>
+                  <span className={cx("mt-2 block", cards[key].quiet)}>{websites.build}</span>
                 </p>
-                <p className={cx("mt-2", steps[key].quiet)}>{fill(care.term, { months: careTermMonths })}</p>
-                <ul className="mt-4 grid content-start gap-1.5 lg:min-h-42">
-                  {websites.packages[key].care.map((line) => (
-                    <li key={line}>{line}</li>
+                <ul className="mt-8 mb-10 grid content-start gap-2.5">
+                  {websites.packages[key].includes.map((text) => (
+                    <li key={text} className={line}>
+                      {text}
+                    </li>
                   ))}
                 </ul>
-                <p className={cx("mt-6 text-[0.9375rem]", steps[key].quiet)}>
-                  {fill(websites.firstYear, { price: prices[key].firstYear })}
+                <a
+                  href={enquiryPaths.website.hash}
+                  aria-describedby={`package-${key}`}
+                  className={cx("mt-auto btn justify-center px-4", cards[key].button)}
+                >
+                  {websites.action}
+                  <ArrowIcon />
+                </a>
+              </div>
+
+              <div className={cx("border px-6 py-8 md:px-10 lg:px-6 xl:px-9", cards[key].care)}>
+                <h5 className="font-semibold">{care.title}</h5>
+                <p className="mt-2 font-display text-[1.75rem]/[1.15] font-bold tracking-[-0.03em] tabular-nums">
+                  {fill(care.monthly, { price: prices[key].careMonthly })}
                 </p>
+                <p className="mt-2 text-slate">{care.terms}</p>
+                <ul className="mt-6 grid gap-2.5">
+                  {websites.packages[key].care.map((text) => (
+                    <li key={text} className={line}>
+                      {text}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))}
         </ul>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-x-6">
-          <div className="grid content-start gap-4 text-lg/[1.55] lg:col-span-6 [&_em]:font-semibold [&_em]:not-italic">
-            <p className="max-w-[52ch]">
-              <Emphasised text={websites.everyWebsite} />
-            </p>
-            <p className="max-w-[52ch]">
-              <Emphasised text={care.includes} />
-            </p>
-            <p className="max-w-[52ch]">{fill(care.terms, { months: careTermMonths })}</p>
-          </div>
-          <div className="lg:col-start-8 lg:col-end-[-1]">
-            <a href={enquiryPaths.website.hash} className="btn px-[min(1.75rem,8.4vw)]">
-              {websites.action}
-              <ArrowIcon />
-            </a>
-            <div className="mt-6 grid gap-2 text-[0.9375rem] text-slate">
-              {websites.notes.map((text) => (
-                <p key={text}>{text}</p>
+        <div className="mt-[clamp(3.5rem,6vw,5rem)] grid gap-10 lg:grid-cols-3 lg:gap-x-4 xl:gap-x-6">
+          <div className="border-t border-charcoal pt-6">
+            <h4 className={detailTitle}>{everyWebsite.title}</h4>
+            <ul className="mt-4 grid gap-2.5">
+              {everyWebsite.includes.map((text) => (
+                <li key={text} className={line}>
+                  {text}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
+          {[optionalCare, ownership].map(({ title, body }) => (
+            <div key={title} className="border-t border-charcoal pt-6">
+              <h4 className={detailTitle}>{title}</h4>
+              <p className="mt-4 max-w-[52ch]">{body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 grid max-w-[72ch] gap-2 text-[0.9375rem] text-slate">
+          {websites.notes.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
         </div>
 
         <div className="mt-[clamp(4rem,8vw,6.5rem)]">

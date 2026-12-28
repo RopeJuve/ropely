@@ -116,47 +116,87 @@ export const home: SiteCopy["home"] = {
   pricing: {
     title: "Clear starting prices for websites. Tailored proposals for software.",
     intro:
-      "Introductory prices for standard website projects. Every project gets a defined scope and a written proposal before work starts.",
+      "Building your website is a one-time investment. Monthly care is optional, and you can add it if you want it. You get a written proposal before work starts.",
     websites: {
       title: "Websites and landing pages",
-      everyWebsite: [
-        { emphasis: "Every website includes" },
-        " responsive design, basic SEO setup, deployment and launch, two feedback rounds.",
-      ],
       from: "From",
       build: "to build, paid once",
-      monthly: "+ {price} a month",
-      firstYear: "From {price} in the first year, care included",
+      popular: "Most popular choice",
+      action: "Request a quote",
+      care: { title: "Optional care", monthly: "{price} a month", terms: "Booked separately, cancel any month" },
       packages: {
         landing: {
           name: "Landing page",
-          includes: ["One page", "A clear call to action", "Contact form or contact links"],
-          care: ["Visitor statistics"],
+          includes: [
+            "One professional landing page",
+            "A clear call to action",
+            "Contact form or contact links",
+            "Responsive design",
+            "Technical SEO basics",
+          ],
+          care: [
+            "Hosting",
+            "SSL certificate",
+            "Backups",
+            "Technical monitoring",
+            "Basic support",
+            "Visitor statistics",
+          ],
         },
         business: {
           name: "Business website",
-          includes: ["Up to 6 pages", "Services and business information", "Contact or quote-request form"],
-          care: ["30 minutes of small content changes a month", "Visitor statistics"],
+          includes: [
+            "Up to 6 pages",
+            "Services and company information",
+            "Contact or quote-request form",
+            "Responsive design",
+            "Technical SEO basics",
+          ],
+          care: [
+            "Everything in Landing page care",
+            "30 minutes of small content changes a month",
+            "Contact form testing",
+            "Technical updates",
+            "Visitor statistics",
+          ],
         },
         businessPlus: {
           name: "Business website Plus",
           includes: [
-            "Up to 10 pages with a tailored structure",
-            "Contact and enquiry flow",
-            "One agreed extra feature, such as booking integration, a filterable gallery or a second language",
+            "Up to 10 pages",
+            "Individual page structure",
+            "Multilingual structure",
+            "One agreed extra feature, such as appointment booking or a filterable gallery",
           ],
           care: [
+            "Everything in Business website care",
             "60 minutes of small content changes a month",
-            "Visitor statistics with enquiry tracking",
+            "Visitor statistics with enquiry analysis",
             "A short monthly report",
           ],
         },
       },
+      everyWebsite: {
+        title: "Included with every website",
+        includes: [
+          "Responsive design for every screen size",
+          "Technical SEO basics",
+          "Setup and launch",
+          "Two feedback rounds",
+        ],
+      },
+      optionalCare: {
+        title: "Optional monthly care",
+        body: "Hosting, updates, backups, technical monitoring and support, depending on the package you choose. You book care separately and can cancel it any month.",
+      },
+      ownership: {
+        title: "Your website stays yours",
+        body: "The domain remains your property. Once you have paid in full, you receive the agreed source code and the agreed rights of use. You can keep running the website without our monthly care.",
+      },
       notes: [
-        "The build price is a starting price: the final price depends on project scope, content and required functionality. Domain renewals, paid tools and exceptional usage may be billed separately. Unused minutes expire at the end of the month, and extra work is billed by the hour once you agree to it.",
-        "Prices are final. As a small business under §19 UStG, Ropely does not charge VAT.",
+        "Build prices are starting prices: the final price depends on project scope, content and required functionality. Domain renewals, paid tools and exceptional usage may be billed separately.",
+        "Unused care minutes expire at the end of the month. Extra work is billed by the hour once you agree to it.",
       ],
-      action: "Request a website quote",
     },
     software: {
       title: "Custom software & digital solutions",
@@ -175,22 +215,13 @@ export const home: SiteCopy["home"] = {
         "Custom functionality",
       ],
     },
-    care: {
-      term: "{months} months of care",
-      includes: [
-        { emphasis: "Care for every website includes" },
-        " hosting, updates, backups, monitoring and support.",
-      ],
-      terms:
-        "Care is part of every website for the first {months} months. After that you can cancel any month. The website and domain stay yours, and we hand everything over.",
-    },
   },
   faq: {
     title: "Questions before you start.",
     cost: {
       question: "What does a website cost?",
       answer:
-        "A website has two prices: building it once, and monthly care. A Landing page starts at {landing} plus {landingCare} a month, a Business website at {business} plus {businessCare} a month, and a Business website Plus at {businessPlus} plus {businessPlusCare} a month. Care is part of every website for the first {months} months. The final build price depends on your scope, content and functionality. You get a written proposal with the price before any work starts.",
+        "You pay for the build once: a Landing page starts at {landing}, a Business website at {business} and a Business website Plus at {businessPlus}. Monthly care is optional and costs {landingCare}, {businessCare} or {businessPlusCare} a month, depending on the package. The final build price depends on your scope, content and functionality. You get a written proposal with the price before any work starts.",
     },
     questions: [
       {
@@ -201,7 +232,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "Who pays for hosting and the domain?",
         answer:
-          "Hosting is covered by the monthly care fee. The domain is registered in your name, and you pay its renewal to the provider. If you cancel care after the first 12 months, we hand over the website, and you pay your new host directly.",
+          "If you book the optional monthly care, it covers hosting. Without care, you pay a host of your choice directly. The domain is registered in your name, and you pay its renewal to the provider.",
       },
       {
         question: "How do you price custom software?",
@@ -211,7 +242,7 @@ export const home: SiteCopy["home"] = {
       {
         question: "What happens after launch?",
         answer:
-          "Your care plan starts at launch. It covers hosting, updates, backups, monitoring, visitor statistics and support, and the Business packages add small content changes. After the first 12 months you can cancel any month. The website and domain stay yours.",
+          "That is up to you: you can run the website yourself or add our monthly care. Care covers hosting, an SSL certificate, backups, technical monitoring, visitor statistics and basic support, and the Business packages add technical updates and small content changes. You can cancel care any month.",
       },
     ],
   },

@@ -18,11 +18,11 @@ describe("formatPrice", () => {
 });
 
 describe("formatWebsitePrices", () => {
-  it("adds twelve months of care to the build price for the first year", () => {
+  it("writes both prices of every package", () => {
     expect(formatWebsitePrices("en")).toEqual({
-      landing: { build: "€350", careMonthly: "€53", firstYear: "€986" },
-      business: { build: "€1,250", careMonthly: "€71", firstYear: "€2,102" },
-      businessPlus: { build: "€1,790", careMonthly: "€89", firstYear: "€2,858" },
+      landing: { build: "€350", careMonthly: "€53" },
+      business: { build: "€1,250", careMonthly: "€71" },
+      businessPlus: { build: "€1,790", careMonthly: "€89" },
     });
   });
 });
