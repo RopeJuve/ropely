@@ -343,6 +343,15 @@ The three website packages are one block cut into three steps: the more a websit
 ### Seams
 A light section meets a charcoal band at a stepped edge cut at the R's angle (`seam` with `seam-left` or `seam-right`, 40 to 120px deep). The cut travels across as the band arrives. The way out of the software band stays straight.
 
+### Pointer
+On the landing page, for a mouse only. Three states, one at a time:
+- **At rest:** the Ropely arrow and nothing else: charcoal with an off-white edge, its tail cut to echo the R. It is a real CSS cursor, so it never lags behind the hand.
+- **While the page scrolls:** the orbit, a 42px hairline ring around the arrow. Its line and bead travel once around it, from the top of the page to the end, and it leaves 900ms after the last scroll.
+- **Over anything a click acts on:** the note. The orbit's bead becomes a 26px badge at the arrow's tail, clear of the words: an arrow for links and buttons, a plus for something that opens or can be selected, a minus once it is. It shrinks to 22px while pressed.
+- **Colour:** charcoal on light, lavender on dark. Never violet.
+- **Steps aside:** text fields keep the normal text cursor with nothing beside it. The orbit and note are also absent on touch, for keyboard users and while text is being selected. Visitors who ask for more contrast keep their own cursor. With reduced motion there is no orbit, and the note appears in place at once.
+- **Decorative:** it never carries information that isn't also on the page, and hover and focus states work without it.
+
 ### Not-found page
 The hero's composition on the 404: the R joins once, the headline says the page isn't connected, and two links lead back.
 
@@ -376,6 +385,7 @@ Charcoal footer continuing the contact close, separated by a Rule Dark top borde
 - **Scroll motion:** CSS scroll timelines only, no library and no scroll listener for styling. `join-in` brings a piece in from up-left along the R's diagonal (56px across and 51px down, about 20px on phones) and `join-from-below` from the other end, so a heading and its lede meet. `uncover` reveals a capture behind an edge at the R's angle. `strand`, `draw-down` and `knot` draw the strands and fill their knots. `ink-in` turns the audience statement's emphasis from slate to charcoal in reading order. Text is settled by the time it reaches the lower third of the screen.
 - **Text links:** on hover the underline leaves to the right and is drawn again from the left at twice the weight (500ms); arrows move 3px as in buttons.
 - **At rest:** the page is still, except for the order travelling along the finished workflow strand. This is a decision: the scroll and the visitor move things.
+- **Pointer:** the orbit follows the scroll and the note follows the target, with a short spring (see Components › Pointer). Nothing runs while the mouse and the page are still.
 - **Page change:** the Plate Vista capture grows from its card on the home page into the product page's opening (600ms) and back; the words it passes over appear once it has gone by (400ms after 300ms).
 - **Without scroll timelines** (an older browser), everything is simply in place, finished.
 - **Reduced motion:** `prefers-reduced-motion: reduce` removes all of the above, the R join, the step and ticket entrances, the travelling dot, the pinned workflow and smooth scrolling. State colour changes remain.
@@ -402,7 +412,7 @@ Charcoal footer continuing the contact close, separated by a Rule Dark top borde
 - **Don't** add decorative floating UI panels with no product meaning, random abstract 3D shapes, fake dashboards or AI-generated stock imagery.
 - **Don't** use over-rounded cards, excessive shadows and unnecessary pills.
 - **Don't** set long walls of centered copy.
-- **Don't** use scroll-jacking, cursor gimmicks and animation that delays comprehension.
+- **Don't** use scroll-jacking, cursor gimmicks and animation that delays comprehension. The landing page's pointer (see Components › Pointer) is the one approved exception: don't add trails, halos or other cursor effects to it.
 - **Don't** stretch, rotate, outline, redraw, recolour, add gradients, glow or shadow to the R.
 
 ---

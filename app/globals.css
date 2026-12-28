@@ -585,6 +585,25 @@
   }
 }
 
+/*
+ * The landing page's arrow (DESIGN.md, "Pointer"), drawn from assets/cursor/arrow.svg; PagePointer adds what moves
+ * with it. PNG, because Safari takes no SVG cursors. Text fields keep the text cursor, and visitors who ask for more
+ * contrast keep the cursor they have set.
+ */
+@utility pointer-arrow {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    &,
+    & :is(a, button, summary, label, [type="checkbox"]) {
+      cursor:
+        url("../assets/cursor/arrow.png") 3 3,
+        default;
+      cursor:
+        image-set(url("../assets/cursor/arrow.png") 1x, url("../assets/cursor/arrow-2x.png") 2x) 3 3,
+        default;
+    }
+  }
+}
+
 /* The product capture grows from the home page's card into the product page's opening, and back */
 ::view-transition-group(.capture) {
   animation-duration: 600ms;

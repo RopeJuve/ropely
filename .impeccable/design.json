@@ -495,7 +495,7 @@
       "**Don't** add decorative floating UI panels with no product meaning, random abstract 3D shapes, fake dashboards or AI-generated stock imagery.",
       "**Don't** use over-rounded cards, excessive shadows and unnecessary pills.",
       "**Don't** set long walls of centered copy.",
-      "**Don't** use scroll-jacking, cursor gimmicks and animation that delays comprehension.",
+      "**Don't** use scroll-jacking, cursor gimmicks and animation that delays comprehension. The landing page's pointer (see Components › Pointer) is the one approved exception: don't add trails, halos or other cursor effects to it.",
       "**Don't** stretch, rotate, outline, redraw, recolour, add gradients, glow or shadow to the R."
     ]
   }

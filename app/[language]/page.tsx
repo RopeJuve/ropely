@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { pageLanguage } from "@/app/pageLanguage";
+import { PagePointer } from "@/components/PagePointer";
 import { Audience } from "@/components/sections/Audience";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
@@ -26,7 +27,7 @@ export default async function Home() {
   const copy = siteCopy[language];
   const { home } = copy;
   return (
-    <div className="overflow-x-clip">
+    <div className="pointer-arrow overflow-x-clip">
       <SkipLink>{copy.skipLink}</SkipLink>
       <SiteHeader copy={copy.header} language={language} />
       <main id="main">
@@ -40,6 +41,7 @@ export default async function Home() {
         <Contact copy={home.contact} />
       </main>
       <SiteFooter copy={copy.footer} />
+      <PagePointer />
     </div>
   );
 }
