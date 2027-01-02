@@ -10,3 +10,6 @@ next-env.d.ts
 .claude/settings.local.json
 *.stackdump
 .impeccable/hook.cache.json
+
+# firecrawl skill output
+.firecrawl/
